@@ -35,7 +35,7 @@
             max-width: 600px;
         }
 
-        /* YENİ: En üstteki Esen Teacher imzası için daha vurgulu ve okunaklı stil */
+        /* En üstteki Esen Teacher imzası için daha vurgulu ve okunaklı stil */
         .top-signature {
             font-family: 'Arial Black', 'Segoe UI', Roboto, sans-serif;
             font-size: 2.6rem;
@@ -462,3 +462,131 @@
         function shuffleArray(array) {
             for (let i = array.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function escapeHtmlAttribute(str) {
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function generateQuiz() {
+            const quizArea = document.getElementById('questions-area');
+            const uniqueTurkishMeanings = [...new Set(wordList.map(item => item.tr))];
+            const shuffledWords = shuffleArray([...wordList]);
+
+            quizArea.innerHTML = '';
+
+            shuffledWords.forEach((word, index) => {
+                const questionId = `q${index + 1}`;
+                const correctMeaning = word.tr;
+
+                let distractors = uniqueTurkishMeanings.filter(m => m !== correctMeaning);
+                shuffleArray(distractors);
+                distractors = distractors.slice(0, Math.min(3, distractors.length));
+
+                const options = shuffleArray([correctMeaning, ...distractors]);
+
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.id = questionId;
+                questionDiv.style.animationDelay = `${Math.min(index * 0.05, 1)}s`;
+
+                const qText = document.createElement('p');
+                qText.className = 'question-text';
+                qText.textContent = `${index + 1}. ${word.en}`;
+                questionDiv.appendChild(qText);
+
+                options.forEach(option => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'option-button';
+                    btn.setAttribute('data-answer', escapeHtmlAttribute(option));
+                    btn.textContent = option;
+                    btn.addEventListener('click', () => checkAnswer(questionId, option));
+                    questionDiv.appendChild(btn);
+                });
+
+                quizArea.appendChild(questionDiv);
+            });
+        }
+
+        function checkAnswer(questionId, selectedAnswer) {
+            if (answeredQuestions[questionId]) return;
+
+            const questionElement = document.getElementById(questionId);
+            const buttons = questionElement.querySelectorAll('.option-button');
+
+            const questionText = questionElement.querySelector('.question-text').textContent.replace(/^\d+\.\s+/, '').trim();
+            const correctWordObject = wordList.find(w => w.en === questionText);
+            const correctAnswer = correctWordObject ? correctWordObject.tr : null;
+
+            if (!correctAnswer) return;
+
+            const isCorrect = selectedAnswer === correctAnswer;
+
+            buttons.forEach(button => {
+                const buttonAnswer = button.textContent.trim();
+                button.disabled = true;
+
+                if (buttonAnswer === selectedAnswer) {
+                    if (isCorrect) {
+                        button.classList.add('correct');
+                        score++;
+                    } else {
+                        button.classList.add('incorrect');
+                    }
+                }
+
+                if (buttonAnswer === correctAnswer) {
+                    if (!button.classList.contains('incorrect')) {
+                        button.classList.add('correct');
+                    }
+                }
+            });
+
+            answeredQuestions[questionId] = true;
+        }
+
+        function showResults() {
+            const totalQuestions = wordList.length;
+            const resultsDiv = document.getElementById('results');
+            const answeredCount = Object.keys(answeredQuestions).length;
+
+            if (answeredCount < totalQuestions) {
+                const confirmFinish = confirm(`Tüm soruları (${totalQuestions} sorudan ${answeredCount} tanesini) cevaplamadınız. Yine de bitirmek istiyor musunuz?`);
+                if (!confirmFinish) {
+                    return;
+                }
+            }
+
+            let message = `<h2>TEST SONUCU</h2>`;
+            message += `<p>Toplam Soru: ${totalQuestions}</p>`;
+            message += `<p>Doğru Cevap: ${score}</p>`;
+
+            const percentage = (score / totalQuestions) * 100;
+
+            if (percentage >= 90) {
+                message += `<p style="color: green; font-weight: bold;">Mükemmel! Kelimelerin neredeyse tamamına hakimsin!</p>`;
+            } else if (percentage >= 70) {
+                message += `<p style="color: #007bff; font-weight: bold;">Çok iyi bir sonuç! Sadece birkaç noktayı tekrar gözden geçir.</p>`;
+            } else {
+                message += `<p style="color: orange; font-weight: bold;">İyi bir başlangıç! Kelime listesini tekrar okuyup pekiştirmeye devam etmelisin.</p>`;
+            }
+
+            resultsDiv.innerHTML = message;
+            resultsDiv.style.display = 'block';
+
+            document.querySelector('.result-button').disabled = true;
+        }
+
+        window.addEventListener('DOMContentLoaded', generateQuiz);
+    </script>
+</body>
+</html>
