@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 2 - Theme 6: Life in the City &amp; the World (The Healthy Food Festival) | Teacher Esen</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f0f4f8;
+    color: #1e293b;
+    line-height: 1.55;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #16a34a, #0ea5e9, #f59e0b);
+    color: #ffffff;
+    text-align: center;
+    padding: 24px 16px;
+    border-bottom: 5px solid #facc15;
+  }
+
+  .header h1 {
+    font-size: 28px;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  .header .phone {
+    font-size: 16px;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.22);
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+
+  .header .unit-badge {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+    color: #fef08a;
+    margin-top: 6px;
+  }
+
+  /* Print Button */
+  .toolbar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 12px 24px 0;
+  }
+
+  .print-btn {
+    background-color: #10b981;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .print-btn:hover {
+    background-color: #059669;
+  }
+
+  .content {
+    padding: 20px 24px 32px;
+  }
+
+  .section-banner {
+    background-color: #1e3a8a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 24px 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .section-banner.worksheet-banner {
+    background-color: #d97706;
+    page-break-before: always;
+  }
+
+  .section-banner.answer-banner {
+    background-color: #059669;
+    page-break-before: always;
+  }
+
+  .study-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .card {
+    border-radius: 12px;
+    padding: 18px;
+    border: 2px solid #e2e8f0;
+  }
+
+  .card-blue { background-color: #eff6ff; border-color: #93c5fd; }
+  .card-pink { background-color: #fdf2f8; border-color: #f9a8d4; }
+  .card-yellow { background-color: #fefce8; border-color: #fde047; }
+  .card-green { background-color: #ecfdf5; border-color: #6ee7b7; }
+  .card-purple { background-color: #f5f3ff; border-color: #c4b5fd; }
+  .card-orange { background-color: #fff7ed; border-color: #fdba74; }
+  .card-cyan { background-color: #ecfeff; border-color: #67e8f9; }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px dashed rgba(0, 0, 0, 0.12);
+    gap: 8px;
+  }
+
+  .card-header h3 {
+    font-size: 17px;
+    color: #0f172a;
+  }
+
+  .tag {
+    font-size: 12px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    color: #334155;
+    white-space: nowrap;
+  }
+
+  .explain-text {
+    font-size: 14.5px;
+    margin-bottom: 12px;
+    color: #334155;
+  }
+
+  .dialogue-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .dialogue-box {
+    background: #ffffff;
+    border-left: 4px solid #2563eb;
+    padding: 10px 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    font-size: 14px;
+  }
+
+  .dialogue-box.pink-border { border-left-color: #db2777; }
+  .dialogue-box.green-border { border-left-color: #059669; }
+  .dialogue-box.purple-border { border-left-color: #7c3aed; }
+  .dialogue-box.orange-border { border-left-color: #ea580c; }
+  .dialogue-box.cyan-border { border-left-color: #0891b2; }
+
+  .q-line {
+    font-weight: bold;
+    color: #1e3a8a;
+  }
+
+  .a-line {
+    font-weight: bold;
+    color: #0f172a;
+    margin-top: 3px;
+  }
+
+  .tr-sub {
+    display: block;
+    font-weight: normal;
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  .tip-box {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    margin-top: 10px;
+  }
+
+  .tip-badge {
+    display: inline-block;
+    background: #facc15;
+    color: #713f12;
+    font-weight: bold;
+    padding: 1px 8px;
+    border-radius: 6px;
+    margin-right: 6px;
+    font-size: 12px;
+  }
+
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  .mini-table th, .mini-table td {
+    border: 1px solid #e2e8f0;
+    padding: 8px 12px;
+    text-align: left;
+  }
+
+  .mini-table th {
+    background-color: #f8fafc;
+    font-weight: bold;
+    color: #0f172a;
+  }
+
+  /* 4-Category Food Grid */
+  .food-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .food-box {
+    background: #ffffff;
+    border: 1.5px solid #6ee7b7;
+    border-radius: 10px;
+    padding: 11px;
+  }
+
+  .food-box h4 {
+    font-size: 14.5px;
+    color: #047857;
+    margin-bottom: 7px;
+    border-bottom: 1px solid #d1fae5;
+    padding-bottom: 4px;
+  }
+
+  .food-box ul {
+    list-style: none;
+    font-size: 13.5px;
+  }
+
+  .food-box li {
+    margin-bottom: 4px;
+  }
+
+  /* Meals Grid */
+  .meals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .meal-card {
+    background: #ffffff;
+    border: 1.5px solid #fde047;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 13.5px;
+  }
+
+  .meal-card strong {
+    color: #b45309;
+    font-size: 15px;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* Student Info Box */
+  .student-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    background-color: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-weight: bold;
+    font-size: 15px;
+  }
+
+  .student-info div {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  /* Worksheet Activities */
+  .activity {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .activity-title {
+    display: inline-block;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 15px;
+    padding: 5px 14px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+
+  .activity-title.orange { background-color: #f97316; }
+  .activity-title.purple { background-color: #8b5cf6; }
+  .activity-title.pink { background-color: #ec4899; }
+  .activity-title.teal { background-color: #0d9488; }
+  .activity-title.indigo { background-color: #4f46e5; }
+
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .match-col p {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 14.5px;
+  }
+
+  .blank-line {
+    display: inline-block;
+    width: 65px;
+    border-bottom: 2px solid #334155;
+    margin: 0 4px;
+  }
+
+  .long-blank {
+    display: inline-block;
+    width: 140px;
+    border-bottom: 2px solid #334155;
+    margin: 0 4px;
+  }
+
+  .q-list {
+    list-style-position: inside;
+    font-size: 14.5px;
+  }
+
+  .q-list li {
+    margin-bottom: 9px;
+    padding: 7px 10px;
+    background-color: #f8fafc;
+    border-radius: 8px;
+  }
+
+  .word-bank {
+    background: #fef9c3;
+    border: 2px solid #fde047;
+    padding: 10px 14px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #854d0e;
+    font-size: 14.5px;
+  }
+
+  .choice-pill {
+    display: inline-block;
+    border: 1.5px solid #64748b;
+    padding: 1px 8px;
+    border-radius: 12px;
+    font-weight: bold;
+    background: #ffffff;
+  }
+
+  /* Categorization Boxes */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .cat-box {
+    border: 2px solid #94a3b8;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f8fafc;
+  }
+
+  .cat-box-head {
+    background: #0284c7;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+    padding: 6px;
+    font-size: 13.5px;
+  }
+
+  .cat-box-head.pink-bg { background: #db2777; }
+  .cat-box-head.green-bg { background: #059669; }
+  .cat-box-head.orange-bg { background: #ea580c; }
+
+  .cat-lines {
+    padding: 10px;
+  }
+
+  .cat-lines div {
+    border-bottom: 1.5px dashed #94a3b8;
+    height: 26px;
+    margin-bottom: 6px;
+  }
+
+  .mini-read-box {
+    background: #eef2ff;
+    border: 1.5px solid #c7d2fe;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  /* Answer Key */
+  .answer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+  }
+
+  .answer-box {
+    background: #ecfdf5;
+    border: 1.5px solid #6ee7b7;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .answer-box h4 {
+    color: #065f46;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #a7f3d0;
+    padding-bottom: 4px;
+  }
+
+  /* Responsive & Print Rules */
+  @media (max-width: 720px) {
+    body {
+      padding: 8px;
+    }
+    .match-grid, .dialogue-grid, .cat-grid, .food-grid-4, .meals-grid {
+      grid-template-columns: 1fr;
+    }
+    .header h1 {
+      font-size: 23px;
+    }
+  }
+
+  @media print {
+    body {
+      background: #ffffff;
+      padding: 0;
+    }
+    .container {
+      box-shadow: none;
+      max-width: 100%;
+    }
+    .toolbar {
+      display: none;
+    }
+    .card, .activity, .answer-box {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Teacher Esen</h1>
+    <div class="phone">0530 477 30 73</div>
+    <span class="unit-badge">2nd Grade English • Theme 6: LIFE IN THE CITY &amp; THE WORLD (The Healthy Food Festival)</span>
+  </div>
+
+  <!-- PRINT TOOLBAR -->
+  <div class="toolbar">
+    <button class="print-btn" onclick="window.print()">Yazdır / PDF Kaydet</button>
+  </div>
+
+  <div class="content">
+    <!-- PART 1: STUDY NOTES -->
+    <div class="section-banner">
+      <span>Konu Anlatımı</span>
+      <span>Theme 6</span>
+    </div>
+
+    <div class="study-stack">
+
+      <!-- SECTION A: BASIC FOOD TYPES, LIQUIDS, FRUITS & VEGETABLES -->
+      <div class="card card-green">
+        <div class="card-header">
+          <h3>A. Basic Food Types: Liquids, Fruits, Vegetables &amp; Basic Food (Yiyecek ve İçecek Grupları)</h3>
+          <span class="tag">Kelime Grupları</span>
+        </div>
+        <p class="explain-text">
+          Sağlıklı Beslenme Festivali (<em>The Healthy Food Festival</em>) kapsamında yiyecek ve içecekleri dört temel grupta öğreniriz: <strong>Liquids</strong> (sıvılar/içecekler), <strong>Fruits</strong> (meyveler), <strong>Vegetables</strong> (sebzeler) ve <strong>Basic Food</strong> (temel yiyecekler).
+        </p>
+
+        <div class="food-grid-4">
+          <div class="food-box">
+            <h4>1. Liquids (Sıvılar / İçecekler)</h4>
+            <ul>
+              <li><strong>water:</strong> su</li>
+              <li><strong>milk:</strong> süt</li>
+              <li><strong>orange juice:</strong> portakal suyu</li>
+              <li><strong>apple juice:</strong> elma suyu</li>
+              <li><strong>lemonade:</strong> limonata</li>
+              <li><strong>tea / soup:</strong> çay / çorba</li>
+              <li><strong>ayran:</strong> ayran</li>
+            </ul>
+          </div>
+          <div class="food-box">
+            <h4>2. Fruits (Meyveler)</h4>
+            <ul>
+              <li><strong>apple:</strong> elma</li>
+              <li><strong>banana:</strong> muz</li>
+              <li><strong>orange:</strong> portakal</li>
+              <li><strong>strawberry:</strong> çilek</li>
+              <li><strong>watermelon:</strong> karpuz</li>
+              <li><strong>grapes / pear:</strong> üzüm / armut</li>
+              <li><strong>peach / cherry:</strong> şeftali / kiraz</li>
+            </ul>
+          </div>
+          <div class="food-box">
+            <h4>3. Vegetables (Sebzeler)</h4>
+            <ul>
+              <li><strong>beans:</strong> fasulye</li>
+              <li><strong>tomato:</strong> domates</li>
+              <li><strong>cucumber:</strong> salatalık</li>
+              <li><strong>carrot:</strong> havuç</li>
+              <li><strong>potato:</strong> patates</li>
+              <li><strong>onion / pepper:</strong> soğan / biber</li>
+              <li><strong>broccoli / lettuce:</strong> brokoli / marul</li>
+            </ul>
+          </div>
+          <div class="food-box">
+            <h4>4. Basic Food (Temel Yiyecekler)</h4>
+            <ul>
+              <li><strong>bread:</strong> ekmek</li>
+              <li><strong>cheese:</strong> peynir</li>
+              <li><strong>egg:</strong> yumurta</li>
+              <li><strong>olive / olives:</strong> zeytin</li>
+              <li><strong>honey / butter:</strong> bal / tereyağı</li>
+              <li><strong>rice / pasta:</strong> pilav / makarna</li>
+              <li><strong>chicken / fish:</strong> tavuk / balık</li>
+              <li><strong>yoghurt / salad:</strong> yoğurt / salata</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION B: MEALS -->
+      <div class="card card-yellow">
+        <div class="card-header">
+          <h3>B. Meals of the Day (Günün Öğünleri)</h3>
+          <span class="tag">Öğünler</span>
+        </div>
+        <p class="explain-text">
+          Gün içinde yediğimiz ana öğünleri ve bu öğünlerde tükettiğimiz yiyecekleri ifade ederiz:
+        </p>
+
+        <div class="meals-grid">
+          <div class="meal-card">
+            <strong>breakfast (kahvaltı)</strong>
+            bread, cheese, egg, olive, honey, milk, tea
+          </div>
+          <div class="meal-card">
+            <strong>lunch (öğle yemeği)</strong>
+            soup, salad, pasta, chicken, water, ayran
+          </div>
+          <div class="meal-card">
+            <strong>dinner (akşam yemeği)</strong>
+            fish, rice, beans, vegetables, yoghurt
+          </div>
+          <div class="meal-card">
+            <strong>snack (ara öğün / atıştırmalık)</strong>
+            apple, banana, orange, nuts
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION C: DO YOU LIKE...? -->
+      <div class="card card-pink">
+        <div class="card-header">
+          <h3>C. Asking &amp; Talking About Likes: "Do you like...?" (Sevip Sevmediğimizi Sorma)</h3>
+          <span class="tag">Do You Like?</span>
+        </div>
+        <p class="explain-text">
+          Bir yiyeceği veya içeceği sevip sevmediğimizi sorarken <strong>"Do you like...?"</strong> kalıbını kullanırız. Soru sorarken sayılabilen yiyeceklerin sonuna <strong>-s</strong> çoğul eki (<em>beans, bananas, apples</em>), sayılamayan yiyecek ve içeceklerin sonuna ise <strong>ek getirmeyiz</strong> (<em>bread, milk, cheese</em>).
+        </p>
+
+        <div class="dialogue-grid">
+          <div class="dialogue-box pink-border">
+            <div class="q-line">Q: Do you like bread?</div>
+            <span class="tr-sub">(Ekmek sever misin?)</span>
+            <div class="a-line">A: Yes, I do. / No, I don’t.</div>
+            <span class="tr-sub">(Evet, severim. / Hayır, sevmem.)</span>
+          </div>
+          <div class="dialogue-box pink-border">
+            <div class="q-line">Q: Do you like beans?</div>
+            <span class="tr-sub">(Fasulye sever misin?)</span>
+            <div class="a-line">A: No, I don’t. / Yes, I do.</div>
+            <span class="tr-sub">(Hayır, sevmem. / Evet, severim.)</span>
+          </div>
+        </div>
+
+        <div class="tip-box">
+          <span class="tip-badge">KURAL</span> <strong>Do you like...?</strong> sorusuna her zaman <strong>"Yes, I do."</strong> veya <strong>"No, I don’t (do not)."</strong> şeklinde cevap verilir.
+        </div>
+      </div>
+
+      <!-- SECTION D: IS THERE A...? / ARE THERE ANY...? -->
+      <div class="card card-blue">
+        <div class="card-header">
+          <h3>D. Asking About Food in the Kitchen: "Is there a...? / Are there any...?"</h3>
+          <span class="tag">Mutfakta Ne Var?</span>
+        </div>
+        <p class="explain-text">
+          Mutfakta veya sepetimizde bir yiyeceğin bulunup bulunmadığını sorarken <strong>tekil</strong> yiyecekler için <strong>"Is there a/an...?"</strong>, <strong>çoğul</strong> yiyecekler için ise <strong>"Are there any...?"</strong> kalıbını kullanırız.
+        </p>
+
+        <div class="dialogue-grid">
+          <div class="dialogue-box">
+            <div class="q-line">Q: Is there a banana in the kitchen?</div>
+            <span class="tr-sub">(Mutfakta bir muz var mı? &rarr; Tekil)</span>
+            <div class="a-line">A: Yes, there is. / No, there isn’t.</div>
+            <span class="tr-sub">(Evet, var. / Hayır, yok.)</span>
+          </div>
+          <div class="dialogue-box">
+            <div class="q-line">Q: Are there any bananas in the kitchen?</div>
+            <span class="tr-sub">(Mutfakta hiç muz var mı? &rarr; Çoğul)</span>
+            <div class="a-line">A: Yes, there are. / No, there aren’t.</div>
+            <span class="tr-sub">(Evet, var. / Hayır, yok.)</span>
+          </div>
+        </div>
+
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th>Soru Kalıbı</th>
+              <th>Ne Zaman Kullanılır?</th>
+              <th>Olumlu Cevap</th>
+              <th>Olumsuz Cevap</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Is there a / an ...?</strong></td>
+              <td><strong>1 tane</strong> sayılabilen yiyecek sorulurken (<em>a banana, an apple</em>)</td>
+              <td><strong>Yes, there is.</strong></td>
+              <td><strong>No, there isn’t.</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Are there any ...?</strong></td>
+              <td><strong>Birden fazla (çoğul)</strong> yiyecek sorulurken (<em>any bananas, any carrots</em>)</td>
+              <td><strong>Yes, there are.</strong></td>
+              <td><strong>No, there aren’t.</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SECTION E: CAN I HAVE...? & WHAT HAVE YOU GOT IN YOUR BASKET? -->
+      <div class="card card-orange">
+        <div class="card-header">
+          <h3>E. Asking for Food Politely ("Can I have...?") &amp; Basket Game</h3>
+          <span class="tag">İsteme &amp; Sepet</span>
+        </div>
+        <p class="explain-text">
+          Sofrada veya festivalde bir yiyecek ya da içecek isterken kibar bir istek kalıbı olan <strong>"Can I have...?"</strong> (... alabilir miyim?) ifadesini kullanırız. Sepetimizdeki yiyecekleri sayarken ise <strong>"I’ve got..."</strong> kalıbını kurarız.
+        </p>
+
+        <div class="dialogue-grid">
+          <div class="dialogue-box orange-border">
+            <div class="q-line">Q: Can I have bread? / Can I have some water, please?</div>
+            <span class="tr-sub">(Ekmek alabilir miyim? / Biraz su alabilir miyim, lütfen?)</span>
+            <div class="a-line">A: Yes, you can. / No, you can’t.</div>
+            <span class="tr-sub">(Evet, alabilirsin. / Hayır, alamazsın.)</span>
+          </div>
+          <div class="dialogue-box orange-border">
+            <div class="q-line">Q: What have you got in your basket?</div>
+            <span class="tr-sub">(Sepetinde neler var?)</span>
+            <div class="a-line">A: I’ve got an apple, a banana and milk in my basket.</div>
+            <span class="tr-sub">(Sepetimde bir elma, bir muz ve süt var.)</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PART 2: WORKSHEET -->
+    <div class="section-banner worksheet-banner">
+      <span>2. ÇALIŞMA KAĞIDI (WORKSHEET)</span>
+      <span>Grade 2</span>
+    </div>
+
+    <div class="student-info">
+      <div>Name / Surname: _______________________</div>
+      <div>Class: 2 / ____ &nbsp;&nbsp; Number: ______</div>
+    </div>
+
+    <!-- Activity 1: Match the Questions with the Answers -->
+    <div class="activity">
+      <div class="activity-title">Activity 1: Match the Questions with the Answers (Sorularla Cevapları Eşleştir)</div>
+      <div class="match-grid">
+        <div class="match-col">
+          <p><strong>1.</strong> Do you like bread? <span class="blank-line"></span></p>
+          <p><strong>2.</strong> Do you like beans? <span class="blank-line"></span></p>
+          <p><strong>3.</strong> Is there a banana in the kitchen? <span class="blank-line"></span></p>
+          <p><strong>4.</strong> Are there any bananas in the kitchen? <span class="blank-line"></span></p>
+          <p><strong>5.</strong> Can I have bread, please? <span class="blank-line"></span></p>
+        </div>
+        <div class="match-col">
+          <p><strong>A)</strong> Yes, you can. Here you are.</p>
+          <p><strong>B)</strong> No, there aren’t.</p>
+          <p><strong>C)</strong> Yes, I do. I love bread.</p>
+          <p><strong>D)</strong> Yes, there is.</p>
+          <p><strong>E)</strong> No, I don’t.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity 2: Complete the Sentences -->
+    <div class="activity">
+      <div class="activity-title orange">Activity 2: Complete the Sentences (Cümleleri Kelime Kutusundan Tamamla)</div>
+      <div class="word-bank">
+        any &nbsp;&bull;&nbsp; Can &nbsp;&bull;&nbsp; do &nbsp;&bull;&nbsp; Is &nbsp;&bull;&nbsp; basket
+      </div>
+      <ol class="q-list">
+        <li>Do you like cheese? &mdash; Yes, I <span class="blank-line"></span> .</li>
+        <li><span class="blank-line"></span> there an apple in the kitchen? &mdash; Yes, there is.</li>
+        <li>Are there <span class="blank-line"></span> tomatoes in the kitchen? &mdash; No, there aren’t.</li>
+        <li><span class="blank-line"></span> I have water, please? &mdash; Yes, you can.</li>
+        <li>What have you got in your <span class="long-blank"></span> ? &mdash; I’ve got oranges.</li>
+      </ol>
+    </div>
+
+    <!-- Activity 3: Circle the Correct Option -->
+    <div class="activity">
+      <div class="activity-title pink">Activity 3: Circle the Correct Option (Doğru Seçeneği Yuvarlak İçine Al)</div>
+      <ol class="q-list">
+        <li><span class="choice-pill">Is / Are</span> there a banana in the kitchen?</li>
+        <li><span class="choice-pill">Is / Are</span> there any carrots in the basket?</li>
+        <li>Do you like milk? &mdash; No, I <span class="choice-pill">don’t / aren’t</span>.</li>
+        <li>Can I have orange juice? &mdash; Yes, you <span class="choice-pill">do / can</span>.</li>
+        <li>I’ve got <span class="choice-pill">a / an</span> apple in my basket.</li>
+      </ol>
+    </div>
+
+    <!-- Activity 4: Match Food and Drinks (Let's match!) -->
+    <div class="activity">
+      <div class="activity-title purple">Activity 4: Match the Food &amp; Drinks with the Meals (Yiyecekleri Öğünlerle Eşleştir)</div>
+      <div class="word-bank">
+        breakfast &nbsp;&bull;&nbsp; soup &nbsp;&bull;&nbsp; juice &nbsp;&bull;&nbsp; dinner
+      </div>
+      <ol class="q-list">
+        <li>Cheese, egg, olive and honey are for <span class="long-blank"></span> .</li>
+        <li>Orange <span class="long-blank"></span> and lemonade are healthy liquids.</li>
+        <li>Hot tomato <span class="long-blank"></span> is good for lunch.</li>
+        <li>Fish, salad and rice are for <span class="long-blank"></span> .</li>
+      </ol>
+    </div>
+
+    <!-- Activity 5: Odd One Out -->
+    <div class="activity">
+      <div class="activity-title teal">Activity 5: Odd One Out (Farklı Olan Kelimeyi Bul ve Yuvarlak İçine Al)</div>
+      <ol class="q-list">
+        <li>water &mdash; milk &mdash; lemonade &mdash; banana</li>
+        <li>apple &mdash; orange &mdash; carrot &mdash; strawberry</li>
+        <li>beans &mdash; tomato &mdash; cucumber &mdash; cheese</li>
+        <li>bread &mdash; egg &mdash; honey &mdash; watermelon</li>
+        <li>orange juice &mdash; potato &mdash; onion &mdash; pepper</li>
+      </ol>
+    </div>
+
+    <!-- Activity 6: Categorize and Read "The Healthy Food Festival" -->
+    <div class="activity">
+      <div class="activity-title indigo">Activity 6: Categorize and Read "The Healthy Food Festival" (Kelimeleri Sınıflandır ve Metni Cevapla)</div>
+      <div class="word-bank">
+        milk &nbsp;&bull;&nbsp; banana &nbsp;&bull;&nbsp; carrot &nbsp;&bull;&nbsp; bread &nbsp;&bull;&nbsp; water &nbsp;&bull;&nbsp; apple &nbsp;&bull;&nbsp; beans &nbsp;&bull;&nbsp; cheese &nbsp;&bull;&nbsp; orange juice &nbsp;&bull;&nbsp; strawberry &nbsp;&bull;&nbsp; tomato &nbsp;&bull;&nbsp; egg
+      </div>
+
+      <div class="cat-grid">
+        <div class="cat-box">
+          <div class="cat-box-head">Liquids (Sıvılar)</div>
+          <div class="cat-lines">
+            <div>1.</div>
+            <div>2.</div>
+            <div>3.</div>
+          </div>
+        </div>
+        <div class="cat-box">
+          <div class="cat-box-head pink-bg">Fruits (Meyveler)</div>
+          <div class="cat-lines">
+            <div>1.</div>
+            <div>2.</div>
+            <div>3.</div>
+          </div>
+        </div>
+        <div class="cat-box">
+          <div class="cat-box-head green-bg">Vegetables (Sebzeler)</div>
+          <div class="cat-lines">
+            <div>1.</div>
+            <div>2.</div>
+            <div>3.</div>
+          </div>
+        </div>
+        <div class="cat-box">
+          <div class="cat-box-head orange-bg">Basic Food (Temel Yiyecekler)</div>
+          <div class="cat-lines">
+            <div>1.</div>
+            <div>2.</div>
+            <div>3.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-read-box">
+        <strong>B. Read "The Healthy Food Festival" and answer the questions (Metni oku ve cevapla):</strong><br>
+        <em>"Welcome to <strong>The Healthy Food Festival</strong>! Look at my picnic basket. I’ve got <strong>bread</strong>, <strong>cheese</strong> and <strong>milk</strong> for breakfast. I like <strong>apples</strong> and <strong>bananas</strong>, too. There is a <strong>banana</strong> in my basket, and there are three red <strong>apples</strong>. I don’t like <strong>beans</strong>."</em>
+        <ol class="q-list" style="margin-top:8px;">
+          <li>What liquid has the speaker got in the basket? &rarr; He/She has got <span class="long-blank"></span> .</li>
+          <li>Are there any apples in the basket? &rarr; Yes, there are <span class="long-blank"></span> red apples.</li>
+          <li>Does the speaker like beans? &rarr; No, I <span class="long-blank"></span> .</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- PART 3: ANSWER KEY -->
+    <div class="section-banner answer-banner">
+      <span>3. CEVAP ANAHTARI (ANSWER KEY)</span>
+      <span>Teacher's Copy</span>
+    </div>
+
+    <div class="answer-grid">
+      <div class="answer-box">
+        <h4>Activity 1</h4>
+        <p>1. <strong>C</strong> &nbsp;|&nbsp; 2. <strong>E</strong> &nbsp;|&nbsp; 3. <strong>D</strong> &nbsp;|&nbsp; 4. <strong>B</strong> &nbsp;|&nbsp; 5. <strong>A</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 2</h4>
+        <p>1. <strong>do</strong> &nbsp;|&nbsp; 2. <strong>Is</strong> &nbsp;|&nbsp; 3. <strong>any</strong> &nbsp;|&nbsp; 4. <strong>Can</strong> &nbsp;|&nbsp; 5. <strong>basket</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 3</h4>
+        <p>1. <strong>Is</strong> &nbsp;|&nbsp; 2. <strong>Are</strong> &nbsp;|&nbsp; 3. <strong>don’t</strong> &nbsp;|&nbsp; 4. <strong>can</strong> &nbsp;|&nbsp; 5. <strong>an</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 4</h4>
+        <p>1. <strong>breakfast</strong> &nbsp;|&nbsp; 2. <strong>juice</strong> &nbsp;|&nbsp; 3. <strong>soup</strong> &nbsp;|&nbsp; 4. <strong>dinner</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 5</h4>
+        <p>1. <strong>banana</strong> &nbsp;|&nbsp; 2. <strong>carrot</strong> &nbsp;|&nbsp; 3. <strong>cheese</strong> &nbsp;|&nbsp; 4. <strong>watermelon</strong> &nbsp;|&nbsp; 5. <strong>orange juice</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 6</h4>
+        <p>
+          <strong>Liquids:</strong> milk, water, orange juice<br>
+          <strong>Fruits:</strong> banana, apple, strawberry<br>
+          <strong>Vegetables:</strong> carrot, beans, tomato<br>
+          <strong>Basic Food:</strong> bread, cheese, egg<br>
+          <strong>B:</strong> 1. <strong>milk</strong> &nbsp;|&nbsp; 2. <strong>three (3)</strong> &nbsp;|&nbsp; 3. <strong>don’t</strong>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
+```[cite: 6]
