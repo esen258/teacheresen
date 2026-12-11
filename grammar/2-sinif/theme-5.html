@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 2 - Theme 5: Homes &amp; Houses &amp; Neighbourhoods | Teacher Esen</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f0f4f8;
+    color: #1e293b;
+    line-height: 1.55;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #059669, #0284c7, #6366f1);
+    color: #ffffff;
+    text-align: center;
+    padding: 24px 16px;
+    border-bottom: 5px solid #facc15;
+  }
+
+  .header h1 {
+    font-size: 28px;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  .header .phone {
+    font-size: 16px;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.2);
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+
+  .header .unit-badge {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+    color: #fef08a;
+    margin-top: 6px;
+  }
+
+  /* Print Button */
+  .toolbar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 12px 24px 0;
+  }
+
+  .print-btn {
+    background-color: #10b981;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .print-btn:hover {
+    background-color: #059669;
+  }
+
+  .content {
+    padding: 20px 24px 32px;
+  }
+
+  .section-banner {
+    background-color: #1e3a8a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 24px 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .section-banner.worksheet-banner {
+    background-color: #d97706;
+    page-break-before: always;
+  }
+
+  .section-banner.answer-banner {
+    background-color: #059669;
+    page-break-before: always;
+  }
+
+  .study-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .card {
+    border-radius: 12px;
+    padding: 18px;
+    border: 2px solid #e2e8f0;
+  }
+
+  .card-blue { background-color: #eff6ff; border-color: #93c5fd; }
+  .card-pink { background-color: #fdf2f8; border-color: #f9a8d4; }
+  .card-yellow { background-color: #fefce8; border-color: #fde047; }
+  .card-green { background-color: #ecfdf5; border-color: #6ee7b7; }
+  .card-purple { background-color: #f5f3ff; border-color: #c4b5fd; }
+  .card-orange { background-color: #fff7ed; border-color: #fdba74; }
+  .card-cyan { background-color: #ecfeff; border-color: #67e8f9; }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px dashed rgba(0, 0, 0, 0.12);
+    gap: 8px;
+  }
+
+  .card-header h3 {
+    font-size: 17px;
+    color: #0f172a;
+  }
+
+  .tag {
+    font-size: 12px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    color: #334155;
+    white-space: nowrap;
+  }
+
+  .explain-text {
+    font-size: 14.5px;
+    margin-bottom: 12px;
+    color: #334155;
+  }
+
+  .dialogue-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .dialogue-box {
+    background: #ffffff;
+    border-left: 4px solid #2563eb;
+    padding: 10px 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    font-size: 14px;
+  }
+
+  .dialogue-box.pink-border { border-left-color: #db2777; }
+  .dialogue-box.green-border { border-left-color: #059669; }
+  .dialogue-box.purple-border { border-left-color: #7c3aed; }
+  .dialogue-box.orange-border { border-left-color: #ea580c; }
+  .dialogue-box.cyan-border { border-left-color: #0891b2; }
+
+  .q-line {
+    font-weight: bold;
+    color: #1e3a8a;
+  }
+
+  .a-line {
+    font-weight: bold;
+    color: #0f172a;
+    margin-top: 3px;
+  }
+
+  .tr-sub {
+    display: block;
+    font-weight: normal;
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  .tip-box {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    margin-top: 10px;
+  }
+
+  .tip-badge {
+    display: inline-block;
+    background: #facc15;
+    color: #713f12;
+    font-weight: bold;
+    padding: 1px 8px;
+    border-radius: 6px;
+    margin-right: 6px;
+    font-size: 12px;
+  }
+
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  .mini-table th, .mini-table td {
+    border: 1px solid #e2e8f0;
+    padding: 8px 12px;
+    text-align: left;
+  }
+
+  .mini-table th {
+    background-color: #f8fafc;
+    font-weight: bold;
+    color: #0f172a;
+  }
+
+  /* Vocab Grid */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .vocab-chip {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+
+  .vocab-chip strong {
+    color: #1d4ed8;
+    display: block;
+  }
+
+  /* Room Furniture Grid */
+  .room-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .room-box {
+    background: #ffffff;
+    border: 1.5px solid #fdba74;
+    border-radius: 10px;
+    padding: 11px;
+  }
+
+  .room-box h4 {
+    font-size: 14.5px;
+    color: #c2410c;
+    margin-bottom: 7px;
+    border-bottom: 1px solid #fed7aa;
+    padding-bottom: 4px;
+  }
+
+  .room-box ul {
+    list-style: none;
+    font-size: 13.5px;
+  }
+
+  .room-box li {
+    margin-bottom: 4px;
+  }
+
+  /* 2-Column Group */
+  .group-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .group-box {
+    background: #ffffff;
+    border: 1.5px solid #f9a8d4;
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .group-box h4 {
+    font-size: 14.5px;
+    color: #be185d;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #fce7f3;
+    padding-bottom: 4px;
+  }
+
+  .group-box ul {
+    list-style: none;
+    font-size: 13.5px;
+  }
+
+  .group-box li {
+    margin-bottom: 5px;
+  }
+
+  /* Student Info Box */
+  .student-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    background-color: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-weight: bold;
+    font-size: 15px;
+  }
+
+  .student-info div {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  /* Worksheet Activities */
+  .activity {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .activity-title {
+    display: inline-block;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 15px;
+    padding: 5px 14px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+
+  .activity-title.orange { background-color: #f97316; }
+  .activity-title.purple { background-color: #8b5cf6; }
+  .activity-title.pink { background-color: #ec4899; }
+  .activity-title.teal { background-color: #0d9488; }
+  .activity-title.indigo { background-color: #4f46e5; }
+
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .match-col p {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 14.5px;
+  }
+
+  .blank-line {
+    display: inline-block;
+    width: 65px;
+    border-bottom: 2px solid #334155;
+    margin: 0 4px;
+  }
+
+  .long-blank {
+    display: inline-block;
+    width: 140px;
+    border-bottom: 2px solid #334155;
+    margin: 0 4px;
+  }
+
+  .q-list {
+    list-style-position: inside;
+    font-size: 14.5px;
+  }
+
+  .q-list li {
+    margin-bottom: 9px;
+    padding: 7px 10px;
+    background-color: #f8fafc;
+    border-radius: 8px;
+  }
+
+  .word-bank {
+    background: #fef9c3;
+    border: 2px solid #fde047;
+    padding: 10px 14px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #854d0e;
+    font-size: 14.5px;
+  }
+
+  .choice-pill {
+    display: inline-block;
+    border: 1.5px solid #64748b;
+    padding: 1px 8px;
+    border-radius: 12px;
+    font-weight: bold;
+    background: #ffffff;
+  }
+
+  /* Categorization Boxes */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .cat-box {
+    border: 2px solid #94a3b8;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f8fafc;
+  }
+
+  .cat-box-head {
+    background: #4f46e5;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+    padding: 6px;
+    font-size: 14px;
+  }
+
+  .cat-box-head.pink-bg { background: #db2777; }
+  .cat-box-head.cyan-bg { background: #0891b2; }
+
+  .cat-lines {
+    padding: 10px;
+  }
+
+  .cat-lines div {
+    border-bottom: 1.5px dashed #94a3b8;
+    height: 26px;
+    margin-bottom: 6px;
+  }
+
+  .mini-read-box {
+    background: #eef2ff;
+    border: 1.5px solid #c7d2fe;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  /* Answer Key */
+  .answer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+  }
+
+  .answer-box {
+    background: #ecfdf5;
+    border: 1.5px solid #6ee7b7;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .answer-box h4 {
+    color: #065f46;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #a7f3d0;
+    padding-bottom: 4px;
+  }
+
+  /* Responsive & Print Rules */
+  @media (max-width: 650px) {
+    body {
+      padding: 8px;
+    }
+    .match-grid, .dialogue-grid, .cat-grid, .group-grid-2, .room-grid {
+      grid-template-columns: 1fr;
+    }
+    .header h1 {
+      font-size: 23px;
+    }
+  }
+
+  @media print {
+    body {
+      background: #ffffff;
+      padding: 0;
+    }
+    .container {
+      box-shadow: none;
+      max-width: 100%;
+    }
+    .toolbar {
+      display: none;
+    }
+    .card, .activity, .answer-box {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Teacher Esen</h1>
+    <div class="phone">0530 477 30 73</div>
+    <span class="unit-badge">2nd Grade English • Theme 5: HOMES &amp; HOUSES &amp; NEIGHBOURHOODS (Home Sweet Home)</span>
+  </div>
+
+  <!-- PRINT TOOLBAR -->
+  <div class="toolbar">
+    <button class="print-btn" onclick="window.print()">Yazdır / PDF Kaydet</button>
+  </div>
+
+  <div class="content">
+    <!-- PART 1: STUDY NOTES -->
+    <div class="section-banner">
+      <span>Konu Anlatımı</span>
+      <span>Theme 5</span>
+    </div>
+
+    <div class="study-stack">
+
+      <!-- SECTION A: PARTS & ROOMS OF THE HOUSE -->
+      <div class="card card-blue">
+        <div class="card-header">
+          <h3>A. Parts &amp; Rooms of the House (Evin Bölümleri ve Odaları)</h3>
+          <span class="tag">Evimiz</span>
+        </div>
+        <p class="explain-text">
+          Evimizin bölümlerini ve odalarını İngilizce olarak öğrenirken hem iç mekanları hem de bahçe-garaj gibi dış bölümleri kullanırız. Bir odanın içinde olduğunu söylerken önüne <strong>"in the ..."</strong> getiririz.
+        </p>
+
+        <div class="vocab-grid">
+          <div class="vocab-chip"><strong>house / home</strong>ev / yuva</div>
+          <div class="vocab-chip"><strong>sitting room / living room</strong>oturma odası / salon</div>
+          <div class="vocab-chip"><strong>bedroom</strong>yatak odası</div>
+          <div class="vocab-chip"><strong>kitchen</strong>mutfak</div>
+          <div class="vocab-chip"><strong>bathroom</strong>banyo</div>
+          <div class="vocab-chip"><strong>dining room</strong>yemek odası</div>
+          <div class="vocab-chip"><strong>study room</strong>çalışma odası</div>
+          <div class="vocab-chip"><strong>playroom</strong>oyun odası</div>
+          <div class="vocab-chip"><strong>garden</strong>bahçe</div>
+          <div class="vocab-chip"><strong>garage</strong>garaj</div>
+          <div class="vocab-chip"><strong>balcony</strong>balkon</div>
+          <div class="vocab-chip"><strong>roof / door / window</strong>çatı / kapı / pencere</div>
+        </div>
+      </div>
+
+      <!-- SECTION B: HOUSE FURNITURE & WHERE IS...? -->
+      <div class="card card-orange">
+        <div class="card-header">
+          <h3>B. House Furniture &amp; "Where’s / Where is...?" (Ev Eşyaları ve Yer Sorma)</h3>
+          <span class="tag">Eşyalar &amp; Yer</span>
+        </div>
+        <p class="explain-text">
+          Evdeki bir eşyanın veya evcil hayvanın nerede olduğunu sormak için <strong>"Where’s...?"</strong> (Nerede?) soru kalıbını kullanırız. Cevap verirken <strong>"is in the + oda adı"</strong> yapısını kurarız.
+        </p>
+
+        <div class="dialogue-grid">
+          <div class="dialogue-box orange-border">
+            <div class="q-line">Q: Where’s the bed? / Where is the bed?</div>
+            <span class="tr-sub">(Yatak nerede?)</span>
+            <div class="a-line">A: The bed is in the bedroom. / It’s in the bedroom.</div>
+            <span class="tr-sub">(Yatak yatak odasında.)</span>
+          </div>
+          <div class="dialogue-box orange-border">
+            <div class="q-line">Q: Where’s the cat? / Where is the cat?</div>
+            <span class="tr-sub">(Kedi nerede?)</span>
+            <div class="a-line">A: The cat is in the kitchen. / It’s in the kitchen.</div>
+            <span class="tr-sub">(Kedi mutfakta.)</span>
+          </div>
+        </div>
+
+        <div class="room-grid">
+          <div class="room-box">
+            <h4>Bedroom (Yatak Odası)</h4>
+            <ul>
+              <li><strong>bed:</strong> yatak</li>
+              <li><strong>wardrobe:</strong> gardırop</li>
+              <li><strong>pillow / blanket:</strong> yastık / battaniye</li>
+              <li><strong>lamp:</strong> gece lambası</li>
+            </ul>
+          </div>
+          <div class="room-box">
+            <h4>Sitting Room (Oturma Odası)</h4>
+            <ul>
+              <li><strong>sofa / couch:</strong> kanepe / koltuk</li>
+              <li><strong>armchair:</strong> tekli koltuk</li>
+              <li><strong>carpet / rug:</strong> halı / kilim</li>
+              <li><strong>television (TV):</strong> televizyon</li>
+            </ul>
+          </div>
+          <div class="room-box">
+            <h4>Kitchen (Mutfak)</h4>
+            <ul>
+              <li><strong>fridge:</strong> buzdolabı</li>
+              <li><strong>table / chair:</strong> masa / sandalye</li>
+              <li><strong>cupboard:</strong> mutfak dolabı</li>
+              <li><strong>oven / cooker:</strong> fırın / ocak</li>
+            </ul>
+          </div>
+          <div class="room-box">
+            <h4>Bathroom (Banyo)</h4>
+            <ul>
+              <li><strong>bath / bathtub:</strong> küvet</li>
+              <li><strong>shower:</strong> duş</li>
+              <li><strong>sink / washbasin:</strong> lavabo</li>
+              <li><strong>mirror / towel:</strong> ayna / havlu</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION C: PETS IN THE HOUSE & PARTS OF THE BODY OF A PET -->
+      <div class="card card-pink">
+        <div class="card-header">
+          <h3>C. Pets in the House &amp; Parts of the Body of a Pet (Evcil Hayvanlar ve Vücut Bölümleri)</h3>
+          <span class="tag">Evcil Hayvanlar</span>
+        </div>
+        <p class="explain-text">
+          Evimizde beslediğimiz evcil hayvanları (<strong>pets</strong>) ve bu hayvanların vücut bölümlerini tanırız. Hayvanların kuyruk, pati, bıyık ve gaga gibi özel vücut bölümleri vardır.
+        </p>
+
+        <div class="group-grid-2">
+          <div class="group-box">
+            <h4>1. Pets in the House (Evcil Hayvanlar)</h4>
+            <ul>
+              <li><strong>cat / kitten:</strong> kedi / yavru kedi</li>
+              <li><strong>dog / puppy:</strong> köpek / yavru köpek</li>
+              <li><strong>bird / parrot:</strong> kuş / papağan</li>
+              <li><strong>fish / goldfish:</strong> balık / japon balığı</li>
+              <li><strong>rabbit:</strong> tavşan</li>
+              <li><strong>turtle / tortoise:</strong> kaplumbağa</li>
+              <li><strong>hamster:</strong> hamster</li>
+            </ul>
+          </div>
+          <div class="group-box">
+            <h4>2. Parts of the Body of a Pet (Hayvanın Vücut Bölümleri)</h4>
+            <ul>
+              <li><strong>tail:</strong> kuyruk</li>
+              <li><strong>paw / paws:</strong> pati / patiler</li>
+              <li><strong>whiskers:</strong> bıyıklar (kedi/tavşan bıyığı)</li>
+              <li><strong>fur:</strong> kürk / tüy</li>
+              <li><strong>ear / ears:</strong> kulak / kulaklar</li>
+              <li><strong>wing / beak / feather:</strong> kanat / gaga / kuş tüyü</li>
+              <li><strong>fin / scale:</strong> yüzgeç / balık pulu</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tip-box">
+          <span class="tip-badge">ÖRNEK</span> A cat has got a long <strong>tail</strong>, four <strong>paws</strong> and <strong>whiskers</strong>. (Bir kedinin uzun bir kuyruğu, dört patisi ve bıyıkları vardır.)
+        </div>
+      </div>
+
+      <!-- SECTION D: HAVE GOT / HAS GOT -->
+      <div class="card card-green">
+        <div class="card-header">
+          <h3>D. Talking About Possessions: "Have got / Has got" (Sahiplik Bildirme)</h3>
+          <span class="tag">Have Got / Has Got</span>
+        </div>
+        <p class="explain-text">
+          Sahip olduğumuz evi, odaları veya evcil hayvanları anlatırken <strong>have got</strong> (kısaca <strong>’ve got</strong>) ve <strong>has got</strong> (kısaca <strong>’s got</strong>) kalıplarını kullanırız.
+        </p>
+
+        <div class="dialogue-grid">
+          <div class="dialogue-box green-border">
+            <div class="q-line">We’ve got a house. / We have got a house.</div>
+            <span class="tr-sub">(Bizim bir evimiz var.)</span>
+            <div class="a-line">We’ve got two pets. / We have got two pets.</div>
+            <span class="tr-sub">(Bizim iki evcil hayvanımız var.)</span>
+          </div>
+          <div class="dialogue-box green-border">
+            <div class="q-line">I’ve got a cute rabbit.</div>
+            <span class="tr-sub">(Benim sevimli bir tavşanım var.)</span>
+            <div class="a-line">It’s got long ears and a short tail.</div>
+            <span class="tr-sub">(Onun uzun kulakları ve kısa bir kuyruğu var.)</span>
+          </div>
+        </div>
+
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th>Özne (Kişi / Varlık)</th>
+              <th>Kullanılan Kalıp</th>
+              <th>Kısa Yazılış</th>
+              <th>Örnek Cümle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>I / We / You / They</strong></td>
+              <td><strong>have got</strong></td>
+              <td>I’ve got / We’ve got</td>
+              <td>We<strong>’ve got</strong> a big garden. (Büyük bir bahçemiz var.)</td>
+            </tr>
+            <tr>
+              <td><strong>He / She / It</strong></td>
+              <td><strong>has got</strong></td>
+              <td>He’s got / She’s got / It’s got</td>
+              <td>The dog <strong>has got</strong> four paws. (Köpeğin dört patisi var.)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SECTION E: THERE IS / THERE ARE -->
+      <div class="card card-purple">
+        <div class="card-header">
+          <h3>E. Saying What is in a Room: "There is / There are" (... Var)</h3>
+          <span class="tag">There is / Are</span>
+        </div>
+        <p class="explain-text">
+          Bir odanın içinde kaç tane eşya veya hayvan bulunduğunu söylerken tekil varlıklar için <strong>"There is"</strong>, birden fazla (çoğul) varlıklar için ise <strong>"There are"</strong> yapısını kullanırız.
+        </p>
+
+        <div class="dialogue-grid">
+          <div class="dialogue-box purple-border">
+            <div class="q-line">There are five cats in the sitting room.</div>
+            <span class="tr-sub">(Oturma odasında beş kedi var. &rarr; Çoğul: 5 kedi)</span>
+            <div class="a-line">There are two beds in the bedroom.</div>
+            <span class="tr-sub">(Yatak odasında iki yatak var. &rarr; Çoğul: 2 yatak)</span>
+          </div>
+          <div class="dialogue-box purple-border">
+            <div class="q-line">There is a sofa in the sitting room.</div>
+            <span class="tr-sub">(Oturma odasında bir kanepe var. &rarr; Tekil: 1 kanepe)</span>
+            <div class="a-line">There is a fridge in the kitchen.</div>
+            <span class="tr-sub">(Mutfakta bir buzdolabı var. &rarr; Tekil: 1 buzdolabı)</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PART 2: WORKSHEET -->
+    <div class="section-banner worksheet-banner">
+      <span>2. ÇALIŞMA KAĞIDI (WORKSHEET)</span>
+      <span>Grade 2</span>
+    </div>
+
+    <div class="student-info">
+      <div>Name / Surname: _______________________</div>
+      <div>Class: 2 / ____ &nbsp;&nbsp; Number: ______</div>
+    </div>
+
+    <!-- Activity 1: Match the Questions with the Answers -->
+    <div class="activity">
+      <div class="activity-title">Activity 1: Match the Questions with the Answers (Sorularla Cevapları Eşleştir)</div>
+      <div class="match-grid">
+        <div class="match-col">
+          <p><strong>1.</strong> Where’s the bed? <span class="blank-line"></span></p>
+          <p><strong>2.</strong> Where’s the cat? <span class="blank-line"></span></p>
+          <p><strong>3.</strong> What have you got? <span class="blank-line"></span></p>
+          <p><strong>4.</strong> Where is the fridge? <span class="blank-line"></span></p>
+          <p><strong>5.</strong> How many cats are there? <span class="blank-line"></span></p>
+        </div>
+        <div class="match-col">
+          <p><strong>A)</strong> It’s in the kitchen.</p>
+          <p><strong>B)</strong> There are five cats in the sitting room.</p>
+          <p><strong>C)</strong> The bed is in the bedroom.</p>
+          <p><strong>D)</strong> We’ve got a house and two pets.</p>
+          <p><strong>E)</strong> The cat is in the garden.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity 2: Look, Complete and Say -->
+    <div class="activity">
+      <div class="activity-title orange">Activity 2: Complete the Sentences (Cümleleri Kelime Kutusundan Tamamla)</div>
+      <div class="word-bank">
+        kitchen &nbsp;&bull;&nbsp; tail &nbsp;&bull;&nbsp; bedroom &nbsp;&bull;&nbsp; pets &nbsp;&bull;&nbsp; sitting room
+      </div>
+      <ol class="q-list">
+        <li>We’ve got two <span class="long-blank"></span> : a cat and a dog.</li>
+        <li>Where’s the bed? &mdash; The bed is in the <span class="long-blank"></span> .</li>
+        <li>The fridge is in the <span class="long-blank"></span> .</li>
+        <li>There are five cats in the <span class="long-blank"></span> .</li>
+        <li>A cat has got four paws and a long <span class="long-blank"></span> .</li>
+      </ol>
+    </div>
+
+    <!-- Activity 3: Circle the Correct Option -->
+    <div class="activity">
+      <div class="activity-title pink">Activity 3: Circle the Correct Option (Doğru Seçeneği Yuvarlak İçine Al)</div>
+      <ol class="q-list">
+        <li>We <span class="choice-pill">have got / has got</span> a big house.</li>
+        <li>The rabbit <span class="choice-pill">have got / has got</span> long ears.</li>
+        <li>There <span class="choice-pill">is / are</span> five cats in the sitting room.</li>
+        <li>There <span class="choice-pill">is / are</span> a sofa in the living room.</li>
+        <li>Where’s the bath? &mdash; It’s in the <span class="choice-pill">bathroom / garage</span>.</li>
+      </ol>
+    </div>
+
+    <!-- Activity 4: Match the Furniture with the Room -->
+    <div class="activity">
+      <div class="activity-title purple">Activity 4: Where is the Furniture? (Eşyaları Doğru Oda ile Tamamla)</div>
+      <div class="word-bank">
+        bathroom &nbsp;&bull;&nbsp; kitchen &nbsp;&bull;&nbsp; sitting room &nbsp;&bull;&nbsp; bedroom
+      </div>
+      <ol class="q-list">
+        <li>The sofa is in the <span class="long-blank"></span> .</li>
+        <li>The wardrobe is in the <span class="long-blank"></span> .</li>
+        <li>The bathtub is in the <span class="long-blank"></span> .</li>
+        <li>The oven is in the <span class="long-blank"></span> .</li>
+      </ol>
+    </div>
+
+    <!-- Activity 5: Odd One Out -->
+    <div class="activity">
+      <div class="activity-title teal">Activity 5: Odd One Out (Farklı Olan Kelimeyi Bul ve Yuvarlak İçine Al)</div>
+      <ol class="q-list">
+        <li>kitchen &mdash; bedroom &mdash; bathroom &mdash; rabbit</li>
+        <li>cat &mdash; dog &mdash; sofa &mdash; turtle</li>
+        <li>bed &mdash; wardrobe &mdash; fridge &mdash; parrot</li>
+        <li>tail &mdash; paw &mdash; whiskers &mdash; garage</li>
+        <li>armchair &mdash; carpet &mdash; hamster &mdash; table</li>
+      </ol>
+    </div>
+
+    <!-- Activity 6: Categorize and Read "Home Sweet Home" -->
+    <div class="activity">
+      <div class="activity-title indigo">Activity 6: Categorize and Read "Home Sweet Home" (Kelimeleri Sınıflandır ve Metni Cevapla)</div>
+      <div class="word-bank">
+        kitchen &nbsp;&bull;&nbsp; sofa &nbsp;&bull;&nbsp; parrot &nbsp;&bull;&nbsp; bedroom &nbsp;&bull;&nbsp; bed &nbsp;&bull;&nbsp; rabbit &nbsp;&bull;&nbsp; garden &nbsp;&bull;&nbsp; fridge &nbsp;&bull;&nbsp; turtle
+      </div>
+
+      <div class="cat-grid">
+        <div class="cat-box">
+          <div class="cat-box-head">Parts of the House (Evin Bölümleri)</div>
+          <div class="cat-lines">
+            <div>1.</div>
+            <div>2.</div>
+            <div>3.</div>
+          </div>
+        </div>
+        <div class="cat-box">
+          <div class="cat-box-head pink-bg">House Furniture (Ev Eşyaları)</div>
+          <div class="cat-lines">
+            <div>1.</div>
+            <div>2.</div>
+            <div>3.</div>
+          </div>
+        </div>
+        <div class="cat-box">
+          <div class="cat-box-head cyan-bg">Pets in the House (Evcil Hayvanlar)</div>
+          <div class="cat-lines">
+            <div>1.</div>
+            <div>2.</div>
+            <div>3.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-read-box">
+        <strong>B. Read "Home Sweet Home" and answer the questions (Metni oku ve cevapla):</strong><br>
+        <em>"Hello! Welcome to our home! We’ve got a <strong>house</strong> with a big <strong>garden</strong>. We’ve got two <strong>pets</strong>: a white <strong>cat</strong> and a brown <strong>dog</strong>. Look! The cat is in the <strong>kitchen</strong>. It’s got a long <strong>tail</strong>. There are <strong>three</strong> chairs and a table in the kitchen."</em>
+        <ol class="q-list" style="margin-top:8px;">
+          <li>How many pets have they got? &rarr; They’ve got <span class="long-blank"></span> pets.</li>
+          <li>Where is the cat? &rarr; The cat is in the <span class="long-blank"></span> .</li>
+          <li>How many chairs are there in the kitchen? &rarr; There are <span class="long-blank"></span> chairs.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- PART 3: ANSWER KEY -->
+    <div class="section-banner answer-banner">
+      <span>3. CEVAP ANAHTARI (ANSWER KEY)</span>
+      <span>Teacher's Copy</span>
+    </div>
+
+    <div class="answer-grid">
+      <div class="answer-box">
+        <h4>Activity 1</h4>
+        <p>1. <strong>C</strong> &nbsp;|&nbsp; 2. <strong>E</strong> &nbsp;|&nbsp; 3. <strong>D</strong> &nbsp;|&nbsp; 4. <strong>A</strong> &nbsp;|&nbsp; 5. <strong>B</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 2</h4>
+        <p>1. <strong>pets</strong> &nbsp;|&nbsp; 2. <strong>bedroom</strong> &nbsp;|&nbsp; 3. <strong>kitchen</strong> &nbsp;|&nbsp; 4. <strong>sitting room</strong> &nbsp;|&nbsp; 5. <strong>tail</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 3</h4>
+        <p>1. <strong>have got</strong> &nbsp;|&nbsp; 2. <strong>has got</strong> &nbsp;|&nbsp; 3. <strong>are</strong> &nbsp;|&nbsp; 4. <strong>is</strong> &nbsp;|&nbsp; 5. <strong>bathroom</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 4</h4>
+        <p>1. <strong>sitting room</strong> &nbsp;|&nbsp; 2. <strong>bedroom</strong> &nbsp;|&nbsp; 3. <strong>bathroom</strong> &nbsp;|&nbsp; 4. <strong>kitchen</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 5</h4>
+        <p>1. <strong>rabbit</strong> &nbsp;|&nbsp; 2. <strong>sofa</strong> &nbsp;|&nbsp; 3. <strong>parrot</strong> &nbsp;|&nbsp; 4. <strong>garage</strong> &nbsp;|&nbsp; 5. <strong>hamster</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 6</h4>
+        <p>
+          <strong>House Parts:</strong> kitchen, bedroom, garden<br>
+          <strong>Furniture:</strong> sofa, bed, fridge<br>
+          <strong>Pets:</strong> parrot, rabbit, turtle<br>
+          <strong>B:</strong> 1. <strong>two (2)</strong> &nbsp;|&nbsp; 2. <strong>kitchen</strong> &nbsp;|&nbsp; 3. <strong>three (3)</strong>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
+```[cite: 5]
