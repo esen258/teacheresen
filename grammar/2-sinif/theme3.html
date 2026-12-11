@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 2 - Theme 2: Classroom Life | Teacher Esen</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f0f4f8;
+    color: #1e293b;
+    line-height: 1.55;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #0d9488, #0284c7, #2563eb);
+    color: #ffffff;
+    text-align: center;
+    padding: 24px 16px;
+    border-bottom: 5px solid #facc15;
+  }
+
+  .header h1 {
+    font-size: 28px;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  .header .phone {
+    font-size: 16px;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.2);
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+
+  .header .unit-badge {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+    color: #fef08a;
+    margin-top: 6px;
+  }
+
+  /* Print Button */
+  .toolbar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 12px 24px 0;
+  }
+
+  .print-btn {
+    background-color: #10b981;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .print-btn:hover {
+    background-color: #059669;
+  }
+
+  .content {
+    padding: 20px 24px 32px;
+  }
+
+  .section-banner {
+    background-color: #1e3a8a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 24px 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .section-banner.worksheet-banner {
+    background-color: #d97706;
+    page-break-before: always;
+  }
+
+  .section-banner.answer-banner {
+    background-color: #059669;
+    page-break-before: always;
+  }
+
+  .study-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .card {
+    border-radius: 12px;
+    padding: 18px;
+    border: 2px solid #e2e8f0;
+  }
+
+  .card-blue { background-color: #eff6ff; border-color: #93c5fd; }
+  .card-pink { background-color: #fdf2f8; border-color: #f9a8d4; }
+  .card-yellow { background-color: #fefce8; border-color: #fde047; }
+  .card-green { background-color: #ecfdf5; border-color: #6ee7b7; }
+  .card-purple { background-color: #f5f3ff; border-color: #c4b5fd; }
+  .card-orange { background-color: #fff7ed; border-color: #fdba74; }
+  .card-cyan { background-color: #ecfeff; border-color: #67e8f9; }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px dashed rgba(0, 0, 0, 0.12);
+    gap: 8px;
+  }
+
+  .card-header h3 {
+    font-size: 17px;
+    color: #0f172a;
+  }
+
+  .tag {
+    font-size: 12px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    color: #334155;
+    white-space: nowrap;
+  }
+
+  .explain-text {
+    font-size: 14.5px;
+    margin-bottom: 12px;
+    color: #334155;
+  }
+
+  .dialogue-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .dialogue-box {
+    background: #ffffff;
+    border-left: 4px solid #2563eb;
+    padding: 10px 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    font-size: 14px;
+  }
+
+  .dialogue-box.pink-border { border-left-color: #db2777; }
+  .dialogue-box.green-border { border-left-color: #059669; }
+  .dialogue-box.purple-border { border-left-color: #7c3aed; }
+  .dialogue-box.orange-border { border-left-color: #ea580c; }
+  .dialogue-box.cyan-border { border-left-color: #0891b2; }
+
+  .q-line {
+    font-weight: bold;
+    color: #1e3a8a;
+  }
+
+  .a-line {
+    font-weight: bold;
+    color: #0f172a;
+    margin-top: 3px;
+  }
+
+  .tr-sub {
+    display: block;
+    font-weight: normal;
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  .tip-box {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    margin-top: 10px;
+  }
+
+  .tip-badge {
+    display: inline-block;
+    background: #facc15;
+    color: #713f12;
+    font-weight: bold;
+    padding: 1px 8px;
+    border-radius: 6px;
+    margin-right: 6px;
+    font-size: 12px;
+  }
+
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  .mini-table th, .mini-table td {
+    border: 1px solid #e2e8f0;
+    padding: 8px 12px;
+    text-align: left;
+  }
+
+  .mini-table th {
+    background-color: #f8fafc;
+    font-weight: bold;
+    color: #0f172a;
+  }
+
+  /* 3-Column Vocab Group */
+  .group-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .group-box {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .group-box h4 {
+    font-size: 14.5px;
+    color: #1d4ed8;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+  }
+
+  .group-box ul {
+    list-style: none;
+    font-size: 13.5px;
+  }
+
+  .group-box li {
+    margin-bottom: 5px;
+  }
+
+  /* Colour Swatches */
+  .colour-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .colour-card {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 8px;
+    text-align: center;
+    font-size: 13.5px;
+  }
+
+  .swatch {
+    width: 100%;
+    height: 28px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+  }
+
+  /* Numbers 1-20 Grid */
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .num-chip {
+    background: #ffffff;
+    border: 1.5px solid #a7f3d0;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .num-badge {
+    background: #059669;
+    color: #ffffff;
+    font-weight: bold;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12.5px;
+    flex-shrink: 0;
+  }
+
+  /* Weather & Instructions Grid */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .vocab-chip {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+
+  .vocab-chip strong {
+    color: #0f172a;
+    display: block;
+  }
+
+  /* Student Info Box */
+  .student-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    background-color: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-weight: bold;
+    font-size: 15px;
+  }
+
+  .student-info div {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  /* Worksheet Activities */
+  .activity {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .activity-title {
+    display: inline-block;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 15px;
+    padding: 5px 14px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+
+  .activity-title.orange { background-color: #f97316; }
+  .activity-title.purple { background-color: #8b5cf6; }
+  .activity-title.pink { background-color: #ec4899; }
+  .activity-title.teal { background-color: #0d9488; }
+  .activity-title.indigo { background-color: #4f46e5; }
+
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .match-col p {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 14.5px;
+  }
+
+  .blank-line {
+    display: inline-block;
+    width: 65px;
+    border-bottom: 2px solid #334155;
+    margin: 0 4px;
+  }
+
+  .long-blank {
+    display: inline-block;
+    width: 140px;
+    border-bottom: 2px solid #334155;
+    margin: 0 4px;
+  }
+
+  .q-list {
+    list-style-position: inside;
+    font-size: 14.5px;
+  }
+
+  .q-list li {
+    margin-bottom: 9px;
+    padding: 7px 10px;
+    background-color: #f8fafc;
+    border-radius: 8px;
+  }
+
+  .word-bank {
+    background: #fef9c3;
+    border: 2px solid #fde047;
+    padding: 10px 14px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #854d0e;
+    font-size: 14.5px;
+  }
+
+  .choice-pill {
+    display: inline-block;
+    border: 1.5px solid #64748b;
+    padding: 1px 8px;
+    border-radius: 12px;
+    font-weight: bold;
+    background: #ffffff;
+  }
+
+  /* Categorization Boxes for Activity 6 */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .cat-box {
+    border: 2px solid #94a3b8;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f8fafc;
+  }
+
+  .cat-box-head {
+    background: #4f46e5;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+    padding: 6px;
+    font-size: 14px;
+  }
+
+  .cat-box-head.pink-bg { background: #db2777; }
+  .cat-box-head.cyan-bg { background: #0891b2; }
+
+  .cat-lines {
+    padding: 10px;
+  }
+
+  .cat-lines div {
+    border-bottom: 1.5px dashed #94a3b8;
+    height: 26px;
+    margin-bottom: 6px;
+  }
+
+  .mini-read-box {
+    background: #eef2ff;
+    border: 1.5px solid #c7d2fe;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  /* Answer Key */
+  .answer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+  }
+
+  .answer-box {
+    background: #ecfdf5;
+    border: 1.5px solid #6ee7b7;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .answer-box h4 {
+    color: #065f46;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #a7f3d0;
+    padding-bottom: 4px;
+  }
+
+  /* Responsive & Print Rules */
+  @media (max-width: 650px) {
+    body {
+      padding: 8px;
+    }
+    .match-grid, .dialogue-grid, .cat-grid {
+      grid-template-columns: 1fr;
+    }
+    .header h1 {
+      font-size: 23px;
+    }
+  }
+
+  @media print {
+    body {
+      background: #ffffff;
+      padding: 0;
+    }
+    .container {
+      box-shadow: none;
+      max-width: 100%;
+    }
+    .toolbar {
+      display: none;
+    }
+    .card, .activity, .answer-box {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Teacher Esen</h1>
+    <div class="phone">0530 477 30 73</div>
+    <span class="unit-badge">2nd Grade English • Theme 2: CLASSROOM LIFE (What is This?)</span>
+  </div>
+
+  <!-- PRINT TOOLBAR -->
+  <div class="toolbar">
+    <button class="print-btn" onclick="window.print()">Yazdır / PDF Kaydet</button>
+  </div>
+
+  <div class="content">
+    <!-- PART 1: STUDY NOTES -->
+    <div class="section-banner">
+      <span>Konu Anlatımı</span>
+      <span>Theme 2</span>
+    </div>
+
+    <div class="study-stack">
+
+      <!-- SECTION A: CLASSROOM FURNITURE, OBJECTS & DEVICES -->
+      <div class="card card-blue">
+        <div class="card-header">
+          <h3>A. Classroom Furniture, Objects &amp; Devices (Sınıf Mobilyaları, Eşyaları ve Cihazları)</h3>
+          <span class="tag">Sınıf İçi</span>
+        </div>
+        <p class="explain-text">
+          Sınıfımızdaki varlıkları üç ana grupta öğreniriz: <strong>Classroom Furniture</strong> (sınıf mobilyaları), <strong>Classroom Objects</strong> (ders araç-gereçleri) ve <strong>Classroom Devices</strong> (sınıftaki teknolojik cihazlar). Bir eşyanın ne olduğunu sorarken <strong>"What’s it?"</strong> veya <strong>"What is this?"</strong> kalıbını kullanırız.
+        </p>
+
+        <div class="dialogue-grid">
+          <div class="dialogue-box">
+            <div class="q-line">Q: What’s it? / What is it?</div>
+            <span class="tr-sub">(O nedir?)</span>
+            <div class="a-line">A: It’s a chair. / It is a chair.</div>
+            <span class="tr-sub">(O bir sandalyedir.)</span>
+          </div>
+          <div class="dialogue-box">
+            <div class="q-line">Q: What’s this?</div>
+            <span class="tr-sub">(Bu nedir?)</span>
+            <div class="a-line">A: It’s an interactive whiteboard.</div>
+            <span class="tr-sub">(O bir akıllı tahtadır.)</span>
+          </div>
+        </div>
+
+        <div class="group-grid-3">
+          <div class="group-box">
+            <h4>1. Classroom Furniture (Mobilyalar)</h4>
+            <ul>
+              <li><strong>desk:</strong> sıra / çalışma masası</li>
+              <li><strong>chair:</strong> sandalye</li>
+              <li><strong>table:</strong> masa</li>
+              <li><strong>board / whiteboard:</strong> yazı tahtası</li>
+              <li><strong>bookcase:</strong> kitaplık</li>
+              <li><strong>cupboard:</strong> dolap</li>
+            </ul>
+          </div>
+          <div class="group-box">
+            <h4>2. Classroom Objects (Eşyalar)</h4>
+            <ul>
+              <li><strong>book:</strong> kitap</li>
+              <li><strong>notebook:</strong> defter</li>
+              <li><strong>pencil:</strong> kurşun kalem</li>
+              <li><strong>pen:</strong> tükenmez/dolma kalem</li>
+              <li><strong>eraser / rubber:</strong> silgi</li>
+              <li><strong>ruler / pencil case:</strong> cetvel / kalemlik</li>
+              <li><strong>school bag / scissors:</strong> okul çantası / makas</li>
+            </ul>
+          </div>
+          <div class="group-box">
+            <h4>3. Classroom Devices (Cihazlar)</h4>
+            <ul>
+              <li><strong>smart board:</strong> akıllı tahta</li>
+              <li><strong>computer:</strong> bilgisayar</li>
+              <li><strong>projector:</strong> projeksiyon cihazı</li>
+              <li><strong>tablet:</strong> tablet</li>
+              <li><strong>clock:</strong> duvar saati</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tip-box">
+          <span class="tip-badge">HATIRLATMA</span> Tekil nesnelerden önce okunuşu ünsüz harfle başlıyorsa <strong>a</strong> (<em>a chair, a desk</em>), ünlü harfle (a, e, i, o, u) başlıyorsa <strong>an</strong> (<em>an eraser, an orange pencil</em>) getirilir.
+        </div>
+      </div>
+
+      <!-- SECTION B: COLOURS -->
+      <div class="card card-pink">
+        <div class="card-header">
+          <h3>B. Basic Colours &amp; "What colour is...?" (Temel Renkler ve Renk Sorma)</h3>
+          <span class="tag">Renkler</span>
+        </div>
+        <p class="explain-text">
+          Bir nesnenin rengini sormak için <strong>"What colour is it?"</strong> (O ne renk?) veya nesnenin adını söyleyerek <strong>"What colour is the chair?"</strong> (Sandalye ne renk?) sorusunu sorarız. Cevap verirken <strong>"It’s + renk"</strong> veya <strong>"The chair is + renk"</strong> yapısını kullanırız.
+        </p>
+
+        <div class="dialogue-grid">
+          <div class="dialogue-box pink-border">
+            <div class="q-line">Q: What colour is it?</div>
+            <span class="tr-sub">(O ne renk?)</span>
+            <div class="a-line">A: It’s blue. / It is blue.</div>
+            <span class="tr-sub">(O mavidir.)</span>
+          </div>
+          <div class="dialogue-box pink-border">
+            <div class="q-line">Q: What colour is the chair?</div>
+            <span class="tr-sub">(Sandalye ne renk?)</span>
+            <div class="a-line">A: The chair is blue.</div>
+            <span class="tr-sub">(Sandalye mavidir.)</span>
+          </div>
+        </div>
+
+        <div class="colour-grid">
+          <div class="colour-card"><div class="swatch" style="background:#ef4444;"></div><strong>red</strong><br><span class="tr-sub">kırmızı</span></div>
+          <div class="colour-card"><div class="swatch" style="background:#3b82f6;"></div><strong>blue</strong><br><span class="tr-sub">mavi</span></div>
+          <div class="colour-card"><div class="swatch" style="background:#facc15;"></div><strong>yellow</strong><br><span class="tr-sub">sarı</span></div>
+          <div class="colour-card"><div class="swatch" style="background:#22c55e;"></div><strong>green</strong><br><span class="tr-sub">yeşil</span></div>
+          <div class="colour-card"><div class="swatch" style="background:#f97316;"></div><strong>orange</strong><br><span class="tr-sub">turuncu</span></div>
+          <div class="colour-card"><div class="swatch" style="background:#a855f7;"></div><strong>purple</strong><br><span class="tr-sub">mor</span></div>
+          <div class="colour-card"><div class="swatch" style="background:#ec4899;"></div><strong>pink</strong><br><span class="tr-sub">pembe</span></div>
+          <div class="colour-card"><div class="swatch" style="background:#78350f;"></div><strong>brown</strong><br><span class="tr-sub">kahverengi</span></div>
+          <div class="colour-card"><div class="swatch" style="background:#1e293b;"></div><strong>black</strong><br><span class="tr-sub">siyah</span></div>
+          <div class="colour-card"><div class="swatch" style="background:#ffffff;"></div><strong>white</strong><br><span class="tr-sub">beyaz</span></div>
+        </div>
+      </div>
+
+      <!-- SECTION C: NUMBERS 1-20 & HOW MANY -->
+      <div class="card card-green">
+        <div class="card-header">
+          <h3>C. Numbers (1–20) &amp; "How many...?" (Sayılar ve Miktar Sorma)</h3>
+          <span class="tag">Sayılar 1-20</span>
+        </div>
+        <p class="explain-text">
+          Sınıftaki varlıkların sayısını öğrenmek için <strong>"How many + çoğul isim?"</strong> (Kaç tane ...?) kalıbını kullanırız. Sayı <strong>1</strong> ise isim tekil (<em>one chair</em>), <strong>2 ve üzeri</strong> ise ismin sonuna çoğul eki <strong>-s</strong> eklenir (<em>five chairs</em>).
+        </p>
+
+        <div class="dialogue-grid">
+          <div class="dialogue-box green-border">
+            <div class="q-line">Q: How many chairs? / How many chairs are there?</div>
+            <span class="tr-sub">(Kaç tane sandalye var?)</span>
+            <div class="a-line">A: Five chairs. / There are five chairs.</div>
+            <span class="tr-sub">(Beş sandalye.)</span>
+          </div>
+          <div class="dialogue-box green-border">
+            <div class="q-line">Q: How many books?</div>
+            <span class="tr-sub">(Kaç tane kitap?)</span>
+            <div class="a-line">A: Twelve books. (12 kitap) &bull; One book. (1 kitap)</div>
+            <span class="tr-sub">(Tekil isimde -s eki olmaz!)</span>
+          </div>
+        </div>
+
+        <div class="numbers-grid">
+          <div class="num-chip"><span class="num-badge">1</span><strong>one</strong></div>
+          <div class="num-chip"><span class="num-badge">2</span><strong>two</strong></div>
+          <div class="num-chip"><span class="num-badge">3</span><strong>three</strong></div>
+          <div class="num-chip"><span class="num-badge">4</span><strong>four</strong></div>
+          <div class="num-chip"><span class="num-badge">5</span><strong>five</strong></div>
+          <div class="num-chip"><span class="num-badge">6</span><strong>six</strong></div>
+          <div class="num-chip"><span class="num-badge">7</span><strong>seven</strong></div>
+          <div class="num-chip"><span class="num-badge">8</span><strong>eight</strong></div>
+          <div class="num-chip"><span class="num-badge">9</span><strong>nine</strong></div>
+          <div class="num-chip"><span class="num-badge">10</span><strong>ten</strong></div>
+          <div class="num-chip"><span class="num-badge">11</span><strong>eleven</strong></div>
+          <div class="num-chip"><span class="num-badge">12</span><strong>twelve</strong></div>
+          <div class="num-chip"><span class="num-badge">13</span><strong>thirteen</strong></div>
+          <div class="num-chip"><span class="num-badge">14</span><strong>fourteen</strong></div>
+          <div class="num-chip"><span class="num-badge">15</span><strong>fifteen</strong></div>
+          <div class="num-chip"><span class="num-badge">16</span><strong>sixteen</strong></div>
+          <div class="num-chip"><span class="num-badge">17</span><strong>seventeen</strong></div>
+          <div class="num-chip"><span class="num-badge">18</span><strong>eighteen</strong></div>
+          <div class="num-chip"><span class="num-badge">19</span><strong>nineteen</strong></div>
+          <div class="num-chip"><span class="num-badge">20</span><strong>twenty</strong></div>
+        </div>
+      </div>
+
+      <!-- SECTION D: WEATHER -->
+      <div class="card card-cyan">
+        <div class="card-header">
+          <h3>D. Weather &amp; "How’s the weather?" (Hava Durumu)</h3>
+          <span class="tag">Hava Durumu</span>
+        </div>
+        <p class="explain-text">
+          Havanın nasıl olduğunu sorarken <strong>"How’s the weather?"</strong> (Hava nasıl?) sorusunu kullanırız. Cevap verirken her zaman <strong>"It’s + hava durumu sıfatı"</strong> yapısını kurarız.
+        </p>
+
+        <div class="dialogue-box cyan-border" style="margin-bottom:10px;">
+          <div class="q-line">Q: How’s the weather? / How is the weather today?</div>
+          <span class="tr-sub">(Hava nasıl? / Bugün hava nasıl?)</span>
+          <div class="a-line">A: It’s cold. / It’s sunny.</div>
+          <span class="tr-sub">(Hava soğuk. / Hava güneşli.)</span>
+        </div>
+
+        <div class="vocab-grid">
+          <div class="vocab-chip"><strong>sunny</strong>güneşli</div>
+          <div class="vocab-chip"><strong>rainy</strong>yağmurlu</div>
+          <div class="vocab-chip"><strong>cloudy</strong>bulutlu</div>
+          <div class="vocab-chip"><strong>windy</strong>rüzgarlı</div>
+          <div class="vocab-chip"><strong>snowy</strong>karlı</div>
+          <div class="vocab-chip"><strong>cold</strong>soğuk</div>
+          <div class="vocab-chip"><strong>hot</strong>sıcak</div>
+          <div class="vocab-chip"><strong>warm</strong>ılık</div>
+        </div>
+      </div>
+
+      <!-- SECTION E: CLASSROOM INSTRUCTIONS & PERMISSIONS -->
+      <div class="card card-orange">
+        <div class="card-header">
+          <h3>E. Classroom Instructions &amp; Asking for Permission (Sınıf Yönergeleri ve İzin İsteme)</h3>
+          <span class="tag">Sınıf Dili</span>
+        </div>
+        <p class="explain-text">
+          Sınıfta öğretmenimizin verdiği temel komutları (<strong>Classroom Instructions</strong>) anlamak ve dışarı çıkmak ya da lavaboya gitmek için kibarca izin istemek (<strong>Can I...?</strong>) bu temanın en önemli iletişim becerileridir.
+        </p>
+
+        <div class="dialogue-grid">
+          <div class="dialogue-box orange-border">
+            <div class="q-line">Q: Can I go outside?</div>
+            <span class="tr-sub">(Dışarı çıkabilir miyim?)</span>
+            <div class="a-line">A: Yes, you can. / Sure.</div>
+            <span class="tr-sub">(Evet, çıkabilirsin. / Elbette.)</span>
+          </div>
+          <div class="dialogue-box orange-border">
+            <div class="q-line">Q: Can I go to the bathroom, please?</div>
+            <span class="tr-sub">(Lavaboya gidebilir miyim, lütfen?)</span>
+            <div class="a-line">A: Yes, you can. / No, sorry.</div>
+            <span class="tr-sub">(Evet, gidebilirsin. / Hayır, üzgünüm.)</span>
+          </div>
+        </div>
+
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th>İngilizce Yönerge</th>
+              <th>Türkçe Anlamı</th>
+              <th>İngilizce Yönerge</th>
+              <th>Türkçe Anlamı</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sit down, please.</strong></td>
+              <td>Otur, lütfen.</td>
+              <td><strong>Open your book.</strong></td>
+              <td>Kitabını aç.</td>
+            </tr>
+            <tr>
+              <td><strong>Stand up, please.</strong></td>
+              <td>Ayağa kalk, lütfen.</td>
+              <td><strong>Close your book.</strong></td>
+              <td>Kitabını kapat.</td>
+            </tr>
+            <tr>
+              <td><strong>Listen! / Look!</strong></td>
+              <td>Dinle! / Bak!</td>
+              <td><strong>Be quiet, please.</strong></td>
+              <td>Sessiz ol, lütfen.</td>
+            </tr>
+            <tr>
+              <td><strong>Raise your hand.</strong></td>
+              <td>Elini kaldır.</td>
+              <td><strong>Clean the board.</strong></td>
+              <td>Tahtayı sil/temizle.</td>
+            </tr>
+            <tr>
+              <td><strong>Turn on / Turn off the light.</strong></td>
+              <td>Işığı aç / kapat.</td>
+              <td><strong>Colour / Draw / Cut.</strong></td>
+              <td>Boya / Çiz / Kes.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- PART 2: WORKSHEET -->
+    <div class="section-banner worksheet-banner">
+      <span>2. ÇALIŞMA KAĞIDI (WORKSHEET)</span>
+      <span>Grade 2</span>
+    </div>
+
+    <div class="student-info">
+      <div>Name / Surname: _______________________</div>
+      <div>Class: 2 / ____ &nbsp;&nbsp; Number: ______</div>
+    </div>
+
+    <!-- Activity 1 -->
+    <div class="activity">
+      <div class="activity-title">Activity 1: Match the Questions with the Answers (Sorularla Cevapları Eşleştir)</div>
+      <div class="match-grid">
+        <div class="match-col">
+          <p><strong>1.</strong> What’s it? <span class="blank-line"></span></p>
+          <p><strong>2.</strong> What colour is the chair? <span class="blank-line"></span></p>
+          <p><strong>3.</strong> How many chairs? <span class="blank-line"></span></p>
+          <p><strong>4.</strong> How’s the weather? <span class="blank-line"></span></p>
+          <p><strong>5.</strong> Can I go to the bathroom, please? <span class="blank-line"></span></p>
+        </div>
+        <div class="match-col">
+          <p><strong>A)</strong> Yes, you can.</p>
+          <p><strong>B)</strong> It’s cold.</p>
+          <p><strong>C)</strong> Five chairs.</p>
+          <p><strong>D)</strong> The chair is blue.</p>
+          <p><strong>E)</strong> It’s a desk.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity 2 -->
+    <div class="activity">
+      <div class="activity-title orange">Activity 2: Write the Numbers in English (Sayıların İngilizcesini Yaz)</div>
+      <div class="word-bank">
+        twelve &nbsp;&bull;&nbsp; twenty &nbsp;&bull;&nbsp; fifteen &nbsp;&bull;&nbsp; eight &nbsp;&bull;&nbsp; nineteen
+      </div>
+      <ol class="q-list">
+        <li><strong>8</strong> &rarr; <span class="long-blank"></span></li>
+        <li><strong>12</strong> &rarr; <span class="long-blank"></span></li>
+        <li><strong>15</strong> &rarr; <span class="long-blank"></span></li>
+        <li><strong>19</strong> &rarr; <span class="long-blank"></span></li>
+        <li><strong>20</strong> &rarr; <span class="long-blank"></span></li>
+      </ol>
+    </div>
+
+    <!-- Activity 3 -->
+    <div class="activity">
+      <div class="activity-title purple">Activity 3: Complete the Sentences (Cümleleri Kelime Kutusundan Tamamla)</div>
+      <div class="word-bank">
+        outside &nbsp;&bull;&nbsp; weather &nbsp;&bull;&nbsp; colour &nbsp;&bull;&nbsp; many &nbsp;&bull;&nbsp; Stand
+      </div>
+      <ol class="q-list">
+        <li>What <span class="blank-line"></span> is it? &mdash; It’s yellow.</li>
+        <li>How <span class="blank-line"></span> books? &mdash; Ten books.</li>
+        <li>How’s the <span class="blank-line"></span> ? &mdash; It’s sunny.</li>
+        <li>Can I go <span class="blank-line"></span> ? &mdash; Yes, you can.</li>
+        <li><span class="blank-line"></span> up, please!</li>
+      </ol>
+    </div>
+
+    <!-- Activity 4 -->
+    <div class="activity">
+      <div class="activity-title pink">Activity 4: Circle the Correct Option (Doğru Seçeneği Yuvarlak İçine Al)</div>
+      <ol class="q-list">
+        <li>What’s it? &mdash; It’s <span class="choice-pill">a / an</span> chair.</li>
+        <li>How many desks? &mdash; Seven <span class="choice-pill">desk / desks</span>.</li>
+        <li>How’s the weather? &mdash; It’s <span class="choice-pill">rainy / purple</span>.</li>
+        <li><span class="choice-pill">Open / Cold</span> your book, please.</li>
+        <li>What colour is the board? &mdash; The board is <span class="choice-pill">white / sunny</span>.</li>
+      </ol>
+    </div>
+
+    <!-- Activity 5 -->
+    <div class="activity">
+      <div class="activity-title teal">Activity 5: Odd One Out (Farklı Olan Kelimeyi Bul ve Yuvarlak İçine Al)</div>
+      <ol class="q-list">
+        <li>blue &nbsp;&mdash;&nbsp; green &nbsp;&mdash;&nbsp; <strong>chair</strong> &nbsp;&mdash;&nbsp; red</li>
+        <li>desk &nbsp;&mdash;&nbsp; <strong>cold</strong> &nbsp;&mdash;&nbsp; table &nbsp;&mdash;&nbsp; bookcase</li>
+        <li>sunny &nbsp;&mdash;&nbsp; windy &nbsp;&mdash;&nbsp; snowy &nbsp;&mdash;&nbsp; <strong>eleven</strong></li>
+        <li>computer &nbsp;&mdash;&nbsp; tablet &nbsp;&mdash;&nbsp; <strong>orange</strong> &nbsp;&mdash;&nbsp; smart board</li>
+        <li>fifteen &nbsp;&mdash;&nbsp; <strong>ruler</strong> &nbsp;&mdash;&nbsp; thirteen &nbsp;&mdash;&nbsp; twenty</li>
+      </ol>
+    </div>
+
+    <!-- Activity 6 -->
+    <div class="activity">
+      <div class="activity-title indigo">Activity 6: Read, Categorize and Answer (Kelimeleri Sınıflandır ve Soruları Cevapla)</div>
+      <div class="word-bank">
+        chair &nbsp;&bull;&nbsp; rainy &nbsp;&bull;&nbsp; yellow &nbsp;&bull;&nbsp; pencil &nbsp;&bull;&nbsp; sunny &nbsp;&bull;&nbsp; green &nbsp;&bull;&nbsp; desk &nbsp;&bull;&nbsp; cold &nbsp;&bull;&nbsp; purple
+      </div>
+
+      <div class="cat-grid">
+        <div class="cat-box">
+          <div class="cat-box-head">Classroom Objects (Sınıf Eşyaları)</div>
+          <div class="cat-lines">
+            <div>1.</div>
+            <div>2.</div>
+            <div>3.</div>
+          </div>
+        </div>
+        <div class="cat-box">
+          <div class="cat-box-head pink-bg">Colours (Renkler)</div>
+          <div class="cat-lines">
+            <div>1.</div>
+            <div>2.</div>
+            <div>3.</div>
+          </div>
+        </div>
+        <div class="cat-box">
+          <div class="cat-box-head cyan-bg">Weather (Hava Durumu)</div>
+          <div class="cat-lines">
+            <div>1.</div>
+            <div>2.</div>
+            <div>3.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-read-box">
+        <strong>B. Read the short text and answer the questions (Metni oku ve cevapla):</strong><br>
+        <em>"Hello! This is my classroom. There are <strong>twelve</strong> chairs. The board is <strong>white</strong>. Today, it is <strong>sunny</strong>."</em>
+        <ol class="q-list" style="margin-top:8px;">
+          <li>How many chairs? &rarr; <span class="long-blank"></span> chairs.</li>
+          <li>What colour is the board? &rarr; The board is <span class="long-blank"></span> .</li>
+          <li>How’s the weather today? &rarr; It’s <span class="long-blank"></span> .</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- PART 3: ANSWER KEY -->
+    <div class="section-banner answer-banner">
+      <span>3. CEVAP ANAHTARI (ANSWER KEY)</span>
+      <span>Teacher's Copy</span>
+    </div>
+
+    <div class="answer-grid">
+      <div class="answer-box">
+        <h4>Activity 1</h4>
+        <p>1. <strong>E</strong> &nbsp;|&nbsp; 2. <strong>D</strong> &nbsp;|&nbsp; 3. <strong>C</strong> &nbsp;|&nbsp; 4. <strong>B</strong> &nbsp;|&nbsp; 5. <strong>A</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 2</h4>
+        <p>1. <strong>eight</strong> &nbsp;|&nbsp; 2. <strong>twelve</strong> &nbsp;|&nbsp; 3. <strong>fifteen</strong> &nbsp;|&nbsp; 4. <strong>nineteen</strong> &nbsp;|&nbsp; 5. <strong>twenty</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 3</h4>
+        <p>1. <strong>colour</strong> &nbsp;|&nbsp; 2. <strong>many</strong> &nbsp;|&nbsp; 3. <strong>weather</strong> &nbsp;|&nbsp; 4. <strong>outside</strong> &nbsp;|&nbsp; 5. <strong>Stand</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 4</h4>
+        <p>1. <strong>a</strong> &nbsp;|&nbsp; 2. <strong>desks</strong> &nbsp;|&nbsp; 3. <strong>rainy</strong> &nbsp;|&nbsp; 4. <strong>Open</strong> &nbsp;|&nbsp; 5. <strong>white</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 5</h4>
+        <p>1. <strong>chair</strong> &nbsp;|&nbsp; 2. <strong>cold</strong> &nbsp;|&nbsp; 3. <strong>eleven</strong> &nbsp;|&nbsp; 4. <strong>orange</strong> &nbsp;|&nbsp; 5. <strong>ruler</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 6</h4>
+        <p>
+          <strong>Objects:</strong> chair, pencil, desk<br>
+          <strong>Colours:</strong> yellow, green, purple<br>
+          <strong>Weather:</strong> rainy, sunny, cold<br>
+          <strong>B:</strong> 1. <strong>Twelve (12)</strong> &nbsp;|&nbsp; 2. <strong>white</strong> &nbsp;|&nbsp; 3. <strong>sunny</strong>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

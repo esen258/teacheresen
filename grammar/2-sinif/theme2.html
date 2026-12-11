@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 2 - Theme 3: Personal Life | Teacher Esen</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f0f4f8;
+    color: #1e293b;
+    line-height: 1.55;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #4f46e5, #0ea5e9, #10b981);
+    color: #ffffff;
+    text-align: center;
+    padding: 24px 16px;
+    border-bottom: 5px solid #facc15;
+  }
+
+  .header h1 {
+    font-size: 28px;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  .header .phone {
+    font-size: 16px;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.2);
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+
+  .header .unit-badge {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+    color: #fef08a;
+    margin-top: 6px;
+  }
+
+  /* Print Button */
+  .toolbar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 12px 24px 0;
+  }
+
+  .print-btn {
+    background-color: #10b981;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .print-btn:hover {
+    background-color: #059669;
+  }
+
+  .content {
+    padding: 20px 24px 32px;
+  }
+
+  .section-banner {
+    background-color: #1e3a8a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 24px 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .section-banner.worksheet-banner {
+    background-color: #d97706;
+    page-break-before: always;
+  }
+
+  .section-banner.answer-banner {
+    background-color: #059669;
+    page-break-before: always;
+  }
+
+  .study-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .card {
+    border-radius: 12px;
+    padding: 18px;
+    border: 2px solid #e2e8f0;
+  }
+
+  .card-blue { background-color: #eff6ff; border-color: #93c5fd; }
+  .card-pink { background-color: #fdf2f8; border-color: #f9a8d4; }
+  .card-yellow { background-color: #fefce8; border-color: #fde047; }
+  .card-green { background-color: #ecfdf5; border-color: #6ee7b7; }
+  .card-purple { background-color: #f5f3ff; border-color: #c4b5fd; }
+  .card-orange { background-color: #fff7ed; border-color: #fdba74; }
+  .card-cyan { background-color: #ecfeff; border-color: #67e8f9; }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px dashed rgba(0, 0, 0, 0.12);
+    gap: 8px;
+  }
+
+  .card-header h3 {
+    font-size: 17px;
+    color: #0f172a;
+  }
+
+  .tag {
+    font-size: 12px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    color: #334155;
+    white-space: nowrap;
+  }
+
+  .explain-text {
+    font-size: 14.5px;
+    margin-bottom: 12px;
+    color: #334155;
+  }
+
+  .dialogue-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .dialogue-box {
+    background: #ffffff;
+    border-left: 4px solid #2563eb;
+    padding: 10px 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    font-size: 14px;
+  }
+
+  .dialogue-box.pink-border { border-left-color: #db2777; }
+  .dialogue-box.green-border { border-left-color: #059669; }
+  .dialogue-box.purple-border { border-left-color: #7c3aed; }
+  .dialogue-box.orange-border { border-left-color: #ea580c; }
+  .dialogue-box.cyan-border { border-left-color: #0891b2; }
+
+  .q-line {
+    font-weight: bold;
+    color: #1e3a8a;
+  }
+
+  .a-line {
+    font-weight: bold;
+    color: #0f172a;
+    margin-top: 3px;
+  }
+
+  .tr-sub {
+    display: block;
+    font-weight: normal;
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  .tip-box {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    margin-top: 10px;
+  }
+
+  .tip-badge {
+    display: inline-block;
+    background: #facc15;
+    color: #713f12;
+    font-weight: bold;
+    padding: 1px 8px;
+    border-radius: 6px;
+    margin-right: 6px;
+    font-size: 12px;
+  }
+
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  .mini-table th, .mini-table td {
+    border: 1px solid #e2e8f0;
+    padding: 8px 12px;
+    text-align: left;
+  }
+
+  .mini-table th {
+    background-color: #f8fafc;
+    font-weight: bold;
+    color: #0f172a;
+  }
+
+  /* Vocab Grid */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .vocab-chip {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+
+  .vocab-chip strong {
+    color: #1d4ed8;
+    display: block;
+  }
+
+  /* 2-Column Group */
+  .group-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .group-box {
+    background: #ffffff;
+    border: 1.5px solid #fdba74;
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .group-box h4 {
+    font-size: 14.5px;
+    color: #c2410c;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #fed7aa;
+    padding-bottom: 4px;
+  }
+
+  .group-box ul {
+    list-style: none;
+    font-size: 13.5px;
+  }
+
+  .group-box li {
+    margin-bottom: 5px;
+  }
+
+  /* Adjectives Opposite Pairs */
+  .pair-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .pair-box {
+    background: #ffffff;
+    border: 1.5px solid #c4b5fd;
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+  }
+
+  .pair-box span strong {
+    color: #6d28d9;
+  }
+
+  /* Days Row */
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .day-card {
+    background: #ffffff;
+    border: 1.5px solid #67e8f9;
+    border-radius: 8px;
+    padding: 6px;
+    text-align: center;
+    font-size: 13px;
+  }
+
+  .day-card strong {
+    color: #0e7490;
+    display: block;
+  }
+
+  /* Student Info Box */
+  .student-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    background-color: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-weight: bold;
+    font-size: 15px;
+  }
+
+  .student-info div {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  /* Worksheet Activities */
+  .activity {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .activity-title {
+    display: inline-block;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 15px;
+    padding: 5px 14px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+
+  .activity-title.orange { background-color: #f97316; }
+  .activity-title.purple { background-color: #8b5cf6; }
+  .activity-title.pink { background-color: #ec4899; }
+  .activity-title.teal { background-color: #0d9488; }
+  .activity-title.indigo { background-color: #4f46e5; }
+
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .match-col p {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 14.5px;
+  }
+
+  .blank-line {
+    display: inline-block;
+    width: 65px;
+    border-bottom: 2px solid #334155;
+    margin: 0 4px;
+  }
+
+  .long-blank {
+    display: inline-block;
+    width: 140px;
+    border-bottom: 2px solid #334155;
+    margin: 0 4px;
+  }
+
+  .q-list {
+    list-style-position: inside;
+    font-size: 14.5px;
+  }
+
+  .q-list li {
+    margin-bottom: 9px;
+    padding: 7px 10px;
+    background-color: #f8fafc;
+    border-radius: 8px;
+  }
+
+  .word-bank {
+    background: #fef9c3;
+    border: 2px solid #fde047;
+    padding: 10px 14px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #854d0e;
+    font-size: 14.5px;
+  }
+
+  .choice-pill {
+    display: inline-block;
+    border: 1.5px solid #64748b;
+    padding: 1px 8px;
+    border-radius: 12px;
+    font-weight: bold;
+    background: #ffffff;
+  }
+
+  /* Categorization Boxes */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .cat-box {
+    border: 2px solid #94a3b8;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f8fafc;
+  }
+
+  .cat-box-head {
+    background: #4f46e5;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+    padding: 6px;
+    font-size: 14px;
+  }
+
+  .cat-box-head.pink-bg { background: #db2777; }
+  .cat-box-head.cyan-bg { background: #0891b2; }
+
+  .cat-lines {
+    padding: 10px;
+  }
+
+  .cat-lines div {
+    border-bottom: 1.5px dashed #94a3b8;
+    height: 26px;
+    margin-bottom: 6px;
+  }
+
+  .mini-read-box {
+    background: #eef2ff;
+    border: 1.5px solid #c7d2fe;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  /* Answer Key */
+  .answer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+  }
+
+  .answer-box {
+    background: #ecfdf5;
+    border: 1.5px solid #6ee7b7;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .answer-box h4 {
+    color: #065f46;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #a7f3d0;
+    padding-bottom: 4px;
+  }
+
+  /* Responsive & Print Rules */
+  @media (max-width: 650px) {
+    body {
+      padding: 8px;
+    }
+    .match-grid, .dialogue-grid, .cat-grid, .group-grid-2 {
+      grid-template-columns: 1fr;
+    }
+    .header h1 {
+      font-size: 23px;
+    }
+  }
+
+  @media print {
+    body {
+      background: #ffffff;
+      padding: 0;
+    }
+    .container {
+      box-shadow: none;
+      max-width: 100%;
+    }
+    .toolbar {
+      display: none;
+    }
+    .card, .activity, .answer-box {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Teacher Esen</h1>
+    <div class="phone">0530 477 30 73</div>
+    <span class="unit-badge">2nd Grade English • Theme 3: PERSONAL LIFE</span>
+  </div>
+
+  <!-- PRINT TOOLBAR -->
+  <div class="toolbar">
+    <button class="print-btn" onclick="window.print()">Yazdır / PDF Kaydet</button>
+  </div>
+
+  <div class="content">
+    <!-- PART 1: STUDY NOTES -->
+    <div class="section-banner">
+      <span>Konu Anlatımı</span>
+      <span>Theme 3</span>
+    </div>
+
+    <div class="study-stack">
+
+      <!-- SECTION A: PARTS OF THE BODY & HAVE GOT -->
+      <div class="card card-blue">
+        <div class="card-header">
+          <h3>A. Parts of the Body &amp; "What have you got?" (Vücudumuzun Bölümleri)</h3>
+          <span class="tag">Vücudumuz</span>
+        </div>
+        <p class="explain-text">
+          Vücudumuzun bölümlerini tanıtırken ve sahip olduğumuz organları sayarken <strong>"I’ve got..."</strong> (Benim ... var) kalıbını kullanırız. Tekil organlardan önce <strong>a / an</strong> (<em>a nose</em>), birden fazla olan organların sonuna ise <strong>-s</strong> çoğul eki (<em>two ears</em>) getiririz.
+        </p>
+
+        <div class="dialogue-grid">
+          <div class="dialogue-box">
+            <div class="q-line">Q: What’s it? / What is this?</div>
+            <span class="tr-sub">(O nedir? / Bu nedir?)</span>
+            <div class="a-line">A: It’s a nose. / This is a nose.</div>
+            <span class="tr-sub">(O bir burundur. / Bu bir burundur.)</span>
+          </div>
+          <div class="dialogue-box">
+            <div class="q-line">Q: What colour is it? (pointing to the nose)</div>
+            <span class="tr-sub">(O ne renk?)</span>
+            <div class="a-line">A: It’s pink. / It is pink.</div>
+            <span class="tr-sub">(O pembedir.)</span>
+          </div>
+          <div class="dialogue-box">
+            <div class="q-line">Q: What have you got?</div>
+            <span class="tr-sub">(Neyin var?)</span>
+            <div class="a-line">A: I’ve got a nose. / I have got a mouth.</div>
+            <span class="tr-sub">(Bir burnum var. / Bir ağzım var.)</span>
+          </div>
+          <div class="dialogue-box">
+            <div class="q-line">Q: How many ears have you got?</div>
+            <span class="tr-sub">(Kaç tane kulağın var?)</span>
+            <div class="a-line">A: I’ve got two ears.</div>
+            <span class="tr-sub">(İki tane kulağım var.)</span>
+          </div>
+        </div>
+
+        <div class="vocab-grid">
+          <div class="vocab-chip"><strong>head</strong>baş / kafa</div>
+          <div class="vocab-chip"><strong>hair</strong>saç</div>
+          <div class="vocab-chip"><strong>face</strong>yüz</div>
+          <div class="vocab-chip"><strong>eye / eyes</strong>göz / gözler</div>
+          <div class="vocab-chip"><strong>ear / ears</strong>kulak / kulaklar</div>
+          <div class="vocab-chip"><strong>nose</strong>burun</div>
+          <div class="vocab-chip"><strong>mouth</strong>ağız</div>
+          <div class="vocab-chip"><strong>arm / arms</strong>kol / kollar</div>
+          <div class="vocab-chip"><strong>hand / hands</strong>el / eller</div>
+          <div class="vocab-chip"><strong>finger / fingers</strong>parmak / parmaklar</div>
+          <div class="vocab-chip"><strong>leg / legs</strong>bacak / bacaklar</div>
+          <div class="vocab-chip"><strong>foot / feet</strong>ayak / ayaklar (Düzensiz çoğul!)</div>
+        </div>
+
+        <div class="tip-box">
+          <span class="tip-badge">KISALTMA</span> <strong>I’ve got</strong> = <em>I have got</em> &nbsp;&bull;&nbsp; <strong>foot</strong> (1 ayak) &rarr; <strong>feet</strong> (2 ayak - sonuna -s almaz!)
+        </div>
+      </div>
+
+      <!-- SECTION B: CLOTHES & OUTWEAR -->
+      <div class="card card-orange">
+        <div class="card-header">
+          <h3>B. Clothes &amp; Outwear (Kıyafetler ve Dış Giyim)</h3>
+          <span class="tag">Kıyafetler</span>
+        </div>
+        <p class="explain-text">
+          Üzerimizdeki kıyafetleri ve renklerini söylerken yine <strong>"I’ve got + renk + kıyafet"</strong> kalıbını kullanırız. Tek parça kıyafetlerden önce <strong>a</strong> (<em>a purple shirt</em>) kullanırken, iki bacaklı veya çift olan kıyafetlerde (<em>trousers, shoes, socks, gloves</em>) <strong>a/an kullanmayız</strong>!
+        </p>
+
+        <div class="dialogue-grid">
+          <div class="dialogue-box orange-border">
+            <div class="q-line">Q: What have you got?</div>
+            <span class="tr-sub">(Ne giydin / Neyin var?)</span>
+            <div class="a-line">A: I’ve got a purple shirt.</div>
+            <span class="tr-sub">(Mor bir gömleğim var.)</span>
+          </div>
+          <div class="dialogue-box orange-border">
+            <div class="q-line">Q: What have you got?</div>
+            <span class="tr-sub">(Neyin var?)</span>
+            <div class="a-line">A: I’ve got blue trousers.</div>
+            <span class="tr-sub">(Mavi pantolonum var. &rarr; "a" kullanılmaz!)</span>
+          </div>
+        </div>
+
+        <div class="group-grid-2">
+          <div class="group-box">
+            <h4>1. Clothes (Günlük Kıyafetler)</h4>
+            <ul>
+              <li><strong>shirt:</strong> gömlek</li>
+              <li><strong>t-shirt:</strong> tişört</li>
+              <li><strong>trousers / jeans:</strong> pantolon / kot pantolon</li>
+              <li><strong>dress:</strong> elbise</li>
+              <li><strong>skirt:</strong> etek</li>
+              <li><strong>shorts:</strong> şort</li>
+              <li><strong>sweater / jumper:</strong> kazak</li>
+              <li><strong>socks / shoes:</strong> çoraplar / ayakkabılar</li>
+            </ul>
+          </div>
+          <div class="group-box">
+            <h4>2. Outwear (Dış Giyim ve Aksesuarlar)</h4>
+            <ul>
+              <li><strong>coat:</strong> kaban / palto</li>
+              <li><strong>jacket:</strong> ceket / mont</li>
+              <li><strong>raincoat:</strong> yağmurluk</li>
+              <li><strong>hat / cap:</strong> şapka / kasket</li>
+              <li><strong>scarf:</strong> atkı</li>
+              <li><strong>gloves:</strong> eldivenler</li>
+              <li><strong>boots:</strong> botlar / çizmeler</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION C: PHYSICAL FEATURES & ADJECTIVES -->
+      <div class="card card-purple">
+        <div class="card-header">
+          <h3>C. Physical Features &amp; Adjectives (Fiziksel Özellikler ve Sıfatlar)</h3>
+          <span class="tag">Sıfatlar</span>
+        </div>
+        <p class="explain-text">
+          Bir kişinin fiziksel özelliğini sorarken <strong>"Is she...?"</strong> (O kız ... mı?) veya <strong>"Is he...?"</strong> (O erkek ... mı?) sorularını kullanırız. Cevap verirken kısa cevap kalıplarını kullanırız.
+        </p>
+
+        <div class="dialogue-grid">
+          <div class="dialogue-box purple-border">
+            <div class="q-line">Q: Is she tall?</div>
+            <span class="tr-sub">(O kız uzun boylu mu?)</span>
+            <div class="a-line">A: Yes, she is. / No, she isn’t (is not).</div>
+            <span class="tr-sub">(Evet, öyle. / Hayır, değil.)</span>
+          </div>
+          <div class="dialogue-box purple-border">
+            <div class="q-line">Q: Is he short?</div>
+            <span class="tr-sub">(O erkek kısa boylu mu?)</span>
+            <div class="a-line">A: Yes, he is. / No, he isn’t (is not).</div>
+            <span class="tr-sub">(Evet, öyle. / Hayır, değil.)</span>
+          </div>
+        </div>
+
+        <div class="pair-grid">
+          <div class="pair-box">
+            <span><strong>tall</strong> (uzun boylu)</span>
+            <span>&harr;</span>
+            <span><strong>short</strong> (kısa boylu)</span>
+          </div>
+          <div class="pair-box">
+            <span><strong>old</strong> (yaşlı)</span>
+            <span>&harr;</span>
+            <span><strong>young</strong> (genç)</span>
+          </div>
+          <div class="pair-box">
+            <span><strong>big</strong> (büyük)</span>
+            <span>&harr;</span>
+            <span><strong>small</strong> (küçük)</span>
+          </div>
+          <div class="pair-box">
+            <span><strong>long</strong> (uzun - saç vb.)</span>
+            <span>&harr;</span>
+            <span><strong>short</strong> (kısa - saç vb.)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION D: AGES & BIRTHDAYS -->
+      <div class="card card-pink">
+        <div class="card-header">
+          <h3>D. Ages &amp; Birthdays (Yaşlar ve Doğum Günleri)</h3>
+          <span class="tag">Yaş &amp; Doğum Günü</span>
+        </div>
+        <p class="explain-text">
+          Yaşımızı söylerken <strong>"I’m / I am + yaş"</strong> kalıbını kullanırız. Bugünün birinin doğum günü olup olmadığını sorarken ise <strong>"Is it your birthday today?"</strong> sorusunu sorar ve doğum gününü kutlarız.
+        </p>
+
+        <div class="dialogue-grid">
+          <div class="dialogue-box pink-border">
+            <div class="q-line">Q: How old are you?</div>
+            <span class="tr-sub">(Kaç yaşındasın?)</span>
+            <div class="a-line">A: I’m 7. / I am seven (years old).</div>
+            <span class="tr-sub">(7 yaşındayım.)</span>
+          </div>
+          <div class="dialogue-box pink-border">
+            <div class="q-line">Q: Is it your birthday today?</div>
+            <span class="tr-sub">(Bugün senin doğum günün mü?)</span>
+            <div class="a-line">A: Yes, it is. / No, it isn’t.</div>
+            <span class="tr-sub">(Evet, öyle. &rarr; <strong>Happy birthday!</strong> - Doğum günün kutlu olsun!)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION E: DAYS OF THE WEEK & WEATHER CONDITIONS -->
+      <div class="card card-cyan">
+        <div class="card-header">
+          <h3>E. Days of the Week &amp; Weather Conditions (Haftanın Günleri ve Hava Durumu)</h3>
+          <span class="tag">Günler &amp; Hava</span>
+        </div>
+        <p class="explain-text">
+          Doğum günümüzün hangi güne denk geldiğini veya bugünün hangi gün olduğunu sorarken <strong>"What day is it today?"</strong>, hava durumunu sorarken ise <strong>"How’s the weather?"</strong> sorularını kullanırız.
+        </p>
+
+        <div class="dialogue-grid">
+          <div class="dialogue-box cyan-border">
+            <div class="q-line">Q: What day is it today?</div>
+            <span class="tr-sub">(Bugün günlerden ne?)</span>
+            <div class="a-line">A: It’s Monday today. / It is Monday today.</div>
+            <span class="tr-sub">(Bugün Pazartesi.)</span>
+          </div>
+          <div class="dialogue-box cyan-border">
+            <div class="q-line">Q: How’s the weather?</div>
+            <span class="tr-sub">(Hava nasıl?)</span>
+            <div class="a-line">A: It’s cold. / It’s sunny / rainy / snowy.</div>
+            <span class="tr-sub">(Hava soğuk. / güneşli / yağmurlu / karlı.)</span>
+          </div>
+        </div>
+
+        <div class="days-grid">
+          <div class="day-card"><strong>Monday</strong>Pazartesi</div>
+          <div class="day-card"><strong>Tuesday</strong>Salı</div>
+          <div class="day-card"><strong>Wednesday</strong>Çarşamba</div>
+          <div class="day-card"><strong>Thursday</strong>Perşembe</div>
+          <div class="day-card"><strong>Friday</strong>Cuma</div>
+          <div class="day-card"><strong>Saturday</strong>Cumartesi</div>
+          <div class="day-card"><strong>Sunday</strong>Pazar</div>
+        </div>
+
+        <div class="tip-box">
+          <span class="tip-badge">HAVA &amp; KIYAFET</span> <strong>It’s cold.</strong> (Hava soğuk) &rarr; <em>coat, jacket, scarf, gloves</em> giyeriz. &nbsp;|&nbsp; <strong>It’s hot / sunny.</strong> (Hava sıcak / güneşli) &rarr; <em>t-shirt, shorts, cap</em> giyeriz.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PART 2: WORKSHEET -->
+    <div class="section-banner worksheet-banner">
+      <span>2. ÇALIŞMA KAĞIDI (WORKSHEET)</span>
+      <span>Grade 2</span>
+    </div>
+
+    <div class="student-info">
+      <div>Name / Surname: _______________________</div>
+      <div>Class: 2 / ____ &nbsp;&nbsp; Number: ______</div>
+    </div>
+
+    <!-- Activity 1 -->
+    <div class="activity">
+      <div class="activity-title">Activity 1: Match the Questions with the Answers (Sorularla Cevapları Eşleştir)</div>
+      <div class="match-grid">
+        <div class="match-col">
+          <p><strong>1.</strong> How old are you? <span class="blank-line"></span></p>
+          <p><strong>2.</strong> Is it your birthday today? <span class="blank-line"></span></p>
+          <p><strong>3.</strong> How many ears have you got? <span class="blank-line"></span></p>
+          <p><strong>4.</strong> Is she tall? <span class="blank-line"></span></p>
+          <p><strong>5.</strong> What have you got? <span class="blank-line"></span></p>
+        </div>
+        <div class="match-col">
+          <p><strong>A)</strong> Yes, it is. Happy birthday!</p>
+          <p><strong>B)</strong> I’ve got a purple shirt.</p>
+          <p><strong>C)</strong> I’m 7 years old.</p>
+          <p><strong>D)</strong> No, she isn’t. She is short.</p>
+          <p><strong>E)</strong> I’ve got two ears.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity 2 -->
+    <div class="activity">
+      <div class="activity-title orange">Activity 2: Complete the Sentences (Cümleleri Kelime Kutusundan Tamamla)</div>
+      <div class="word-bank">
+        trousers &nbsp;&bull;&nbsp; cold &nbsp;&bull;&nbsp; nose &nbsp;&bull;&nbsp; Monday &nbsp;&bull;&nbsp; pink
+      </div>
+      <ol class="q-list">
+        <li>What’s it? &mdash; It’s a <span class="long-blank"></span> .</li>
+        <li>What colour is the nose? &mdash; It’s <span class="long-blank"></span> .</li>
+        <li>I’ve got blue <span class="long-blank"></span> and a white shirt.</li>
+        <li>What day is it today? &mdash; It’s <span class="long-blank"></span> today.</li>
+        <li>How’s the weather? &mdash; It’s <span class="long-blank"></span> . Put on your coat!</li>
+      </ol>
+    </div>
+
+    <!-- Activity 3 -->
+    <div class="activity">
+      <div class="activity-title pink">Activity 3: Circle the Correct Option (Doğru Seçeneği Yuvarlak İçine Al)</div>
+      <ol class="q-list">
+        <li>I’ve got <span class="choice-pill">a / an</span> shirt.</li>
+        <li>How many eyes have you got? &mdash; I’ve got two <span class="choice-pill">eye / eyes</span>.</li>
+        <li>I’ve got <span class="choice-pill">a / —</span> blue trousers.</li>
+        <li>Is he tall? &mdash; Yes, <span class="choice-pill">he / she</span> is.</li>
+        <li>I’ve got one head and two <span class="choice-pill">foot / feet</span>.</li>
+      </ol>
+    </div>
+
+    <!-- Activity 4 -->
+    <div class="activity">
+      <div class="activity-title purple">Activity 4: Match the Opposites (Zıt Anlamlı Sıfatları Eşleştir)</div>
+      <div class="word-bank">
+        small &nbsp;&bull;&nbsp; short &nbsp;&bull;&nbsp; young
+      </div>
+      <ol class="q-list">
+        <li><strong>tall</strong> (uzun) &harr; <span class="long-blank"></span></li>
+        <li><strong>old</strong> (yaşlı) &harr; <span class="long-blank"></span></li>
+        <li><strong>big</strong> (büyük) &harr; <span class="long-blank"></span></li>
+      </ol>
+    </div>
+
+    <!-- Activity 5 -->
+    <div class="activity">
+      <div class="activity-title teal">Activity 5: Odd One Out (Farklı Olan Kelimeyi Bul ve Yuvarlak İçine Al)</div>
+      <ol class="q-list">
+        <li>nose &nbsp;&mdash;&nbsp; mouth &nbsp;&mdash;&nbsp; <strong>shirt</strong> &nbsp;&mdash;&nbsp; ear</li>
+        <li>coat &nbsp;&mdash;&nbsp; jacket &nbsp;&mdash;&nbsp; scarf &nbsp;&mdash;&nbsp; <strong>hand</strong></li>
+        <li>tall &nbsp;&mdash;&nbsp; short &nbsp;&mdash;&nbsp; <strong>trousers</strong> &nbsp;&mdash;&nbsp; young</li>
+        <li>Monday &nbsp;&mdash;&nbsp; <strong>snowy</strong> &nbsp;&mdash;&nbsp; Friday &nbsp;&mdash;&nbsp; Sunday</li>
+        <li>sunny &nbsp;&mdash;&nbsp; rainy &nbsp;&mdash;&nbsp; cold &nbsp;&mdash;&nbsp; <strong>leg</strong></li>
+      </ol>
+    </div>
+
+    <!-- Activity 6 -->
+    <div class="activity">
+      <div class="activity-title indigo">Activity 6: Categorize and Read (Kelimeleri Sınıflandır ve Metni Oku)</div>
+      <div class="word-bank">
+        coat &nbsp;&bull;&nbsp; eye &nbsp;&bull;&nbsp; shirt &nbsp;&bull;&nbsp; leg &nbsp;&bull;&nbsp; jacket &nbsp;&bull;&nbsp; trousers &nbsp;&bull;&nbsp; scarf &nbsp;&bull;&nbsp; finger &nbsp;&bull;&nbsp; dress
+      </div>
+
+      <div class="cat-grid">
+        <div class="cat-box">
+          <div class="cat-box-head">Parts of the Body (Vücudumuz)</div>
+          <div class="cat-lines">
+            <div>1.</div>
+            <div>2.</div>
+            <div>3.</div>
+          </div>
+        </div>
+        <div class="cat-box">
+          <div class="cat-box-head pink-bg">Clothes (Kıyafetler)</div>
+          <div class="cat-lines">
+            <div>1.</div>
+            <div>2.</div>
+            <div>3.</div>
+          </div>
+        </div>
+        <div class="cat-box">
+          <div class="cat-box-head cyan-bg">Outwear (Dış Giyim)</div>
+          <div class="cat-lines">
+            <div>1.</div>
+            <div>2.</div>
+            <div>3.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-read-box">
+        <strong>B. Read the short text and answer the questions (Metni oku ve cevapla):</strong><br>
+        <em>"Hello! I’m 7 years old. It’s my birthday today! I’ve got two <strong>blue eyes</strong> and a <strong>pink nose</strong>. I’ve got a <strong>purple shirt</strong> and <strong>blue trousers</strong>."</em>
+        <ol class="q-list" style="margin-top:8px;">
+          <li>How old is the speaker? &rarr; He is <span class="long-blank"></span> years old.</li>
+          <li>What colour is the nose? &rarr; It’s <span class="long-blank"></span> .</li>
+          <li>What has he got? &rarr; He’s got a <span class="long-blank"></span> shirt and <span class="long-blank"></span> trousers.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- PART 3: ANSWER KEY -->
+    <div class="section-banner answer-banner">
+      <span>3. CEVAP ANAHTARI (ANSWER KEY)</span>
+      <span>Teacher's Copy</span>
+    </div>
+
+    <div class="answer-grid">
+      <div class="answer-box">
+        <h4>Activity 1</h4>
+        <p>1. <strong>C</strong> &nbsp;|&nbsp; 2. <strong>A</strong> &nbsp;|&nbsp; 3. <strong>E</strong> &nbsp;|&nbsp; 4. <strong>D</strong> &nbsp;|&nbsp; 5. <strong>B</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 2</h4>
+        <p>1. <strong>nose</strong> &nbsp;|&nbsp; 2. <strong>pink</strong> &nbsp;|&nbsp; 3. <strong>trousers</strong> &nbsp;|&nbsp; 4. <strong>Monday</strong> &nbsp;|&nbsp; 5. <strong>cold</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 3</h4>
+        <p>1. <strong>a</strong> &nbsp;|&nbsp; 2. <strong>eyes</strong> &nbsp;|&nbsp; 3. <strong>—</strong> &nbsp;|&nbsp; 4. <strong>he</strong> &nbsp;|&nbsp; 5. <strong>feet</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 4</h4>
+        <p>1. <strong>short</strong> &nbsp;|&nbsp; 2. <strong>young</strong> &nbsp;|&nbsp; 3. <strong>small</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 5</h4>
+        <p>1. <strong>shirt</strong> &nbsp;|&nbsp; 2. <strong>hand</strong> &nbsp;|&nbsp; 3. <strong>trousers</strong> &nbsp;|&nbsp; 4. <strong>snowy</strong> &nbsp;|&nbsp; 5. <strong>leg</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 6</h4>
+        <p>
+          <strong>Body:</strong> eye, leg, finger<br>
+          <strong>Clothes:</strong> shirt, trousers, dress<br>
+          <strong>Outwear:</strong> coat, jacket, scarf<br>
+          <strong>B:</strong> 1. <strong>7 (seven)</strong> &nbsp;|&nbsp; 2. <strong>pink</strong> &nbsp;|&nbsp; 3. <strong>purple / blue</strong>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
+```[cite: 3]

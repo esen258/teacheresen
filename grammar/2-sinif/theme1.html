@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade 2 - Theme 1: School Life | Teacher Esen</title>
+  <!-- Tailwind CSS yükleniyor -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Temel yazı tipi ve sayfa düzeni */
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f0f4f8;
+      color: #1e293b;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Yazdırma (A4 Çıktı / PDF) Kuralları */
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page-container {
+        box-shadow: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+      }
+      .page-break {
+        page-break-before: always;
+        break-before: page;
+      }
+      .avoid-break {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="p-2 sm:p-5 md:p-8 antialiased">
+
+  <!-- Ana Kapsayıcı -->
+  <div class="page-container max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+
+    <!-- Üst Bilgi (Header) -->
+    <header class="bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-600 text-white text-center py-6 px-4 border-b-4 border-yellow-400">
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-wide mb-1">Teacher Esen</h1>
+      <div class="inline-block bg-white/20 backdrop-blur-sm text-white font-bold text-sm sm:text-base px-4 py-1 rounded-full mb-2">
+        0530 477 30 73
+      </div>
+      <p class="text-yellow-200 font-bold text-base sm:text-lg mt-1">
+        2nd Grade English &bull; Theme 1: SCHOOL LIFE (The New Pupils at School)
+      </p>
+    </header>
+
+    <!-- Yazdırma Butonu Alanı (Çıktıda gizlenir) -->
+    <div class="no-print flex justify-end items-center gap-3 px-4 sm:px-6 pt-4">
+      <button type="button" onclick="window.print()" class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 transition text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow flex items-center gap-2 cursor-pointer">
+        <span>🖨️ Yazdır / PDF Kaydet</span>
+      </button>
+    </div>
+
+    <!-- İçerik Alanı -->
+    <main class="p-4 sm:p-6 md:p-8 space-y-6">
+
+      <!-- ========================================================= -->
+      <!-- BÖLÜM 1: DETAYLI KONU ANLATIMI KAĞIDI (STUDY NOTES)       -->
+      <!-- ========================================================= -->
+      <div class="bg-blue-900 text-white px-5 py-3 rounded-xl flex justify-between items-center shadow-sm">
+        <h2 class="text-lg sm:text-xl font-bold">1. DETAYLI KONU ANLATIMI KAĞIDI (STUDY NOTES)</h2>
+        <span class="bg-blue-700 text-yellow-300 text-xs sm:text-sm font-bold px-3 py-1 rounded-full">Theme 1</span>
+      </div>
+
+      <div class="space-y-5">
+
+        <!-- Kart A: Selamlaşma ve Tanışma -->
+        <section class="avoid-break bg-blue-50 border-2 border-blue-300 rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap justify-between items-center gap-2 pb-2 mb-3 border-b-2 border-dashed border-blue-200">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+              A. Greetings, Introductions &amp; Classroom Expressions (Selamlaşma, Tanışma ve Sınıf İfadeleri)
+            </h3>
+            <span class="bg-white border border-blue-300 text-blue-800 text-xs font-bold px-3 py-1 rounded-full">Tanışma</span>
+          </div>
+          <p class="text-sm sm:text-base text-slate-700 mb-3">
+            Okula yeni başlayan öğrencilerle tanışırken adımızı iki farklı şekilde söyleyebiliriz. Sınıf içinde birini yanımıza çağırırken ise nazik bir ifade olan <strong>"please"</strong> (lütfen) kelimesini kullanırız.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+            <div class="bg-white border-l-4 border-blue-600 p-3 rounded-xl shadow-sm">
+              <p class="font-bold text-blue-900 text-sm sm:text-base">Q: What’s your name? / What is your name?</p>
+              <p class="text-xs text-slate-500 mb-1">(Senin adın ne?)</p>
+              <p class="font-bold text-slate-900 text-sm sm:text-base">A: I’m Ali. / I am Ali.</p>
+              <p class="text-xs text-slate-500">(Ben Ali.)</p>
+            </div>
+            <div class="bg-white border-l-4 border-blue-600 p-3 rounded-xl shadow-sm">
+              <p class="font-bold text-blue-900 text-sm sm:text-base">Q: What’s your name?</p>
+              <p class="text-xs text-slate-500 mb-1">(Senin adın ne?)</p>
+              <p class="font-bold text-slate-900 text-sm sm:text-base">A: My name is Zeynep.</p>
+              <p class="text-xs text-slate-500">(Benim adım Zeynep.)</p>
+            </div>
+          </div>
+          <div class="bg-white border border-blue-200 rounded-xl p-3 text-xs sm:text-sm space-y-1">
+            <div>
+              <span class="inline-block bg-yellow-300 text-yellow-900 font-bold px-2 py-0.5 rounded mr-1.5">KISALTMA</span>
+              <strong>What’s</strong> = <em>What is</em> &nbsp;&bull;&nbsp; <strong>I’m</strong> = <em>I am</em>
+            </div>
+            <div>
+              <span class="inline-block bg-cyan-200 text-cyan-900 font-bold px-2 py-0.5 rounded mr-1.5">İFADE</span>
+              <strong>Come here, please.</strong> &rarr; <em>Lütfen buraya gel.</em>
+            </div>
+          </div>
+        </section>
+
+        <!-- Kart B: Okuldaki Kişiler ve Unvanlar -->
+        <section class="avoid-break bg-pink-50 border-2 border-pink-300 rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap justify-between items-center gap-2 pb-2 mb-3 border-b-2 border-dashed border-pink-200">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+              B. People in the School &amp; Titles (Okuldaki Kişiler, Zamirler ve Unvanlar)
+            </h3>
+            <span class="bg-white border border-pink-300 text-pink-800 text-xs font-bold px-3 py-1 rounded-full">Kişiler</span>
+          </div>
+          <p class="text-sm sm:text-base text-slate-700 mb-3">
+            Bir kişinin kim olduğunu sorarken erkekler için <strong>he</strong>, kız/kadınlar için <strong>she</strong> zamirini kullanırız. Öğretmenleri veya okul yöneticilerini tanıtırken isimlerinin başına saygı unvanı ekleriz.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+            <div class="bg-white border-l-4 border-pink-600 p-3 rounded-xl shadow-sm">
+              <p class="font-bold text-pink-900 text-sm sm:text-base">Q: Who’s he? (Who is he?)</p>
+              <p class="text-xs text-slate-500 mb-1">(O erkek kim?)</p>
+              <p class="font-bold text-slate-900 text-sm sm:text-base">A: He’s Mr Aras. He’s my English teacher.</p>
+              <p class="text-xs text-slate-500">(O Bay Aras. O benim İngilizce öğretmenim.)</p>
+            </div>
+            <div class="bg-white border-l-4 border-pink-600 p-3 rounded-xl shadow-sm">
+              <p class="font-bold text-pink-900 text-sm sm:text-base">Q: Who’s she? (Who is she?)</p>
+              <p class="text-xs text-slate-500 mb-1">(O kız/kadın kim?)</p>
+              <p class="font-bold text-slate-900 text-sm sm:text-base">A: This is Miss Hopkins. She’s a teacher.</p>
+              <p class="text-xs text-slate-500">(Bu Bayan Hopkins. O bir öğretmen.)</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-pink-200">
+            <table class="w-full text-left bg-white text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="bg-pink-100 text-slate-900">
+                  <th class="p-2.5 border-b border-pink-200">Unvan / Kelime</th>
+                  <th class="p-2.5 border-b border-pink-200">Kullanım Yeri</th>
+                  <th class="p-2.5 border-b border-pink-200">Örnek Cümle</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="p-2.5 font-bold text-pink-800">Mr</td>
+                  <td class="p-2.5">Erkekler için kullanılır (Bay)</td>
+                  <td class="p-2.5">This is <strong>Mr</strong> Aras. (Bu Bay Aras.)</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold text-pink-800">Mrs</td>
+                  <td class="p-2.5">Evli kadınlar için kullanılır (Bayan)</td>
+                  <td class="p-2.5">This is <strong>Mrs</strong> Hopkins. (Bu Bayan Hopkins.)</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold text-pink-800">Miss</td>
+                  <td class="p-2.5">Genç / bekar kadınlar için kullanılır (Bayan)</td>
+                  <td class="p-2.5">This is <strong>Miss</strong> Hopkins. (Bu Bayan Hopkins.)</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold text-pink-800">teacher / headmaster / pupil</td>
+                  <td class="p-2.5">öğretmen / okul müdürü / öğrenci</td>
+                  <td class="p-2.5">He is a <strong>headmaster</strong>. (O bir okul müdürüdür.)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Kart C: Nesneleri Sorma ve a/an Kuralı -->
+        <section class="avoid-break bg-yellow-50 border-2 border-yellow-300 rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap justify-between items-center gap-2 pb-2 mb-3 border-b-2 border-dashed border-yellow-300">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+              C. Asking About Objects: "What’s this / it?" &amp; "a / an" Kuralı
+            </h3>
+            <span class="bg-white border border-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-full">Nesneler</span>
+          </div>
+          <p class="text-sm sm:text-base text-slate-700 mb-3">
+            Bir nesnenin ne olduğunu sorarken <strong>What’s this?</strong> (Bu nedir?) veya <strong>What is it?</strong> (O nedir?) kalıplarını kullanırız. Cevap verirken tekil isimlerin önüne <strong>a</strong> veya <strong>an</strong> ("bir") getiririz:
+          </p>
+          <div class="overflow-x-auto rounded-xl border border-yellow-300">
+            <table class="w-full text-left bg-white text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="bg-yellow-100 text-slate-900">
+                  <th class="p-2.5 border-b border-yellow-200">Kural</th>
+                  <th class="p-2.5 border-b border-yellow-200">Açıklama</th>
+                  <th class="p-2.5 border-b border-yellow-200">Örnekler</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="p-2.5 font-bold text-amber-800">It’s a ...</td>
+                  <td class="p-2.5">Okunuşu <strong>ünsüz harf</strong> ile başlayan kelimelerden önce gelir.</td>
+                  <td class="p-2.5">
+                    It’s <strong>a</strong> book. (O bir kitap.)<br>
+                    It’s <strong>a</strong> pencil. (O bir kurşun kalem.)<br>
+                    It’s <strong>a</strong> school bag. (O bir okul çantası.)
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold text-amber-800">It’s an ...</td>
+                  <td class="p-2.5">Okunuşu <strong>ünlü harf (a, e, i, o, u)</strong> ile başlayan kelimelerden önce gelir.</td>
+                  <td class="p-2.5">
+                    It’s <strong>an</strong> apple. (O bir elma.)<br>
+                    It’s <strong>an</strong> eraser. (O bir silgi.)<br>
+                    It’s <strong>an</strong> orange. (O bir portakal.)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Kart D: Okuldaki Yerler -->
+        <section class="avoid-break bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap justify-between items-center gap-2 pb-2 mb-3 border-b-2 border-dashed border-emerald-200">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+              D. Places in the School &amp; "Where is she/he?" (Okuldaki Yerler ve Yer Sorma)
+            </h3>
+            <span class="bg-white border border-emerald-300 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">Yerler</span>
+          </div>
+          <p class="text-sm sm:text-base text-slate-700 mb-3">
+            Bir kişinin nerede olduğunu öğrenmek için <strong>Where</strong> (Nerede) soru kelimesini kullanırız. Cevap verirken yer adının önüne <strong>"in the ..."</strong> (içinde / -de, -da) getiririz.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+            <div class="bg-white border-l-4 border-emerald-600 p-3 rounded-xl shadow-sm">
+              <p class="font-bold text-emerald-900 text-sm sm:text-base">Q: Where is she?</p>
+              <p class="text-xs text-slate-500 mb-1">(O kız/kadın nerede?)</p>
+              <p class="font-bold text-slate-900 text-sm sm:text-base">A: She is in the garden.</p>
+              <p class="text-xs text-slate-500">(O bahçede.)</p>
+            </div>
+            <div class="bg-white border-l-4 border-emerald-600 p-3 rounded-xl shadow-sm">
+              <p class="font-bold text-emerald-900 text-sm sm:text-base">Q: Where is he?</p>
+              <p class="text-xs text-slate-500 mb-1">(O erkek nerede?)</p>
+              <p class="font-bold text-slate-900 text-sm sm:text-base">A: He is in the classroom.</p>
+              <p class="text-xs text-slate-500">(O sınıfta.)</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="bg-white border border-emerald-200 rounded-xl p-2.5 text-center">
+              <strong class="block text-emerald-800 text-sm">school</strong>
+              <span class="text-xs text-slate-600">okul</span>
+            </div>
+            <div class="bg-white border border-emerald-200 rounded-xl p-2.5 text-center">
+              <strong class="block text-emerald-800 text-sm">classroom</strong>
+              <span class="text-xs text-slate-600">sınıf</span>
+            </div>
+            <div class="bg-white border border-emerald-200 rounded-xl p-2.5 text-center">
+              <strong class="block text-emerald-800 text-sm">garden</strong>
+              <span class="text-xs text-slate-600">bahçe</span>
+            </div>
+            <div class="bg-white border border-emerald-200 rounded-xl p-2.5 text-center">
+              <strong class="block text-emerald-800 text-sm">library / canteen</strong>
+              <span class="text-xs text-slate-600">kütüphane / kantin</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Kart E: Haftanın Günleri -->
+        <section class="avoid-break bg-purple-50 border-2 border-purple-300 rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap justify-between items-center gap-2 pb-2 mb-3 border-b-2 border-dashed border-purple-200">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+              E. Days of the Week &amp; The Weekend (Haftanın Günleri ve Hafta Sonu)
+            </h3>
+            <span class="bg-white border border-purple-300 text-purple-800 text-xs font-bold px-3 py-1 rounded-full">Günler</span>
+          </div>
+          <p class="text-sm sm:text-base text-slate-700 mb-3">
+            Bugünün hangi gün olduğunu sormak için iki farklı soru kalıbı kullanılır. İngilizcede gün adlarının ilk harfi her zaman <strong>büyük harfle</strong> yazılır.
+          </p>
+          <div class="bg-white border-l-4 border-purple-600 p-3 rounded-xl shadow-sm mb-3">
+            <p class="font-bold text-purple-900 text-sm sm:text-base">Q: What day of the week is it? / What day is it today?</p>
+            <p class="text-xs text-slate-500 mb-1">(Bugün haftanın hangi günü? / Bugün günlerden ne?)</p>
+            <p class="font-bold text-slate-900 text-sm sm:text-base">A: It’s Monday today. / It is Monday today.</p>
+            <p class="text-xs text-slate-500">(Bugün Pazartesi.)</p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2">
+            <div class="bg-white border-2 border-purple-400 rounded-xl p-2 text-center">
+              <span class="block font-bold text-purple-800 text-sm">Monday</span>
+              <span class="text-xs text-slate-600">Pazartesi</span>
+            </div>
+            <div class="bg-white border-2 border-purple-400 rounded-xl p-2 text-center">
+              <span class="block font-bold text-purple-800 text-sm">Tuesday</span>
+              <span class="text-xs text-slate-600">Salı</span>
+            </div>
+            <div class="bg-white border-2 border-purple-400 rounded-xl p-2 text-center">
+              <span class="block font-bold text-purple-800 text-sm">Wednesday</span>
+              <span class="text-xs text-slate-600">Çarşamba</span>
+            </div>
+            <div class="bg-white border-2 border-purple-400 rounded-xl p-2 text-center">
+              <span class="block font-bold text-purple-800 text-sm">Thursday</span>
+              <span class="text-xs text-slate-600">Perşembe</span>
+            </div>
+            <div class="bg-white border-2 border-purple-400 rounded-xl p-2 text-center">
+              <span class="block font-bold text-purple-800 text-sm">Friday</span>
+              <span class="text-xs text-slate-600">Cuma</span>
+            </div>
+            <div class="bg-yellow-100 border-2 border-amber-400 rounded-xl p-2 text-center">
+              <span class="block font-bold text-amber-900 text-sm">Saturday</span>
+              <span class="text-xs text-amber-800 font-semibold">Cumartesi (Weekend)</span>
+            </div>
+            <div class="bg-yellow-100 border-2 border-amber-400 rounded-xl p-2 text-center">
+              <span class="block font-bold text-amber-900 text-sm">Sunday</span>
+              <span class="text-xs text-amber-800 font-semibold">Pazar (Weekend)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Kart F: Özel Günler ve Kutlamalar -->
+        <section class="avoid-break bg-orange-50 border-2 border-orange-300 rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap justify-between items-center gap-2 pb-2 mb-3 border-b-2 border-dashed border-orange-200">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+              F. National and Religious Days, Festivals and Celebrations (Özel Günler)
+            </h3>
+            <span class="bg-white border border-orange-300 text-orange-800 text-xs font-bold px-3 py-1 rounded-full">Kutlamalar</span>
+          </div>
+          <p class="text-sm sm:text-base text-slate-700 mb-3">
+            Okul takviminde yer alan milli bayramlarımız, dini bayramlarımız ve okul kutlamaları için aşağıdaki temel kavramları öğreniriz:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
+            <div class="bg-white border border-orange-200 rounded-xl p-2.5">
+              <strong class="block text-orange-800 text-sm">National days</strong>
+              <span class="text-xs text-slate-600">Ulusal günler / Milli bayramlar</span>
+            </div>
+            <div class="bg-white border border-orange-200 rounded-xl p-2.5">
+              <strong class="block text-orange-800 text-sm">Religious days</strong>
+              <span class="text-xs text-slate-600">Dini günler / Dini bayramlar</span>
+            </div>
+            <div class="bg-white border border-orange-200 rounded-xl p-2.5">
+              <strong class="block text-orange-800 text-sm">Festivals</strong>
+              <span class="text-xs text-slate-600">Festivaller / Şenlikler</span>
+            </div>
+            <div class="bg-white border border-orange-200 rounded-xl p-2.5">
+              <strong class="block text-orange-800 text-sm">Celebrations</strong>
+              <span class="text-xs text-slate-600">Kutlamalar</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- BÖLÜM 2: ÇALIŞMA KAĞIDI (WORKSHEET)                       -->
+      <!-- ========================================================= -->
+      <div class="page-break bg-amber-600 text-white px-5 py-3 rounded-xl flex justify-between items-center shadow-sm mt-8">
+        <h2 class="text-lg sm:text-xl font-bold">2. ÇALIŞMA KAĞIDI (WORKSHEET)</h2>
+        <span class="bg-amber-800 text-yellow-200 text-xs sm:text-sm font-bold px-3 py-1 rounded-full">Grade 2</span>
+      </div>
+
+      <!-- Öğrenci Bilgi Kutusu -->
+      <div class="avoid-break bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl p-4 flex flex-col sm:flex-row justify-between gap-3 font-bold text-sm sm:text-base text-slate-800">
+        <div>Name / Surname: ___________________________</div>
+        <div>Class: 2 / _____ &nbsp;&nbsp;&nbsp; Number: _______</div>
+      </div>
+
+      <!-- Activity 1 -->
+      <div class="avoid-break bg-white border-2 border-slate-200 rounded-2xl p-4 sm:p-5">
+        <div class="inline-block bg-blue-600 text-white font-bold text-sm sm:text-base px-4 py-1.5 rounded-xl mb-3">
+          Activity 1: Match the Questions with the Answers (Sorularla Cevapları Eşleştir)
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm sm:text-base">
+          <div class="space-y-2">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5"><strong>1.</strong> What’s your name? <span class="inline-block w-14 border-b-2 border-slate-700 ml-1"></span></div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5"><strong>2.</strong> Who’s he? <span class="inline-block w-14 border-b-2 border-slate-700 ml-1"></span></div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5"><strong>3.</strong> Where is she? <span class="inline-block w-14 border-b-2 border-slate-700 ml-1"></span></div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5"><strong>4.</strong> What day is it today? <span class="inline-block w-14 border-b-2 border-slate-700 ml-1"></span></div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5"><strong>5.</strong> What’s this? <span class="inline-block w-14 border-b-2 border-slate-700 ml-1"></span></div>
+          </div>
+          <div class="space-y-2">
+            <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-2.5"><strong>A)</strong> She is in the garden.</div>
+            <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-2.5"><strong>B)</strong> It’s a school bag.</div>
+            <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-2.5"><strong>C)</strong> My name is Ece.</div>
+            <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-2.5"><strong>D)</strong> It’s Monday today.</div>
+            <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-2.5"><strong>E)</strong> He’s my English teacher.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity 2 -->
+      <div class="avoid-break bg-white border-2 border-slate-200 rounded-2xl p-4 sm:p-5">
+        <div class="inline-block bg-orange-500 text-white font-bold text-sm sm:text-base px-4 py-1.5 rounded-xl mb-3">
+          Activity 2: Fill in the Blanks with "a" or "an" (Boşlukları "a" veya "an" ile Doldur)
+        </div>
+        <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base">
+          <li class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">It’s <span class="inline-block w-16 border-b-2 border-slate-700 mx-1"></span> book.</li>
+          <li class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">It’s <span class="inline-block w-16 border-b-2 border-slate-700 mx-1"></span> apple.</li>
+          <li class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">It’s <span class="inline-block w-16 border-b-2 border-slate-700 mx-1"></span> eraser.</li>
+          <li class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">It’s <span class="inline-block w-16 border-b-2 border-slate-700 mx-1"></span> pencil.</li>
+          <li class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">It’s <span class="inline-block w-16 border-b-2 border-slate-700 mx-1"></span> orange.</li>
+        </ol>
+      </div>
+
+      <!-- Activity 3 -->
+      <div class="avoid-break bg-white border-2 border-slate-200 rounded-2xl p-4 sm:p-5">
+        <div class="inline-block bg-purple-600 text-white font-bold text-sm sm:text-base px-4 py-1.5 rounded-xl mb-3">
+          Activity 3: Put the Days of the Week in Order (Haftanın Günlerini Sırala)
+        </div>
+        <div class="bg-yellow-100 border-2 border-yellow-300 text-amber-900 font-bold text-center py-2.5 px-4 rounded-xl mb-3 text-sm sm:text-base">
+          Wednesday &nbsp;&bull;&nbsp; Monday &nbsp;&bull;&nbsp; Friday &nbsp;&bull;&nbsp; Tuesday &nbsp;&bull;&nbsp; Thursday
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center font-bold text-sm sm:text-base">
+          <div class="bg-purple-50 border-2 border-purple-300 rounded-xl p-3 text-purple-900">1. Monday</div>
+          <div class="bg-slate-50 border-2 border-slate-300 rounded-xl p-3">2. __________</div>
+          <div class="bg-slate-50 border-2 border-slate-300 rounded-xl p-3">3. __________</div>
+          <div class="bg-slate-50 border-2 border-slate-300 rounded-xl p-3">4. __________</div>
+          <div class="bg-slate-50 border-2 border-slate-300 rounded-xl p-3 col-span-2 sm:col-span-1">5. __________</div>
+        </div>
+      </div>
+
+      <!-- Activity 4 -->
+      <div class="avoid-break bg-white border-2 border-slate-200 rounded-2xl p-4 sm:p-5">
+        <div class="inline-block bg-pink-600 text-white font-bold text-sm sm:text-base px-4 py-1.5 rounded-xl mb-3">
+          Activity 4: Circle the Correct Option (Doğru Seçeneği Yuvarlak İçine Al)
+        </div>
+        <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base">
+          <li class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+            <span class="inline-block bg-white border-2 border-slate-400 px-2.5 py-0.5 rounded-full font-bold">He / She</span> is Mr Aras. He is a teacher.
+          </li>
+          <li class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+            <span class="inline-block bg-white border-2 border-slate-400 px-2.5 py-0.5 rounded-full font-bold">Who / Where</span> is she? &mdash; She is in the garden.
+          </li>
+          <li class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+            This is <span class="inline-block bg-white border-2 border-slate-400 px-2.5 py-0.5 rounded-full font-bold">Mr / Miss</span> Hopkins. <em class="text-slate-500 text-xs sm:text-sm">(Genç/bekar kadın unvanı)</em>
+          </li>
+          <li class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+            <span class="inline-block bg-white border-2 border-slate-400 px-2.5 py-0.5 rounded-full font-bold">Come / Go</span> here, please.
+          </li>
+          <li class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+            Saturday and Sunday are the <span class="inline-block bg-white border-2 border-slate-400 px-2.5 py-0.5 rounded-full font-bold">weekend / classroom</span>.
+          </li>
+        </ol>
+      </div>
+
+      <!-- Activity 5 -->
+      <div class="avoid-break bg-white border-2 border-slate-200 rounded-2xl p-4 sm:p-5">
+        <div class="inline-block bg-teal-600 text-white font-bold text-sm sm:text-base px-4 py-1.5 rounded-xl mb-3">
+          Activity 5: Complete the Sentences (Cümleleri Kendine Göre Tamamla)
+        </div>
+        <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base">
+          <li class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+            What’s your name? &rarr; <strong>My name is</strong> <span class="inline-block w-36 border-b-2 border-slate-700 mx-1"></span> .
+          </li>
+          <li class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+            What day is it today? &rarr; <strong>It’s</strong> <span class="inline-block w-36 border-b-2 border-slate-700 mx-1"></span> <strong>today.</strong>
+          </li>
+          <li class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+            Where is he? &rarr; <strong>He is in the</strong> <span class="inline-block w-36 border-b-2 border-slate-700 mx-1"></span> .
+          </li>
+        </ol>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- BÖLÜM 3: CEVAP ANAHTARI (ANSWER KEY)                      -->
+      <!-- ========================================================= -->
+      <div class="page-break bg-emerald-700 text-white px-5 py-3 rounded-xl flex justify-between items-center shadow-sm mt-8">
+        <h2 class="text-lg sm:text-xl font-bold">3. CEVAP ANAHTARI (ANSWER KEY)</h2>
+        <span class="bg-emerald-900 text-emerald-200 text-xs sm:text-sm font-bold px-3 py-1 rounded-full">Teacher's Copy</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+        <div class="avoid-break bg-emerald-50 border-2 border-emerald-300 rounded-xl p-3.5 text-sm">
+          <h4 class="font-bold text-emerald-900 border-b border-emerald-200 pb-1 mb-2">Activity 1</h4>
+          <p>1. <strong>C</strong> &nbsp;|&nbsp; 2. <strong>E</strong> &nbsp;|&nbsp; 3. <strong>A</strong> &nbsp;|&nbsp; 4. <strong>D</strong> &nbsp;|&nbsp; 5. <strong>B</strong></p>
+        </div>
+        <div class="avoid-break bg-emerald-50 border-2 border-emerald-300 rounded-xl p-3.5 text-sm">
+          <h4 class="font-bold text-emerald-900 border-b border-emerald-200 pb-1 mb-2">Activity 2</h4>
+          <p>1. <strong>a</strong> &nbsp;|&nbsp; 2. <strong>an</strong> &nbsp;|&nbsp; 3. <strong>an</strong> &nbsp;|&nbsp; 4. <strong>a</strong> &nbsp;|&nbsp; 5. <strong>an</strong></p>
+        </div>
+        <div class="avoid-break bg-emerald-50 border-2 border-emerald-300 rounded-xl p-3.5 text-sm">
+          <h4 class="font-bold text-emerald-900 border-b border-emerald-200 pb-1 mb-2">Activity 3</h4>
+          <p>1. Monday &rarr; 2. <strong>Tuesday</strong> &rarr; 3. <strong>Wednesday</strong> &rarr; 4. <strong>Thursday</strong> &rarr; 5. <strong>Friday</strong></p>
+        </div>
+        <div class="avoid-break bg-emerald-50 border-2 border-emerald-300 rounded-xl p-3.5 text-sm">
+          <h4 class="font-bold text-emerald-900 border-b border-emerald-200 pb-1 mb-2">Activity 4</h4>
+          <p>1. <strong>He</strong> &nbsp;|&nbsp; 2. <strong>Where</strong> &nbsp;|&nbsp; 3. <strong>Miss</strong> &nbsp;|&nbsp; 4. <strong>Come</strong> &nbsp;|&nbsp; 5. <strong>weekend</strong></p>
+        </div>
+        <div class="avoid-break bg-emerald-50 border-2 border-emerald-300 rounded-xl p-3.5 text-sm sm:col-span-2">
+          <h4 class="font-bold text-emerald-900 border-b border-emerald-200 pb-1 mb-2">Activity 5 (Örnek Cevaplar)</h4>
+          <p>1. Mert / Elif &nbsp;|&nbsp; 2. Tuesday &nbsp;|&nbsp; 3. classroom / garden</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+</body>
+</html>
