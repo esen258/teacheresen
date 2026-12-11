@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 2 - Theme 4: Family Life | Teacher Esen</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f0f4f8;
+    color: #1e293b;
+    line-height: 1.55;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #be185d, #7c3aed, #2563eb);
+    color: #ffffff;
+    text-align: center;
+    padding: 24px 16px;
+    border-bottom: 5px solid #facc15;
+  }
+
+  .header h1 {
+    font-size: 28px;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  .header .phone {
+    font-size: 16px;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.2);
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+
+  .header .unit-badge {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+    color: #fef08a;
+    margin-top: 6px;
+  }
+
+  /* Print Button */
+  .toolbar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 12px 24px 0;
+  }
+
+  .print-btn {
+    background-color: #10b981;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .print-btn:hover {
+    background-color: #059669;
+  }
+
+  .content {
+    padding: 20px 24px 32px;
+  }
+
+  .section-banner {
+    background-color: #1e3a8a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 24px 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .section-banner.worksheet-banner {
+    background-color: #d97706;
+    page-break-before: always;
+  }
+
+  .section-banner.answer-banner {
+    background-color: #059669;
+    page-break-before: always;
+  }
+
+  .study-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .card {
+    border-radius: 12px;
+    padding: 18px;
+    border: 2px solid #e2e8f0;
+  }
+
+  .card-blue { background-color: #eff6ff; border-color: #93c5fd; }
+  .card-pink { background-color: #fdf2f8; border-color: #f9a8d4; }
+  .card-yellow { background-color: #fefce8; border-color: #fde047; }
+  .card-green { background-color: #ecfdf5; border-color: #6ee7b7; }
+  .card-purple { background-color: #f5f3ff; border-color: #c4b5fd; }
+  .card-orange { background-color: #fff7ed; border-color: #fdba74; }
+  .card-cyan { background-color: #ecfeff; border-color: #67e8f9; }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px dashed rgba(0, 0, 0, 0.12);
+    gap: 8px;
+  }
+
+  .card-header h3 {
+    font-size: 17px;
+    color: #0f172a;
+  }
+
+  .tag {
+    font-size: 12px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    color: #334155;
+    white-space: nowrap;
+  }
+
+  .explain-text {
+    font-size: 14.5px;
+    margin-bottom: 12px;
+    color: #334155;
+  }
+
+  .dialogue-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .dialogue-box {
+    background: #ffffff;
+    border-left: 4px solid #2563eb;
+    padding: 10px 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    font-size: 14px;
+  }
+
+  .dialogue-box.pink-border { border-left-color: #db2777; }
+  .dialogue-box.green-border { border-left-color: #059669; }
+  .dialogue-box.purple-border { border-left-color: #7c3aed; }
+  .dialogue-box.orange-border { border-left-color: #ea580c; }
+  .dialogue-box.cyan-border { border-left-color: #0891b2; }
+
+  .q-line {
+    font-weight: bold;
+    color: #1e3a8a;
+  }
+
+  .a-line {
+    font-weight: bold;
+    color: #0f172a;
+    margin-top: 3px;
+  }
+
+  .tr-sub {
+    display: block;
+    font-weight: normal;
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  .tip-box {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    margin-top: 10px;
+  }
+
+  .tip-badge {
+    display: inline-block;
+    background: #facc15;
+    color: #713f12;
+    font-weight: bold;
+    padding: 1px 8px;
+    border-radius: 6px;
+    margin-right: 6px;
+    font-size: 12px;
+  }
+
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  .mini-table th, .mini-table td {
+    border: 1px solid #e2e8f0;
+    padding: 8px 12px;
+    text-align: left;
+  }
+
+  .mini-table th {
+    background-color: #f8fafc;
+    font-weight: bold;
+    color: #0f172a;
+  }
+
+  /* Family Members Grid */
+  .family-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .family-card {
+    background: #ffffff;
+    border: 1.5px solid #f472b6;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 13.5px;
+  }
+
+  .family-card.male {
+    border-color: #60a5fa;
+  }
+
+  .family-card strong {
+    font-size: 15px;
+    color: #be185d;
+    display: block;
+  }
+
+  .family-card.male strong {
+    color: #1d4ed8;
+  }
+
+  .pronoun-tag {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 11.5px;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #fce7f3;
+    color: #9d174d;
+  }
+
+  .family-card.male .pronoun-tag {
+    background: #dbeafe;
+    color: #1e40af;
+  }
+
+  /* 3-Column Group for Physical Appearances */
+  .group-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .group-box {
+    background: #ffffff;
+    border: 1.5px solid #c4b5fd;
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .group-box h4 {
+    font-size: 14.5px;
+    color: #6d28d9;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #ede9fe;
+    padding-bottom: 4px;
+  }
+
+  .group-box ul {
+    list-style: none;
+    font-size: 13.5px;
+  }
+
+  .group-box li {
+    margin-bottom: 5px;
+  }
+
+  .dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    margin-right: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    vertical-align: middle;
+  }
+
+  /* Student Info Box */
+  .student-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    background-color: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-weight: bold;
+    font-size: 15px;
+  }
+
+  .student-info div {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  /* Worksheet Activities */
+  .activity {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .activity-title {
+    display: inline-block;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 15px;
+    padding: 5px 14px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+
+  .activity-title.orange { background-color: #f97316; }
+  .activity-title.purple { background-color: #8b5cf6; }
+  .activity-title.pink { background-color: #ec4899; }
+  .activity-title.teal { background-color: #0d9488; }
+  .activity-title.indigo { background-color: #4f46e5; }
+
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .match-col p {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 14.5px;
+  }
+
+  .blank-line {
+    display: inline-block;
+    width: 65px;
+    border-bottom: 2px solid #334155;
+    margin: 0 4px;
+  }
+
+  .long-blank {
+    display: inline-block;
+    width: 140px;
+    border-bottom: 2px solid #334155;
+    margin: 0 4px;
+  }
+
+  .q-list {
+    list-style-position: inside;
+    font-size: 14.5px;
+  }
+
+  .q-list li {
+    margin-bottom: 9px;
+    padding: 7px 10px;
+    background-color: #f8fafc;
+    border-radius: 8px;
+  }
+
+  .word-bank {
+    background: #fef9c3;
+    border: 2px solid #fde047;
+    padding: 10px 14px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #854d0e;
+    font-size: 14.5px;
+  }
+
+  .choice-pill {
+    display: inline-block;
+    border: 1.5px solid #64748b;
+    padding: 1px 8px;
+    border-radius: 12px;
+    font-weight: bold;
+    background: #ffffff;
+  }
+
+  /* Scrambled Letters Chips */
+  .scramble-word {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #3730a3;
+    font-weight: bold;
+    letter-spacing: 2px;
+    padding: 2px 10px;
+    border-radius: 6px;
+    margin-right: 8px;
+  }
+
+  /* Categorization Boxes */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .cat-box {
+    border: 2px solid #94a3b8;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f8fafc;
+  }
+
+  .cat-box-head {
+    background: #4f46e5;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+    padding: 6px;
+    font-size: 14px;
+  }
+
+  .cat-box-head.pink-bg { background: #db2777; }
+  .cat-box-head.cyan-bg { background: #0891b2; }
+
+  .cat-lines {
+    padding: 10px;
+  }
+
+  .cat-lines div {
+    border-bottom: 1.5px dashed #94a3b8;
+    height: 26px;
+    margin-bottom: 6px;
+  }
+
+  .mini-read-box {
+    background: #eef2ff;
+    border: 1.5px solid #c7d2fe;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  /* Answer Key */
+  .answer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+  }
+
+  .answer-box {
+    background: #ecfdf5;
+    border: 1.5px solid #6ee7b7;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .answer-box h4 {
+    color: #065f46;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #a7f3d0;
+    padding-bottom: 4px;
+  }
+
+  /* Responsive & Print Rules */
+  @media (max-width: 650px) {
+    body {
+      padding: 8px;
+    }
+    .match-grid, .dialogue-grid, .cat-grid, .group-grid-3 {
+      grid-template-columns: 1fr;
+    }
+    .header h1 {
+      font-size: 23px;
+    }
+  }
+
+  @media print {
+    body {
+      background: #ffffff;
+      padding: 0;
+    }
+    .container {
+      box-shadow: none;
+      max-width: 100%;
+    }
+    .toolbar {
+      display: none;
+    }
+    .card, .activity, .answer-box {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Teacher Esen</h1>
+    <div class="phone">0530 477 30 73</div>
+    <span class="unit-badge">2nd Grade English • Theme 4: FAMILY LIFE (The Family Picnic)</span>
+  </div>
+
+  <!-- PRINT TOOLBAR -->
+  <div class="toolbar">
+    <button class="print-btn" onclick="window.print()">Yazdır / PDF Kaydet</button>
+  </div>
+
+  <div class="content">
+    <!-- PART 1: STUDY NOTES -->
+    <div class="section-banner">
+      <span>Konu Anlatımı</span>
+      <span>Theme 4</span>
+    </div>
+
+    <div class="study-stack">
+
+      <!-- SECTION A: FAMILY MEMBERS -->
+      <div class="card card-pink">
+        <div class="card-header">
+          <h3>A. Family Members (Aile Bireyleri)</h3>
+          <span class="tag">Ailemiz</span>
+        </div>
+        <p class="explain-text">
+          Aile pikniğinde veya albümdeki aile bireylerini tanıtırken hem temel akrabalık kelimelerini hem de günlük sevgi hitaplarını öğreniriz. Erkek aile bireyleri için <strong>he</strong>, kadın/kız aile bireyleri için <strong>she</strong> zamirini kullanırız.
+        </p>
+
+        <div class="family-grid">
+          <div class="family-card">
+            <strong>mother / mum (mom)</strong>
+            anne
+            <span class="pronoun-tag">She (Kadın)</span>
+          </div>
+          <div class="family-card male">
+            <strong>father / dad</strong>
+            baba
+            <span class="pronoun-tag">He (Erkek)</span>
+          </div>
+          <div class="family-card">
+            <strong>sister</strong>
+            kız kardeş / abla
+            <span class="pronoun-tag">She (Kadın)</span>
+          </div>
+          <div class="family-card male">
+            <strong>brother</strong>
+            erkek kardeş / ağabey
+            <span class="pronoun-tag">He (Erkek)</span>
+          </div>
+          <div class="family-card">
+            <strong>grandmother / grandma</strong>
+            büyükanne (anneanne / babaanne)
+            <span class="pronoun-tag">She (Kadın)</span>
+          </div>
+          <div class="family-card male">
+            <strong>grandfather / grandpa</strong>
+            büyükbaba (dede)
+            <span class="pronoun-tag">He (Erkek)</span>
+          </div>
+          <div class="family-card">
+            <strong>aunt</strong>
+            teyze / hala
+            <span class="pronoun-tag">She (Kadın)</span>
+          </div>
+          <div class="family-card male">
+            <strong>uncle</strong>
+            amca / dayı
+            <span class="pronoun-tag">He (Erkek)</span>
+          </div>
+          <div class="family-card">
+            <strong>cousin</strong>
+            kuzen (kız veya erkek)
+            <span class="pronoun-tag">He / She</span>
+          </div>
+          <div class="family-card male">
+            <strong>baby</strong>
+            bebek
+            <span class="pronoun-tag">He / She</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION B: WHO IS HE / WHO IS SHE? -->
+      <div class="card card-blue">
+        <div class="card-header">
+          <h3>B. Asking About &amp; Introducing Family Members ("Who is he / she?")</h3>
+          <span class="tag">Tanıtma</span>
+        </div>
+        <p class="explain-text">
+          Bir kişinin kim olduğunu sormak için erkeklerde <strong>"Who is he?"</strong> (O kim?), kadın/kızlarda ise <strong>"Who is she?"</strong> (O kim?) sorusunu kullanırız. Kendi aile bireyimizi söylerken başına <strong>"my"</strong> (benim) getiririz.
+        </p>
+
+        <div class="dialogue-grid">
+          <div class="dialogue-box">
+            <div class="q-line">Q: Who is he? (Who’s he?)</div>
+            <span class="tr-sub">(O erkek kim?)</span>
+            <div class="a-line">A: He’s my father. / He is my father.</div>
+            <span class="tr-sub">(O benim babam.)</span>
+          </div>
+          <div class="dialogue-box">
+            <div class="q-line">Q: Who is she? (Who’s she?)</div>
+            <span class="tr-sub">(O kız/kadın kim?)</span>
+            <div class="a-line">A: She’s my mother. / She is my mother.</div>
+            <span class="tr-sub">(O benim annem.)</span>
+          </div>
+          <div class="dialogue-box">
+            <div class="q-line">Q: Who is he?</div>
+            <span class="tr-sub">(O erkek kim?)</span>
+            <div class="a-line">A: He’s my uncle. / He is my grandpa.</div>
+            <span class="tr-sub">(O benim amcam/dayım. / O benim dedem.)</span>
+          </div>
+          <div class="dialogue-box">
+            <div class="q-line">Q: Who is she?</div>
+            <span class="tr-sub">(O kız/kadın kim?)</span>
+            <div class="a-line">A: She’s my sister. / She is my aunt.</div>
+            <span class="tr-sub">(O benim kız kardeşim. / O benim teyzem/halam.)</span>
+          </div>
+        </div>
+
+        <div class="tip-box">
+          <span class="tip-badge">KISALTMA</span> <strong>He’s</strong> = <em>He is</em> &nbsp;&bull;&nbsp; <strong>She’s</strong> = <em>She is</em> &nbsp;&bull;&nbsp; <strong>Who’s</strong> = <em>Who is</em>
+        </div>
+      </div>
+
+      <!-- SECTION C: PHYSICAL APPEARANCES & FEATURES -->
+      <div class="card card-purple">
+        <div class="card-header">
+          <h3>C. Physical Appearances &amp; Physical Features (Fiziksel Görünüş ve Özellikler)</h3>
+          <span class="tag">Dış Görünüş</span>
+        </div>
+        <p class="explain-text">
+          Aile bireylerimizin göz rengini, saç rengini/uzunluğunu ve boy-yaş gibi fiziksel özelliklerini İngilizce olarak üç ana grupta ifade ederiz.
+        </p>
+
+        <div class="group-grid-3">
+          <div class="group-box">
+            <h4>1. Eye Colours (Göz Renkleri)</h4>
+            <ul>
+              <li><span class="dot" style="background:#3b82f6;"></span><strong>blue eyes:</strong> mavi gözler</li>
+              <li><span class="dot" style="background:#22c55e;"></span><strong>green eyes:</strong> yeşil gözler</li>
+              <li><span class="dot" style="background:#78350f;"></span><strong>brown eyes:</strong> kahverengi gözler</li>
+              <li><span class="dot" style="background:#a16207;"></span><strong>hazel eyes:</strong> ela gözler</li>
+              <li><span class="dot" style="background:#0f172a;"></span><strong>black eyes:</strong> siyah gözler</li>
+            </ul>
+          </div>
+          <div class="group-box">
+            <h4>2. Hair Colour &amp; Style (Saç Özellikleri)</h4>
+            <ul>
+              <li><span class="dot" style="background:#facc15;"></span><strong>blonde hair:</strong> sarı saç</li>
+              <li><span class="dot" style="background:#78350f;"></span><strong>brown hair:</strong> kahverengi saç</li>
+              <li><span class="dot" style="background:#0f172a;"></span><strong>black hair:</strong> siyah saç</li>
+              <li><span class="dot" style="background:#e2e8f0;"></span><strong>white / grey hair:</strong> beyaz / kır saç</li>
+              <li><strong>long hair &harr; short hair:</strong> uzun saç &harr; kısa saç</li>
+              <li><strong>curly hair &harr; straight hair:</strong> kıvırcık saç &harr; düz saç</li>
+            </ul>
+          </div>
+          <div class="group-box">
+            <h4>3. Height &amp; Age (Boy, Yapı ve Yaş)</h4>
+            <ul>
+              <li><strong>tall &harr; short:</strong> uzun boylu &harr; kısa boylu</li>
+              <li><strong>young &harr; old:</strong> genç &harr; yaşlı</li>
+              <li><strong>slim / thin &harr; plump:</strong> zayıf/ince &harr; toplu</li>
+              <li><strong>big &harr; small:</strong> büyük &harr; küçük</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION D: WHAT COLOUR EYES HAS YOUR MOTHER GOT? -->
+      <div class="card card-green">
+        <div class="card-header">
+          <h3>D. Asking About Eye &amp; Hair Colour ("What colour eyes has... got?")</h3>
+          <span class="tag">Sahiplik: Has Got</span>
+        </div>
+        <p class="explain-text">
+          Bir aile bireyimizin (<em>mother, father, sister, brother</em> vb.) göz veya saç rengini sorarken <strong>"What colour eyes has your ... got?"</strong> kalıbını kullanırız. Cevap verirken <strong>he / she</strong> özneleriyle birlikte <strong>"has got"</strong> (kısaca <strong>’s got</strong>) kullanırız.
+        </p>
+
+        <div class="dialogue-grid">
+          <div class="dialogue-box green-border">
+            <div class="q-line">Q: What colour eyes has your mother got?</div>
+            <span class="tr-sub">(Annenin ne renk gözleri var? / Annenin gözleri ne renk?)</span>
+            <div class="a-line">A: My mother’s got blue eyes. / My mother has got blue eyes.</div>
+            <span class="tr-sub">(Annemin mavi gözleri var.)</span>
+          </div>
+          <div class="dialogue-box green-border">
+            <div class="q-line">Q: What colour eyes has she got?</div>
+            <span class="tr-sub">(Onun ne renk gözleri var?)</span>
+            <div class="a-line">A: She’s got blue eyes. / She has got blue eyes.</div>
+            <span class="tr-sub">(Onun mavi gözleri var.)</span>
+          </div>
+          <div class="dialogue-box green-border">
+            <div class="q-line">Q: What colour hair has your father got?</div>
+            <span class="tr-sub">(Babanın ne renk saçları var?)</span>
+            <div class="a-line">A: He’s got black hair. / He has got black hair.</div>
+            <span class="tr-sub">(Onun siyah saçları var.)</span>
+          </div>
+          <div class="dialogue-box green-border">
+            <div class="q-line">Q: Has your sister got long hair?</div>
+            <span class="tr-sub">(Kız kardeşinin uzun saçları var mı?)</span>
+            <div class="a-line">A: Yes, she has. / No, she hasn’t.</div>
+            <span class="tr-sub">(Evet, var. / Hayır, yok.)</span>
+          </div>
+        </div>
+
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th>Özne (Kişi)</th>
+              <th>Kısa Yazılış</th>
+              <th>Uzun Yazılış</th>
+              <th>Örnek Cümle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>My mother / She</strong></td>
+              <td>My mother<strong>’s got</strong> / She<strong>’s got</strong></td>
+              <td>My mother <strong>has got</strong> / She <strong>has got</strong></td>
+              <td>She<strong>’s got</strong> green eyes. (Onun yeşil gözleri var.)</td>
+            </tr>
+            <tr>
+              <td><strong>My father / He</strong></td>
+              <td>My father<strong>’s got</strong> / He<strong>’s got</strong></td>
+              <td>My father <strong>has got</strong> / He <strong>has got</strong></td>
+              <td>He<strong>’s got</strong> brown eyes. (Onun kahverengi gözleri var.)</td>
+            </tr>
+            <tr>
+              <td><strong>I (Ben)</strong></td>
+              <td>I<strong>’ve got</strong></td>
+              <td>I <strong>have got</strong></td>
+              <td>I<strong>’ve got</strong> hazel eyes. (Benim ela gözlerim var.)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="tip-box">
+          <span class="tip-badge">DİKKAT</span> <strong>She’s</strong> kelimesi yanındaki kelimeye göre iki anlama gelir:<br>
+          1) <strong>She’s my mother.</strong> = <em>She <strong>is</strong> my mother.</em> (O benim annemdir.)<br>
+          2) <strong>She’s got blue eyes.</strong> = <em>She <strong>has</strong> got blue eyes.</em> (Onun mavi gözleri var.)
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PART 2: WORKSHEET -->
+    <div class="section-banner worksheet-banner">
+      <span>2. ÇALIŞMA KAĞIDI (WORKSHEET)</span>
+      <span>Grade 2</span>
+    </div>
+
+    <div class="student-info">
+      <div>Name / Surname: _______________________</div>
+      <div>Class: 2 / ____ &nbsp;&nbsp; Number: ______</div>
+    </div>
+
+    <!-- Activity 1: Reorder the letters -->
+    <div class="activity">
+      <div class="activity-title">Activity 1: Reorder the Letters (Karışık Verilen Harfleri Düzenleyerek Aile Bireylerini Yaz)</div>
+      <ol class="q-list">
+        <li><span class="scramble-word">T E R M O H</span> &rarr; <span class="long-blank"></span> <em>(anne)</em></li>
+        <li><span class="scramble-word">A T H F E R</span> &rarr; <span class="long-blank"></span> <em>(baba)</em></li>
+        <li><span class="scramble-word">S I S E R T</span> &rarr; <span class="long-blank"></span> <em>(kız kardeş)</em></li>
+        <li><span class="scramble-word">R O B T H E R</span> &rarr; <span class="long-blank"></span> <em>(erkek kardeş)</em></li>
+        <li><span class="scramble-word">C U N L E</span> &rarr; <span class="long-blank"></span> <em>(amca / dayı)</em></li>
+      </ol>
+    </div>
+
+    <!-- Activity 2: Match the Questions with the Answers -->
+    <div class="activity">
+      <div class="activity-title orange">Activity 2: Match the Questions with the Answers (Sorularla Cevapları Eşleştir)</div>
+      <div class="match-grid">
+        <div class="match-col">
+          <p><strong>1.</strong> Who is he? <span class="blank-line"></span></p>
+          <p><strong>2.</strong> Who is she? <span class="blank-line"></span></p>
+          <p><strong>3.</strong> What colour eyes has your mother got? <span class="blank-line"></span></p>
+          <p><strong>4.</strong> What colour hair has your father got? <span class="blank-line"></span></p>
+          <p><strong>5.</strong> Is your grandpa tall? <span class="blank-line"></span></p>
+        </div>
+        <div class="match-col">
+          <p><strong>A)</strong> She’s got blue eyes.</p>
+          <p><strong>B)</strong> Yes, he is. He is very tall.</p>
+          <p><strong>C)</strong> She’s my aunt.</p>
+          <p><strong>D)</strong> He’s my brother.</p>
+          <p><strong>E)</strong> He’s got black hair.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity 3: Look, Complete and Circle -->
+    <div class="activity">
+      <div class="activity-title pink">Activity 3: Complete and Circle the Correct Option (Tamamla ve Doğru Seçeneği Yuvarlak İçine Al)</div>
+      <ol class="q-list">
+        <li>Who is <span class="choice-pill">he / she</span>? &mdash; He’s my father.</li>
+        <li>My mother <span class="choice-pill">have got / has got</span> green eyes.</li>
+        <li>This is my sister. <span class="choice-pill">He’s / She’s</span> got blonde hair.</li>
+        <li>What colour <span class="choice-pill">eye / eyes</span> has your brother got? &mdash; Brown eyes.</li>
+        <li>My grandmother is <span class="choice-pill">old / young</span>. She’s got white hair.</li>
+      </ol>
+    </div>
+
+    <!-- Activity 4: Complete the Sentences -->
+    <div class="activity">
+      <div class="activity-title purple">Activity 4: Complete the Sentences (Cümleleri Kelime Kutusundan Tamamla)</div>
+      <div class="word-bank">
+        blue &nbsp;&bull;&nbsp; Who &nbsp;&bull;&nbsp; got &nbsp;&bull;&nbsp; mother &nbsp;&bull;&nbsp; short
+      </div>
+      <ol class="q-list">
+        <li><span class="blank-line"></span> is she? &mdash; She’s my grandma.</li>
+        <li>She’s my <span class="long-blank"></span> . Her name is Ayşe.</li>
+        <li>What colour eyes has your sister <span class="blank-line"></span> ?</li>
+        <li>My father’s got <span class="blank-line"></span> eyes.</li>
+        <li>My baby cousin isn’t tall. He is <span class="blank-line"></span> .</li>
+      </ol>
+    </div>
+
+    <!-- Activity 5: Odd One Out -->
+    <div class="activity">
+      <div class="activity-title teal">Activity 5: Odd One Out (Farklı Olan Kelimeyi Bul ve Yuvarlak İçine Al)</div>
+      <ol class="q-list">
+        <li>mother &mdash; aunt &mdash; uncle &mdash; sister</li>
+        <li>father &mdash; brother &mdash; grandpa &mdash; grandma</li>
+        <li>blue eyes &mdash; green eyes &mdash; tall &mdash; brown eyes</li>
+        <li>blonde hair &mdash; curly hair &mdash; long hair &mdash; cousin</li>
+        <li>tall &mdash; short &mdash; picnic &mdash; young</li>
+      </ol>
+    </div>
+
+    <!-- Activity 6: Categorize and Read (The Family Picnic) -->
+    <div class="activity">
+      <div class="activity-title indigo">Activity 6: Categorize and Read "The Family Picnic" (Kelimeleri Sınıflandır ve Metni Cevapla)</div>
+      <div class="word-bank">
+        uncle &nbsp;&bull;&nbsp; blue eyes &nbsp;&bull;&nbsp; tall &nbsp;&bull;&nbsp; aunt &nbsp;&bull;&nbsp; blonde hair &nbsp;&bull;&nbsp; young &nbsp;&bull;&nbsp; cousin &nbsp;&bull;&nbsp; green eyes &nbsp;&bull;&nbsp; short
+      </div>
+
+      <div class="cat-grid">
+        <div class="cat-box">
+          <div class="cat-box-head">Family Members (Aile Bireyleri)</div>
+          <div class="cat-lines">
+            <div>1.</div>
+            <div>2.</div>
+            <div>3.</div>
+          </div>
+        </div>
+        <div class="cat-box">
+          <div class="cat-box-head pink-bg">Hair &amp; Eyes (Saç ve Göz)</div>
+          <div class="cat-lines">
+            <div>1.</div>
+            <div>2.</div>
+            <div>3.</div>
+          </div>
+        </div>
+        <div class="cat-box">
+          <div class="cat-box-head cyan-bg">Height &amp; Age (Boy ve Yaş)</div>
+          <div class="cat-lines">
+            <div>1.</div>
+            <div>2.</div>
+            <div>3.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-read-box">
+        <strong>B. Read "The Family Picnic" and answer the questions (Metni oku ve cevapla):</strong><br>
+        <em>"Today is Sunday. We are at the <strong>family picnic</strong>! Look at this photo. This is my <strong>father</strong>. He is <strong>tall</strong> and he’s got <strong>brown eyes</strong>. This is my <strong>mother</strong>. She’s got <strong>blue eyes</strong> and <strong>blonde hair</strong>. And this is my little <strong>sister</strong>. She is <strong>short</strong> and <strong>young</strong>."</em>
+        <ol class="q-list" style="margin-top:8px;">
+          <li>What colour eyes has the father got? &rarr; He’s got <span class="long-blank"></span> eyes.</li>
+          <li>What colour eyes has the mother got? &rarr; She’s got <span class="long-blank"></span> eyes.</li>
+          <li>Is the little sister tall or short? &rarr; She is <span class="long-blank"></span> .</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- PART 3: ANSWER KEY -->
+    <div class="section-banner answer-banner">
+      <span>3. CEVAP ANAHTARI (ANSWER KEY)</span>
+      <span>Teacher's Copy</span>
+    </div>
+
+    <div class="answer-grid">
+      <div class="answer-box">
+        <h4>Activity 1</h4>
+        <p>1. <strong>MOTHER</strong> &nbsp;|&nbsp; 2. <strong>FATHER</strong> &nbsp;|&nbsp; 3. <strong>SISTER</strong> &nbsp;|&nbsp; 4. <strong>BROTHER</strong> &nbsp;|&nbsp; 5. <strong>UNCLE</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 2</h4>
+        <p>1. <strong>D</strong> &nbsp;|&nbsp; 2. <strong>C</strong> &nbsp;|&nbsp; 3. <strong>A</strong> &nbsp;|&nbsp; 4. <strong>E</strong> &nbsp;|&nbsp; 5. <strong>B</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 3</h4>
+        <p>1. <strong>he</strong> &nbsp;|&nbsp; 2. <strong>has got</strong> &nbsp;|&nbsp; 3. <strong>She’s</strong> &nbsp;|&nbsp; 4. <strong>eyes</strong> &nbsp;|&nbsp; 5. <strong>old</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 4</h4>
+        <p>1. <strong>Who</strong> &nbsp;|&nbsp; 2. <strong>mother</strong> &nbsp;|&nbsp; 3. <strong>got</strong> &nbsp;|&nbsp; 4. <strong>blue</strong> &nbsp;|&nbsp; 5. <strong>short</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 5</h4>
+        <p>1. <strong>uncle</strong> &nbsp;|&nbsp; 2. <strong>grandma</strong> &nbsp;|&nbsp; 3. <strong>tall</strong> &nbsp;|&nbsp; 4. <strong>cousin</strong> &nbsp;|&nbsp; 5. <strong>picnic</strong></p>
+      </div>
+      <div class="answer-box">
+        <h4>Activity 6</h4>
+        <p>
+          <strong>Family:</strong> uncle, aunt, cousin<br>
+          <strong>Hair &amp; Eyes:</strong> blue eyes, blonde hair, green eyes<br>
+          <strong>Height &amp; Age:</strong> tall, young, short<br>
+          <strong>B:</strong> 1. <strong>brown</strong> &nbsp;|&nbsp; 2. <strong>blue</strong> &nbsp;|&nbsp; 3. <strong>short</strong>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
+```[cite: 4]
+
+Başka bir etkinlikte veya temada gözüme çarpan benzer bir detay olursa hemen düzeltebilirim; sıradaki tema veya düzenleme için nasıl devam edelim?
