@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme 9</title>
+    <style>
+        /* GENEL VE MOBİL OKUNABİLİRLİK STİL AYARLARI */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #a8dadc 0%, #457b9d 100%);
+            margin: 0;
+            padding: 15px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* İmza Stili */
+        .signature {
+            text-align: center;
+            margin: 15px 0;
+            padding: 5px 0;
+            font-size: 1.2rem;
+            color: #f1faee;
+            font-style: italic;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 650px;
+        }
+
+        /* Üst İmza Alanı */
+        .top-signature-container {
+            text-align: center;
+            margin-bottom: 25px;
+            width: 100%;
+        }
+
+        .top-signature {
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            font-size: clamp(2.2rem, 6vw, 3.2rem);
+            color: #ffbe0b;
+            text-shadow:
+                -2px -2px 0 #e63946,
+                 2px -2px 0 #e63946,
+                -2px  2px 0 #e63946,
+                 2px  2px 0 #e63946,
+                 4px  4px 0 #1d3557;
+            letter-spacing: 2px;
+            animation: bounce 2s infinite;
+            padding: 10px 22px;
+            background: linear-gradient(45deg, #f1faee, #a8dadc);
+            border-radius: 15px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.25);
+            display: inline-block;
+        }
+
+        .top-phone {
+            font-size: 1.15rem;
+            color: #ffffff;
+            font-weight: 700;
+            margin-top: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+            background-color: rgba(29, 53, 87, 0.75);
+            padding: 6px 16px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .bottom-signature {
+            font-size: 1.15rem;
+            color: #f1faee;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            margin-top: 20px;
+        }
+
+        #quiz-container {
+            width: 100%;
+            max-width: 650px;
+            background-color: #ffffff;
+            padding: 22px 18px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            border: 5px solid #ffbe0b;
+            animation: fadeIn 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #e63946;
+            text-align: center;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            font-size: clamp(1.8rem, 5vw, 2.3rem);
+            border-bottom: 3px dashed #a8dadc;
+            padding-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #457b9d;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .question {
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px dashed #ced4da;
+            animation: slideInUp 0.4s ease-out forwards;
+        }
+
+        .question:last-of-type {
+            border-bottom: none;
+        }
+
+        .question-text {
+            font-size: clamp(1.1rem, 3.8vw, 1.25rem);
+            color: #1d3557;
+            font-weight: 700;
+            margin-bottom: 14px;
+            background-color: #f1faee;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border-left: 5px solid #457b9d;
+            word-wrap: break-word;
+        }
+
+        .option-button {
+            display: block;
+            width: 100%;
+            padding: 13px 15px;
+            margin-bottom: 10px;
+            border: 2px solid #a8dadc;
+            border-radius: 12px;
+            background-color: #f8f9fa;
+            color: #212529;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            font-size: clamp(1rem, 3.5vw, 1.1rem);
+            font-weight: 500;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+            min-height: 48px;
+        }
+
+        .option-button:hover:not(:disabled) {
+            background-color: #e0f2f7;
+            border-color: #1d3557;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .option-button:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        /* GERİ BİLDİRİM STİLLERİ */
+        .option-button.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+            font-weight: 700;
+            animation: pulseGreen 0.4s ease-out;
+        }
+
+        .option-button.incorrect {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+            font-weight: 700;
+            animation: shakeRed 0.4s ease-out;
+        }
+
+        .result-button {
+            width: 100%;
+            padding: 16px;
+            background-color: #457b9d;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-top: 25px;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .result-button:hover:not(:disabled) {
+            background-color: #1d3557;
+            transform: scale(1.01);
+        }
+
+        .result-button:disabled {
+            background-color: #8d99ae;
+            cursor: not-allowed;
+        }
+
+        #results {
+            margin-top: 25px;
+            padding: 20px;
+            border: 3px solid #e63946;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1d3557;
+            background-color: #fffacd;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+            animation: zoomIn 0.4s ease-out;
+        }
+
+        /* ANİMASYONLAR */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulseGreen {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shakeRed {
+            0%, 100% { transform: translateX(0); }
+            25%, 75% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-12px); }
+            60% { transform: translateY(-6px); }
+        }
+
+        /* SÜSLEMELER */
+        .confetti-left, .confetti-right {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            opacity: 0.6;
+            animation: floatConfetti 8s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .confetti-left {
+            top: 10%; left: -25px; border-width: 0 18px 18px 18px;
+            border-color: transparent transparent #ff99c8 transparent;
+        }
+        .confetti-right {
+            top: 25%; right: -25px; border-width: 16px;
+            border-color: #83c5be;
+        }
+
+        @keyframes floatConfetti {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(0, -30px) rotate(10deg); }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px 6px;
+            }
+            #quiz-container {
+                padding: 16px 12px;
+                border-width: 4px;
+            }
+            .question-text {
+                padding: 10px;
+            }
+            .option-button {
+                padding: 11px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-signature-container">
+        <div class="signature top-signature">Esen Teacher</div>
+        <div><span class="top-phone">📞 0530 477 30 73</span></div>
+    </div>
+
+    <div id="quiz-container">
+        <div class="confetti-left"></div>
+        <div class="confetti-right"></div>
+
+        <h1>Theme 9</h1>
+        <div class="subtitle">5th Grade - School Life & Education</div>
+
+        <div id="questions-area"></div>
+
+        <button class="result-button" id="finish-btn" onclick="showResults()">Testi Bitir ve Sonucu Gör</button>
+        <div id="results"></div>
+    </div>
+
+    <div class="signature bottom-signature">Esen Teacher</div>
+
+    <script>
+        const wordList = [
+            // KULLANICI TARAFINDAN VERİLEN KELİMELER VE KALIPLAR
+            { en: "Art", tr: "Sanat" },
+            { en: "Art Club", tr: "Sanat Kulübü" },
+            { en: "Basketball", tr: "Basketbol" },
+            { en: "basketball court", tr: "basketbol sahası" },
+            { en: "biology", tr: "biyoloji" },
+            { en: "boarding school", tr: "yatılı okul" },
+            { en: "cafeteria", tr: "kantin / yemekhane" },
+            { en: "chemistry", tr: "kimya" },
+            { en: "Chess Club", tr: "Satranç Kulübü" },
+            { en: "classwork", tr: "sınıf çalışması" },
+            { en: "Coding Club", tr: "Kodlama Kulübü" },
+            { en: "college", tr: "kolej / yüksekokul" },
+            { en: "conference room", tr: "konferans salonu" },
+            { en: "counsellor’s office", tr: "rehberlik odası" },
+            { en: "courtyard", tr: "avlu" },
+            { en: "cycling", tr: "bisiklet sürme" },
+            { en: "Debate Club", tr: "Münazara Kulübü" },
+            { en: "diploma", tr: "diploma" },
+            { en: "discussion", tr: "tartışma" },
+            { en: "Drama Club", tr: "Drama Kulübü" },
+            { en: "educational programme", tr: "eğitim programı" },
+            { en: "exam", tr: "sınav" },
+            { en: "exhibition", tr: "sergi" },
+            { en: "experiment", tr: "deney" },
+            { en: "extracurricular activity", tr: "ders dışı etkinlik" },
+            { en: "facilities", tr: "tesisler" },
+            { en: "football", tr: "futbol" },
+            { en: "geography", tr: "coğrafya" },
+            { en: "graduate", tr: "mezun olmak" },
+            { en: "group work", tr: "grup çalışması" },
+            { en: "gym", tr: "spor salonu" },
+            { en: "gymnastics", tr: "jimnastik" },
+            { en: "headmaster’s office", tr: "müdür odası" },
+            { en: "hiking", tr: "doğa yürüyüşü" },
+            { en: "history", tr: "tarih" },
+            { en: "History Club", tr: "Tarih Kulübü" },
+            { en: "information technology (IT)", tr: "bilgi teknolojisi" },
+            { en: "international school", tr: "uluslararası okul" },
+            { en: "laboratory work", tr: "laboratuvar çalışması" },
+            { en: "language school", tr: "dil okulu" },
+            { en: "lecture", tr: "ders / konferans" },
+            { en: "literature", tr: "edebiyat" },
+            { en: "Literature Club", tr: "Edebiyat Kulübü" },
+            { en: "lower secondary school", tr: "ortaokul (alt kademe)" },
+            { en: "martial arts", tr: "dövüş sanatları" },
+            { en: "maths", tr: "matematik" },
+            { en: "Maths Club", tr: "Matematik Kulübü" },
+            { en: "music", tr: "müzik" },
+            { en: "philosophy", tr: "felsefe" },
+            { en: "physical education (PE)", tr: "beden eğitimi" },
+            { en: "physics", tr: "fizik" },
+            { en: "practise", tr: "pratik yapmak / çalışmak" },
+            { en: "prayer room", tr: "ibadethane / mescit" },
+            { en: "presentation", tr: "sunum" },
+            { en: "primary school", tr: "ilkokul" },
+            { en: "private school", tr: "özel okul" },
+            { en: "project", tr: "proje" },
+            { en: "public school", tr: "devlet okulu" },
+            { en: "qualification", tr: "yeterlilik / belge" },
+            { en: "quiz", tr: "kısa sınav / quiz" },
+            { en: "to register", tr: "kayıt olmak" },
+            { en: "religion and morals", tr: "din ve ahlak" },
+            { en: "to research", tr: "araştırma yapmak" },
+            { en: "Robotics Club", tr: "Robotik Kulübü" },
+            { en: "rugby", tr: "ragbi" },
+            { en: "Science Club", tr: "Bilim Kulübü" },
+            { en: "Sculpture Club", tr: "Heykel Kulübü" },
+            { en: "seminar room", tr: "seminer odası" },
+            { en: "skiing", tr: "kayak" },
+            { en: "social studies", tr: "sosyal bilgiler" },
+            { en: "special needs school", tr: "özel eğitim okulu" },
+            { en: "Spelling Bee Club", tr: "Yazım Yarışması Kulübü" },
+            { en: "student", tr: "öğrenci" },
+            { en: "swimming", tr: "yüzme" },
+            { en: "swimming pool", tr: "yüzme havuzu" },
+            { en: "teacher’s room / staff room", tr: "öğretmenler odası" },
+            { en: "technology lab", tr: "teknoloji laboratuvarı" },
+            { en: "tennis", tr: "tenis" },
+            { en: "tennis court", tr: "tenis kortu" },
+            { en: "university", tr: "üniversite" },
+            { en: "upper secondary school", tr: "lise" },
+            { en: "vocational school", tr: "meslek lisesi" },
+            { en: "Volunteers Club", tr: "Gönüllüler Kulübü" },
+            { en: "year", tr: "sınıf / yıl" },
+            { en: "teacher", tr: "öğretmen" },
+            { en: "headmaster / principal", tr: "müdür" },
+            { en: "classmate", tr: "sınıf arkadaşı" },
+            { en: "subject", tr: "ders" },
+            { en: "timetable / schedule", tr: "ders programı" },
+            { en: "classroom", tr: "sınıf" },
+            { en: "library", tr: "kütüphane" },
+            { en: "canteen", tr: "kantin" },
+            { en: "playground", tr: "oyun alanı" },
+            { en: "break time / recess", tr: "teneffüs" },
+            { en: "homework", tr: "ödev" },
+            { en: "lesson", tr: "ders" },
+            { en: "test", tr: "test" },
+            { en: "mark / grade", tr: "not" },
+            { en: "pass an exam", tr: "sınavı geçmek" },
+            { en: "fail an exam", tr: "sınavdan kalmak" },
+            { en: "study hard", tr: "çok çalışmak" },
+            { en: "take notes", tr: "not almak" },
+            { en: "do a project", tr: "proje yapmak" },
+            { en: "join a club", tr: "kulübe katılmak" },
+            { en: "after-school activity", tr: "okul sonrası etkinlik" },
+            { en: "school uniform", tr: "okul üniforması" },
+            { en: "school bag", tr: "okul çantası" },
+            { en: "pencil case", tr: "kalem kutusu" },
+            { en: "notebook", tr: "defter" },
+            { en: "textbook", tr: "ders kitabı" },
+            { en: "blackboard / whiteboard", tr: "kara tahta / beyaz tahta" },
+            { en: "raise your hand", tr: "el kaldırmak" },
+            { en: "listen carefully", tr: "dikkatli dinlemek" },
+            { en: "ask a question", tr: "soru sormak" },
+            { en: "answer a question", tr: "soru cevaplamak" },
+            { en: "be late for school", tr: "okula geç kalmak" },
+            { en: "be absent", tr: "devamsızlık yapmak" },
+            { en: "get good marks", tr: "iyi not almak" },
+
+            // ORTAOKUL 5. SINIF ÇOKLU YABANCI DİL MÜFREDATI 9. TEMA (SCHOOL LIFE & EDUCATION) EK KELİMELERİ
+            { en: "school rules", tr: "okul kuralları" },
+            { en: "follow the rules", tr: "kurallara uymak" },
+            { en: "wear a uniform", tr: "üniforma giymek" },
+            { en: "do homework", tr: "ödev yapmak" },
+            { en: "borrow a book", tr: "kitap ödünç almak" },
+            { en: "science lab", tr: "fen laboratuvarı" },
+            { en: "music room", tr: "müzik odası" },
+            { en: "art room", tr: "resim / sanat odası" },
+            { en: "school bus", tr: "okul servisi" },
+            { en: "term / semester", tr: "dönem" }
+        ];
+
+        let score = 0;
+        let currentQuizData = [];
+        const answeredQuestions = {};
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function generateQuiz() {
+            const quizArea = document.getElementById('questions-area');
+            const uniqueTurkishMeanings = [...new Set(wordList.map(item => item.tr))];
+            currentQuizData = shuffleArray([...wordList]);
+
+            quizArea.innerHTML = '';
+
+            currentQuizData.forEach((word, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.id = `q-${index}`;
+
+                const questionText = document.createElement('p');
+                questionText.className = 'question-text';
+                questionText.textContent = `${index + 1}. ${word.en}`;
+                questionDiv.appendChild(questionText);
+
+                let distractors = uniqueTurkishMeanings.filter(m => m !== word.tr);
+                shuffleArray(distractors);
+                distractors = distractors.slice(0, Math.min(3, distractors.length));
+
+                const options = shuffleArray([word.tr, ...distractors]);
+
+                options.forEach(optionText => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-button';
+                    btn.type = 'button';
+                    btn.textContent = optionText;
+                    btn.dataset.answer = optionText;
+                    btn.addEventListener('click', () => checkAnswer(index, optionText));
+                    questionDiv.appendChild(btn);
+                });
+
+                quizArea.appendChild(questionDiv);
+            });
+        }
+
+        function checkAnswer(questionIndex, selectedAnswer) {
+            if (answeredQuestions[questionIndex]) return;
+
+            const questionElement = document.getElementById(`q-${questionIndex}`);
+            const buttons = questionElement.querySelectorAll('.option-button');
+            const correctAnswer = currentQuizData[questionIndex].tr;
+            const isCorrect = selectedAnswer === correctAnswer;
+
+            buttons.forEach(button => {
+                const buttonAnswer = button.dataset.answer;
+                button.disabled = true;
+
+                if (buttonAnswer === selectedAnswer) {
+                    if (isCorrect) {
+                        button.classList.add('correct');
+                        score++;
+                    } else {
+                        button.classList.add('incorrect');
+                    }
+                }
+
+                if (buttonAnswer === correctAnswer && !button.classList.contains('incorrect')) {
+                    button.classList.add('correct');
+                }
+            });
+
+            answeredQuestions[questionIndex] = true;
+        }
+
+        function showResults() {
+            const totalQuestions = currentQuizData.length;
+            const resultsDiv = document.getElementById('results');
+            const answeredCount = Object.keys(answeredQuestions).length;
+
+            if (answeredCount < totalQuestions) {
+                const confirmFinish = confirm(`Tüm soruları (${totalQuestions} sorudan ${answeredCount} tanesini) cevaplamadınız. Yine de bitirmek istiyor musunuz?`);
+                if (!confirmFinish) {
+                    return;
+                }
+            }
+
+            const percentage = Math.round((score / totalQuestions) * 100);
+            let message = `<h2>TEST SONUCU</h2>`;
+            message += `<p>Toplam Soru: ${totalQuestions}</p>`;
+            message += `<p>Doğru Cevap: ${score} (%${percentage})</p>`;
+
+            if (percentage >= 90) {
+                message += `<p style="color: #155724;">Mükemmel! Kelimelerin neredeyse tamamına hakimsin!</p>`;
+            } else if (percentage >= 70) {
+                message += `<p style="color: #0056b3;">Çok iyi bir sonuç! Yanlışlarını tekrar gözden geçirerek tamamlayabilirsin.</p>`;
+            } else {
+                message += `<p style="color: #b85d00;">İyi bir başlangıç! Kelime listesini tekrar edip testi yeniden çözebilirsin.</p>`;
+            }
+
+            resultsDiv.innerHTML = message;
+            resultsDiv.style.display = 'block';
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+
+            document.getElementById('finish-btn').disabled = true;
+        }
+
+        window.onload = generateQuiz;
+    </script>
+</body>
+</html>
