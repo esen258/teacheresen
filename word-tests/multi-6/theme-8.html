@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme 8</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #a8dadc 0%, #457b9d 100%);
+            margin: 0;
+            padding: 15px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        .signature {
+            text-align: center;
+            margin: 15px 0;
+            padding: 5px 0;
+            font-size: 1.2rem;
+            color: #f1faee;
+            font-style: italic;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 650px;
+        }
+
+        .top-signature-container {
+            text-align: center;
+            margin-bottom: 25px;
+            width: 100%;
+        }
+
+        .top-signature {
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            font-size: clamp(2.2rem, 6vw, 3.2rem);
+            color: #ffbe0b;
+            text-shadow:
+                -2px -2px 0 #e63946,
+                 2px -2px 0 #e63946,
+                -2px  2px 0 #e63946,
+                 2px  2px 0 #e63946,
+                 4px  4px 0 #1d3557;
+            letter-spacing: 2px;
+            animation: bounce 2s infinite;
+            padding: 10px 22px;
+            background: linear-gradient(45deg, #f1faee, #a8dadc);
+            border-radius: 15px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.25);
+            display: inline-block;
+        }
+
+        .top-phone {
+            font-size: 1.15rem;
+            color: #ffffff;
+            font-weight: 700;
+            margin-top: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+            background-color: rgba(29, 53, 87, 0.75);
+            padding: 6px 16px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .bottom-signature {
+            font-size: 1.15rem;
+            color: #f1faee;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            margin-top: 20px;
+        }
+
+        #quiz-container {
+            width: 100%;
+            max-width: 650px;
+            background-color: #ffffff;
+            padding: 22px 18px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            border: 5px solid #ffbe0b;
+            animation: fadeIn 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #e63946;
+            text-align: center;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            font-size: clamp(1.8rem, 5vw, 2.3rem);
+            border-bottom: 3px dashed #a8dadc;
+            padding-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #457b9d;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .question {
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px dashed #ced4da;
+            animation: slideInUp 0.4s ease-out forwards;
+        }
+
+        .question:last-of-type { border-bottom: none; }
+
+        .question-text {
+            font-size: clamp(1.1rem, 3.8vw, 1.25rem);
+            color: #1d3557;
+            font-weight: 700;
+            margin-bottom: 14px;
+            background-color: #f1faee;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border-left: 5px solid #457b9d;
+            word-wrap: break-word;
+        }
+
+        .option-button {
+            display: block;
+            width: 100%;
+            padding: 13px 15px;
+            margin-bottom: 10px;
+            border: 2px solid #a8dadc;
+            border-radius: 12px;
+            background-color: #f8f9fa;
+            color: #212529;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            font-size: clamp(1rem, 3.5vw, 1.1rem);
+            font-weight: 500;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+            min-height: 48px;
+        }
+
+        .option-button:hover:not(:disabled) {
+            background-color: #e0f2f7;
+            border-color: #1d3557;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .option-button:active:not(:disabled) { transform: translateY(0); }
+
+        .option-button.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+            font-weight: 700;
+            animation: pulseGreen 0.4s ease-out;
+        }
+
+        .option-button.incorrect {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+            font-weight: 700;
+            animation: shakeRed 0.4s ease-out;
+        }
+
+        .result-button {
+            width: 100%;
+            padding: 16px;
+            background-color: #457b9d;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-top: 25px;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .result-button:hover:not(:disabled) {
+            background-color: #1d3557;
+            transform: scale(1.01);
+        }
+
+        .result-button:disabled {
+            background-color: #8d99ae;
+            cursor: not-allowed;
+        }
+
+        #results {
+            margin-top: 25px;
+            padding: 20px;
+            border: 3px solid #e63946;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1d3557;
+            background-color: #fffacd;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+            animation: zoomIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideInUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulseGreen { 0% { transform: scale(1); } 50% { transform: scale(1.02); } 100% { transform: scale(1); } }
+        @keyframes shakeRed { 0%, 100% { transform: translateX(0); } 25%, 75% { transform: translateX(-5px); } 50% { transform: translateX(5px); } }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-12px); } 60% { transform: translateY(-6px); } }
+
+        .confetti-left, .confetti-right {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            opacity: 0.6;
+            animation: floatConfetti 8s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .confetti-left {
+            top: 10%; left: -25px; border-width: 0 18px 18px 18px;
+            border-color: transparent transparent #ff99c8 transparent;
+        }
+        .confetti-right {
+            top: 25%; right: -25px; border-width: 16px;
+            border-color: #83c5be;
+        }
+
+        @keyframes floatConfetti {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(0, -30px) rotate(10deg); }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 10px 6px; }
+            #quiz-container { padding: 16px 12px; border-width: 4px; }
+            .question-text { padding: 10px; }
+            .option-button { padding: 11px 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-signature-container">
+        <div class="signature top-signature">Esen Teacher</div>
+        <div><span class="top-phone">📞 0530 477 30 73</span></div>
+    </div>
+
+    <div id="quiz-container">
+        <div class="confetti-left"></div>
+        <div class="confetti-right"></div>
+
+        <h1>Theme 8</h1>
+        <div class="subtitle">6th Grade - Life in the Universe &amp; Future</div>
+
+        <div id="questions-area"></div>
+
+        <button class="result-button" id="finish-btn" onclick="showResults()">Testi Bitir ve Sonucu Gör</button>
+        <div id="results"></div>
+    </div>
+
+    <div class="signature bottom-signature">Esen Teacher</div>
+
+    <script>
+        const wordList = [
+            // --- UZAY VE GÖK BİLİMİ (Space & Astronomy) ---
+            { en: "space (n)", tr: "uzay" },
+            { en: "outer space (n)", tr: "dış uzay" },
+            { en: "universe (n)", tr: "evren" },
+            { en: "galaxy (n)", tr: "galaksi" },
+            { en: "milky way (n)", tr: "samanyolu" },
+            { en: "solar system (n)", tr: "güneş sistemi" },
+            { en: "planet (n)", tr: "gezegen" },
+            { en: "asteroid (n)", tr: "asteroit / göktaşı" },
+            { en: "comet (n)", tr: "kuyruklu yıldız" },
+            { en: "meteor (n)", tr: "meteor" },
+            { en: "black hole (n)", tr: "kara delik" },
+            { en: "constellation (n)", tr: "takımyıldız" },
+            { en: "eclipse (n)", tr: "tutulma" },
+            { en: "light year (n)", tr: "ışık yılı" },
+            { en: "orbit (n)", tr: "yörünge" },
+            { en: "to orbit (v)", tr: "yörüngede dönmek" },
+            { en: "atmosphere (n)", tr: "atmosfer" },
+            { en: "gravity (n)", tr: "yer çekimi" },
+            { en: "zero gravity (n)", tr: "yer çekimsiz ortam" },
+            { en: "weightless (adj)", tr: "ağırlıksız" },
+            { en: "astronomy (n)", tr: "astronomi" },
+            { en: "astronomer (n)", tr: "gökbilimci / astronom" },
+            { en: "observatory (n)", tr: "rasathane / gözlemevi" },
+            { en: "telescope (n)", tr: "teleskop" },
+            { en: "observation (n)", tr: "gözlem" },
+            { en: "to observe (v)", tr: "gözlemlemek" },
+            { en: "observer (n)", tr: "gözlemci" },
+            { en: "proof (n)", tr: "kanıt" },
+            { en: "witness (n)", tr: "tanık" },
+            { en: "to witness (v)", tr: "tanık olmak" },
+            { en: "shadow (n)", tr: "gölge" },
+            { en: "cosmic (adj)", tr: "kozmik / evrensel" },
+            { en: "species (n)", tr: "tür" },
+            { en: "creature (n)", tr: "yaratık / canlı" },
+            { en: "alien (n)", tr: "uzaylı / yabancı" },
+            { en: "extraterrestrial (adj)", tr: "dünya dışı" },
+            { en: "to transmit (v)", tr: "iletmek / yaymak" },
+            { en: "wire (n)", tr: "tel" },
+            { en: "duration (n)", tr: "süre" },
+            { en: "estimate (n)", tr: "tahmin" },
+            { en: "to estimate (v)", tr: "tahmin etmek" },
+            { en: "to exceed (v)", tr: "aşmak / geçmek" },
+            { en: "extreme (adj)", tr: "aşırı / uç" },
+            { en: "massive (adj)", tr: "devasa / büyük" },
+            { en: "abstract (adj)", tr: "soyut" },
+            { en: "logical (adj)", tr: "mantıklı" },
+            { en: "realistic (adj)", tr: "gerçekçi" },
+            { en: "reasonable (adj)", tr: "makul / mantıklı" },
+            { en: "imagination (n)", tr: "hayal gücü" },
+            { en: "to stimulate (v)", tr: "teşvik etmek / canlandırmak" },
+            { en: "suspect (n)", tr: "şüpheli" },
+            { en: "to suspect (v)", tr: "şüphelenmek" },
+            { en: "attempt (n)", tr: "deneme / girişim" },
+            { en: "to attempt (v)", tr: "denemek / girişimde bulunmak" },
+            { en: "to navigate (v)", tr: "yolunu bulmak / seyretmek" },
+            { en: "to transplant (v)", tr: "nakletmek / yer değiştirmek" },
+
+            // --- UZAY ARAÇLARI VE GÖREVLERİ (Spacecraft & Missions) ---
+            { en: "astronaut (n)", tr: "astronot" },
+            { en: "spaceman (n)", tr: "uzay adamı / astronot" },
+            { en: "spacewoman (n)", tr: "kadın astronot" },
+            { en: "spacesuit (n)", tr: "uzay giysisi" },
+            { en: "spacewalk (n)", tr: "uzay yürüyüşü" },
+            { en: "spacecraft (n)", tr: "uzay aracı" },
+            { en: "spaceship (n)", tr: "uzay gemisi" },
+            { en: "rocket (n)", tr: "roket" },
+            { en: "capsule (n)", tr: "kapsül" },
+            { en: "satellite (n)", tr: "uydu" },
+            { en: "space probe (n)", tr: "uzay sondası" },
+            { en: "space shuttle (n)", tr: "uzay mekiği" },
+            { en: "space station (n)", tr: "uzay istasyonu" },
+            { en: "launch pad (n)", tr: "fırlatma rampası" },
+            { en: "mission (n)", tr: "görev" },
+            { en: "space agency (n)", tr: "uzay ajansı" },
+            { en: "take-off (n)", tr: "kalkış (uçak/roket)" },
+            { en: "to launch (v)", tr: "fırlatmak" },
+            { en: "voyage (n)", tr: "uzun yolculuk" },
+            { en: "exploration (n)", tr: "keşif" },
+            { en: "to explore (v)", tr: "keşfetmek" },
+            { en: "aerospace (n)", tr: "havacılık ve uzay" },
+            { en: "solar (adj)", tr: "güneş ile ilgili" },
+
+            // --- GELECEK VE TEKNOLOJİ (Future & Technology) ---
+            { en: "future (n)", tr: "gelecek" },
+            { en: "futuristic (adj)", tr: "fütüristik / geleceğe ait" },
+            { en: "technological (adj)", tr: "teknolojik" },
+            { en: "innovation (n)", tr: "yenilik / inovasyon" },
+            { en: "invention (n)", tr: "icat" },
+            { en: "inventor (n)", tr: "mucit" },
+            { en: "to invent (v)", tr: "icat etmek" },
+            { en: "discovery (n)", tr: "keşif" },
+            { en: "to discover (v)", tr: "keşfetmek" },
+            { en: "research (n)", tr: "araştırma" },
+            { en: "experiment (n)", tr: "deney" },
+            { en: "laboratory (n)", tr: "laboratuvar" },
+            { en: "algorithm (n)", tr: "algoritma" },
+            { en: "software (n)", tr: "yazılım" },
+            { en: "hardware (n)", tr: "donanım" },
+            { en: "device (n)", tr: "cihaz" },
+            { en: "battery (n)", tr: "batarya / pil" },
+            { en: "wireless (adj)", tr: "kablosuz" },
+            { en: "cybersecurity (n)", tr: "siber güvenlik" },
+            { en: "fingerprint (n)", tr: "parmak izi" },
+            { en: "facial recognition (n)", tr: "yüz tanıma" },
+            { en: "sensor (n)", tr: "sensör" },
+            { en: "touchscreen (n)", tr: "dokunmatik ekran" },
+            { en: "virtual reality (VR) (n)", tr: "sanal gerçeklik" },
+            { en: "augmented reality (AR) (n)", tr: "artırılmış gerçeklik" },
+            { en: "artificial intelligence (AI) (n)", tr: "yapay zeka" },
+            { en: "artificial (adj)", tr: "yapay" },
+            { en: "robot (n)", tr: "robot" },
+            { en: "robotics (n)", tr: "robotik" },
+            { en: "nanotechnology (n)", tr: "nanoteknoloji" },
+            { en: "bioengineering (n)", tr: "biyomühendislik" },
+            { en: "biotechnology (n)", tr: "biyoteknoloji" },
+            { en: "quantum computing (n)", tr: "kuantum bilgisayar" },
+            { en: "time travel (n)", tr: "zaman yolculuğu" },
+            { en: "teleportation (n)", tr: "ışınlanma" },
+            { en: "parallel universe (n)", tr: "paralel evren" },
+
+            // --- BİLİM VE SÜRDÜRÜLEBİLİRLİK (Science & Sustainability) ---
+            { en: "scientist (n)", tr: "bilim insanı" },
+            { en: "sustainable (adj)", tr: "sürdürülebilir" },
+            { en: "to colonise (v)", tr: "kolonileştirmek / sömürgeleştirmek" }
+        ];
+
+        let score = 0;
+        let currentQuizData = [];
+        const answeredQuestions = {};
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function generateQuiz() {
+            const quizArea = document.getElementById('questions-area');
+            const uniqueTurkishMeanings = [...new Set(wordList.map(item => item.tr))];
+            currentQuizData = shuffleArray([...wordList]);
+
+            quizArea.innerHTML = '';
+
+            currentQuizData.forEach((word, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.id = `q-${index}`;
+
+                const questionText = document.createElement('p');
+                questionText.className = 'question-text';
+                questionText.textContent = `${index + 1}. ${word.en}`;
+                questionDiv.appendChild(questionText);
+
+                let distractors = uniqueTurkishMeanings.filter(m => m !== word.tr);
+                shuffleArray(distractors);
+                distractors = distractors.slice(0, Math.min(3, distractors.length));
+
+                const options = shuffleArray([word.tr, ...distractors]);
+
+                options.forEach(optionText => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-button';
+                    btn.type = 'button';
+                    btn.textContent = optionText;
+                    btn.dataset.answer = optionText;
+                    btn.addEventListener('click', () => checkAnswer(index, optionText));
+                    questionDiv.appendChild(btn);
+                });
+
+                quizArea.appendChild(questionDiv);
+            });
+        }
+
+        function checkAnswer(questionIndex, selectedAnswer) {
+            if (answeredQuestions[questionIndex]) return;
+
+            const questionElement = document.getElementById(`q-${questionIndex}`);
+            const buttons = questionElement.querySelectorAll('.option-button');
+            const correctAnswer = currentQuizData[questionIndex].tr;
+            const isCorrect = selectedAnswer === correctAnswer;
+
+            buttons.forEach(button => {
+                const buttonAnswer = button.dataset.answer;
+                button.disabled = true;
+
+                if (buttonAnswer === selectedAnswer) {
+                    if (isCorrect) {
+                        button.classList.add('correct');
+                        score++;
+                    } else {
+                        button.classList.add('incorrect');
+                    }
+                }
+
+                if (buttonAnswer === correctAnswer && !button.classList.contains('incorrect')) {
+                    button.classList.add('correct');
+                }
+            });
+
+            answeredQuestions[questionIndex] = true;
+        }
+
+        function showResults() {
+            const totalQuestions = currentQuizData.length;
+            const resultsDiv = document.getElementById('results');
+            const answeredCount = Object.keys(answeredQuestions).length;
+
+            if (answeredCount < totalQuestions) {
+                const confirmFinish = confirm(`Tüm soruları (${totalQuestions} sorudan ${answeredCount} tanesini) cevaplamadınız. Yine de bitirmek istiyor musunuz?`);
+                if (!confirmFinish) {
+                    return;
+                }
+            }
+
+            const percentage = Math.round((score / totalQuestions) * 100);
+            let message = `<h2>TEST SONUCU</h2>`;
+            message += `<p>Toplam Soru: ${totalQuestions}</p>`;
+            message += `<p>Doğru Cevap: ${score} (%${percentage})</p>`;
+
+            if (percentage >= 90) {
+                message += `<p style="color: #155724;">Mükemmel! Kelimelerin neredeyse tamamına hakimsin!</p>`;
+            } else if (percentage >= 70) {
+                message += `<p style="color: #0056b3;">Çok iyi bir sonuç! Yanlışlarını tekrar gözden geçirerek tamamlayabilirsin.</p>`;
+            } else {
+                message += `<p style="color: #b85d00;">İyi bir başlangıç! Kelime listesini tekrar edip testi yeniden çözebilirsin.</p>`;
+            }
+
+            resultsDiv.innerHTML = message;
+            resultsDiv.style.display = 'block';
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+
+            document.getElementById('finish-btn').disabled = true;
+        }
+
+        window.onload = generateQuiz;
+    </script>
+</body>
+</html>
