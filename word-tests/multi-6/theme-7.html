@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme 7</title>
+    <style>
+        /* GENEL VE MOBİL OKUNABİLİRLİK STİL AYARLARI */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #a8dadc 0%, #457b9d 100%);
+            margin: 0;
+            padding: 15px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* İmza Stili */
+        .signature {
+            text-align: center;
+            margin: 15px 0;
+            padding: 5px 0;
+            font-size: 1.2rem;
+            color: #f1faee;
+            font-style: italic;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 650px;
+        }
+
+        /* Üst İmza Alanı */
+        .top-signature-container {
+            text-align: center;
+            margin-bottom: 25px;
+            width: 100%;
+        }
+
+        .top-signature {
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            font-size: clamp(2.2rem, 6vw, 3.2rem);
+            color: #ffbe0b;
+            text-shadow:
+                -2px -2px 0 #e63946,
+                 2px -2px 0 #e63946,
+                -2px  2px 0 #e63946,
+                 2px  2px 0 #e63946,
+                 4px  4px 0 #1d3557;
+            letter-spacing: 2px;
+            animation: bounce 2s infinite;
+            padding: 10px 22px;
+            background: linear-gradient(45deg, #f1faee, #a8dadc);
+            border-radius: 15px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.25);
+            display: inline-block;
+        }
+
+        .top-phone {
+            font-size: 1.15rem;
+            color: #ffffff;
+            font-weight: 700;
+            margin-top: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+            background-color: rgba(29, 53, 87, 0.75);
+            padding: 6px 16px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .bottom-signature {
+            font-size: 1.15rem;
+            color: #f1faee;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            margin-top: 20px;
+        }
+
+        #quiz-container {
+            width: 100%;
+            max-width: 650px;
+            background-color: #ffffff;
+            padding: 22px 18px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            border: 5px solid #ffbe0b;
+            animation: fadeIn 0.6s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #e63946;
+            text-align: center;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            font-size: clamp(1.8rem, 5vw, 2.3rem);
+            border-bottom: 3px dashed #a8dadc;
+            padding-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #457b9d;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .question {
+            margin-bottom: 22px;
+            padding-bottom: 16px;
+            border-bottom: 1px dashed #ced4da;
+        }
+
+        .question:last-of-type {
+            border-bottom: none;
+        }
+
+        .question-text {
+            font-size: clamp(1.1rem, 3.8vw, 1.25rem);
+            color: #1d3557;
+            font-weight: 700;
+            margin-bottom: 12px;
+            background-color: #f1faee;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border-left: 5px solid #457b9d;
+            word-wrap: break-word;
+        }
+
+        .option-button {
+            display: block;
+            width: 100%;
+            padding: 13px 15px;
+            margin-bottom: 10px;
+            border: 2px solid #a8dadc;
+            border-radius: 12px;
+            background-color: #f8f9fa;
+            color: #212529;
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+            font-family: inherit;
+            font-size: clamp(1rem, 3.5vw, 1.1rem);
+            font-weight: 500;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+            min-height: 48px;
+        }
+
+        .option-button:hover:not(:disabled) {
+            background-color: #e0f2f7;
+            border-color: #1d3557;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .option-button:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        /* GERİ BİLDİRİM STİLLERİ */
+        .option-button.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+            font-weight: 700;
+            animation: pulseGreen 0.35s ease-out;
+        }
+
+        .option-button.incorrect {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+            font-weight: 700;
+            animation: shakeRed 0.35s ease-out;
+        }
+
+        .result-button {
+            width: 100%;
+            padding: 16px;
+            background-color: #457b9d;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-top: 25px;
+            transition: background-color 0.25s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .result-button:hover:not(:disabled) {
+            background-color: #1d3557;
+            transform: scale(1.01);
+        }
+
+        .result-button:disabled {
+            background-color: #8d99ae;
+            cursor: not-allowed;
+        }
+
+        #results {
+            margin-top: 25px;
+            padding: 20px;
+            border: 3px solid #e63946;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1d3557;
+            background-color: #fffacd;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+            animation: zoomIn 0.35s ease-out;
+        }
+
+        /* ANİMASYONLAR */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulseGreen {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shakeRed {
+            0%, 100% { transform: translateX(0); }
+            25%, 75% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* SÜSLEMELER */
+        .confetti-left, .confetti-right {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            opacity: 0.6;
+            animation: floatConfetti 8s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .confetti-left {
+            top: 10%; left: -25px; border-width: 0 18px 18px 18px;
+            border-color: transparent transparent #ff99c8 transparent;
+        }
+        .confetti-right {
+            top: 25%; right: -25px; border-width: 16px;
+            border-color: #83c5be;
+        }
+
+        @keyframes floatConfetti {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(0, -25px) rotate(10deg); }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px 6px;
+            }
+            #quiz-container {
+                padding: 16px 12px;
+                border-width: 4px;
+            }
+            .question-text {
+                padding: 10px;
+            }
+            .option-button {
+                padding: 11px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-signature-container">
+        <div class="signature top-signature">Esen Teacher</div>
+        <div><span class="top-phone">📞 0530 477 30 73</span></div>
+    </div>
+
+    <div id="quiz-container">
+        <div class="confetti-left"></div>
+        <div class="confetti-right"></div>
+
+        <h1>Theme 7</h1>
+        <div class="subtitle">6th Grade - Life in Nature & Global Problems</div>
+
+        <div id="questions-area"></div>
+
+        <button class="result-button" id="finish-btn" type="button" onclick="showResults()">Testi Bitir ve Sonucu Gör</button>
+        <div id="results"></div>
+    </div>
+
+    <div class="signature bottom-signature">Esen Teacher</div>
+
+    <script>
+        const rawWordList = [
+            // ANA KELİME LİSTESİ
+            { en: "absolute", tr: "Mutlak / Kesin" },
+            { en: "adequate", tr: "Yeterli" },
+            { en: "alarmed", tr: "Endişeli / Tedirgin" },
+            { en: "alternative fuel", tr: "Alternatif yakıt" },
+            { en: "apparent", tr: "Aşikar / Ortada olan" },
+            { en: "arise", tr: "Ortaya çıkmak / Meydana gelmek" },
+            { en: "at-risk", tr: "Risk altında" },
+            { en: "avalanche", tr: "Çığ" },
+            { en: "biofuel", tr: "Biyoyakıt" },
+            { en: "biome", tr: "Biyom (Büyük doğal yaşam topluluğu)" },
+            { en: "blizzard", tr: "Tipi / Kar fırtınası" },
+            { en: "carbon", tr: "Karbon" },
+            { en: "carbon dioxide", tr: "Karbondioksit" },
+            { en: "carbon footprint", tr: "Karbon ayak izi" },
+            { en: "catastrophic", tr: "Felakete yol açan / Yıkıcı" },
+            { en: "clean-up", tr: "Temizlik / Temizleme çalışması" },
+            { en: "climate change", tr: "İklim değişikliği" },
+            { en: "climate crisis", tr: "İklim krizi" },
+            { en: "climate strike", tr: "İklim grevi / Eylemi" },
+            { en: "collapse", tr: "Çökmek / Yıkılmak" },
+            { en: "conservation area", tr: "Koruma alanı" },
+            { en: "consumption", tr: "Tüketim" },
+            { en: "contaminant", tr: "Kirletici madde" },
+            { en: "cyclone", tr: "Kasırga / Siklon" },
+            { en: "deadly", tr: "Ölümcül" },
+            { en: "deforestation", tr: "Ormansızlaşma" },
+            { en: "desperate", tr: "Umutsuz / Çaresiz" },
+            { en: "destruction", tr: "Yıkım / Tahribat" },
+            { en: "destructive", tr: "Yıkıcı / Tahripkar" },
+            { en: "dig", tr: "Kazmak" },
+            { en: "displacement", tr: "Yerinden edilme / Göç" },
+            { en: "disturb", tr: "Rahatsız etmek / Bozmak" },
+            { en: "drought", tr: "Kuraklık" },
+            { en: "dump", tr: "Çöp dökmek / Boşaltmak" },
+            { en: "eco-friendly", tr: "Çevre dostu" },
+            { en: "ecology", tr: "Ekoloji" },
+            { en: "ecosystem", tr: "Ekosistem" },
+            { en: "emergency services", tr: "Acil durum hizmetleri" },
+            { en: "emigrate", tr: "Göç etmek (başka ülkeye)" },
+            { en: "energy-saving", tr: "Enerji tasarrufu" },
+            { en: "environmentalist", tr: "Çevreci" },
+            { en: "erosion", tr: "Erozyon / Aşınma" },
+            { en: "erupt", tr: "Püskürmek (volkan)" },
+            { en: "eruption", tr: "Püskürme / Patlama" },
+            { en: "famine", tr: "Kıtlık" },
+            { en: "flame", tr: "Alev" },
+            { en: "floodwater", tr: "Sel suyu" },
+            { en: "fossil fuel", tr: "Fosil yakıt" },
+            { en: "generate", tr: "Üretmek / Oluşturmak" },
+            { en: "green belt", tr: "Yeşil kuşak" },
+            { en: "greenhouse gas", tr: "Sera gazı" },
+            { en: "harm", tr: "Zarar vermek" },
+            { en: "harmful", tr: "Zararlı" },
+            { en: "harmless", tr: "Zararsız" },
+            { en: "high-risk", tr: "Yüksek riskli" },
+            { en: "homeless", tr: "Evsiz" },
+            { en: "homelessness", tr: "Evsizlik" },
+            { en: "human right", tr: "İnsan hakkı" },
+            { en: "hydroelectric", tr: "Hidroelektrik" },
+            { en: "immigration", tr: "Göçmenlik / Göç" },
+            { en: "landfill", tr: "Çöp depolama alanı" },
+            { en: "landslide", tr: "Toprak kayması" },
+            { en: "lava", tr: "Lav" },
+            { en: "low-risk", tr: "Düşük riskli" },
+            { en: "lung", tr: "Akciğer" },
+            { en: "maintain", tr: "Sürdürmek / Korumak" },
+            { en: "melt", tr: "Erimek" },
+            { en: "nonrenewable", tr: "Yenilenemez" },
+            { en: "oxygen", tr: "Oksijen" },
+            { en: "polluter", tr: "Kirletici / Kirleten" },
+            { en: "protection", tr: "Koruma" },
+            { en: "refugee", tr: "Mülteci" },
+            { en: "rescue", tr: "Kurtarma" },
+            { en: "rescue (v)", tr: "Kurtarmak" },
+            { en: "rescuer", tr: "Kurtarıcı" },
+            { en: "reserve", tr: "Koruma alanı / Rezerv" },
+            { en: "reserve (v)", tr: "Korumak / Ayırmak" },
+            { en: "rig", tr: "Sondaj kulesi" },
+            { en: "risky", tr: "Riskli" },
+            { en: "severe", tr: "Şiddetli / Ciddi" },
+            { en: "shelter", tr: "Barınak / Sığınak" },
+            { en: "shock", tr: "Şok / Sürpriz" },
+            { en: "shock (v)", tr: "Şoke etmek" },
+            { en: "slide", tr: "Kaymak" },
+            { en: "solar", tr: "Güneş enerjisiyle çalışan" },
+            { en: "soul", tr: "Ruh" },
+            { en: "species", tr: "Tür" },
+            { en: "starve", tr: "Açlıktan ölmek" },
+            { en: "survivor", tr: "Hayatta kalan / Kurtulan" },
+            { en: "sustainable", tr: "Sürdürülebilir" },
+            { en: "tank", tr: "Tank / Depo" },
+            { en: "threat", tr: "Tehdit" },
+            { en: "thunderstorm", tr: "Gök gürültülü fırtına" },
+            { en: "tragedy", tr: "Trajedi / Felaket" },
+            { en: "tsunami", tr: "Tsunami" },
+            { en: "typhoon", tr: "Tayfun" },
+            { en: "uninhabitable", tr: "Yaşanılamaz" },
+            { en: "universal", tr: "Evrensel" },
+            { en: "urge", tr: "Israrla istemek / Teşvik etmek" },
+            { en: "urgent", tr: "Acil" },
+            { en: "volcanic", tr: "Volkanik" },
+            { en: "wound", tr: "Yara" },
+            { en: "wound (v)", tr: "Yaralamak" },
+
+            // DOĞAL AFETLER VE FELAKETLER
+            { en: "disaster", tr: "Felaket / Afet" },
+            { en: "natural disaster", tr: "Doğal afet" },
+            { en: "earthquake", tr: "Deprem" },
+            { en: "hurricane", tr: "Kasırga" },
+            { en: "tornado", tr: "Hortum" },
+            { en: "volcano", tr: "Yanardağ" },
+            { en: "wildfire / forest fire", tr: "Orman yangını" },
+            { en: "flood", tr: "Sel" },
+            { en: "pandemic", tr: "Salgın hastalık" },
+            { en: "epidemic", tr: "Salgın" },
+            { en: "fault line", tr: "Fay hattı" },
+            { en: "epicenter", tr: "Merkez üssü (deprem)" },
+            { en: "magnitude", tr: "Büyüklük / Şiddet (deprem)" },
+            { en: "aftershock", tr: "Artçı sarsıntı" },
+            { en: "evacuation", tr: "Tahliye" },
+            { en: "to evacuate", tr: "Tahliye etmek" },
+            { en: "warning", tr: "Uyarı" },
+            { en: "to warn", tr: "Uyarmak" },
+            { en: "alert", tr: "Alarm / Uyarı" },
+            { en: "siren", tr: "Siren" },
+            { en: "emergency kit", tr: "Acil durum çantası" },
+            { en: "first aid", tr: "İlk yardım" },
+            { en: "aid", tr: "Yardım" },
+            { en: "relief", tr: "Yardım / Rahatlama" },
+            { en: "donation", tr: "Bağış" },
+            { en: "to donate", tr: "Bağış yapmak" },
+            { en: "victim", tr: "Kurban / Mağdur" },
+            { en: "casualty", tr: "Zayiat / Yaralı veya ölü" },
+            { en: "damage", tr: "Hasar / Zarar" },
+            { en: "to damage", tr: "Hasar vermek" },
+            { en: "destroy", tr: "Yok etmek" },
+            { en: "loss", tr: "Kayıp" },
+            { en: "to lose", tr: "Kaybetmek" },
+            { en: "rebuild", tr: "Yeniden inşa etmek" },
+            { en: "recovery", tr: "Kurtarma / İyileşme" },
+            { en: "to recover", tr: "Kurtarmak / İyileşmek" },
+
+            // ÇEVRE VE İKLİM
+            { en: "environment", tr: "Çevre" },
+            { en: "environmental", tr: "Çevresel" },
+            { en: "climate", tr: "İklim" },
+            { en: "global warming", tr: "Küresel ısınma" },
+            { en: "greenhouse effect", tr: "Sera etkisi" },
+            { en: "ozone layer", tr: "Ozon tabakası" },
+            { en: "ozone depletion", tr: "Ozon incelmesi" },
+            { en: "acid rain", tr: "Asit yağmuru" },
+            { en: "pollution", tr: "Kirlilik" },
+            { en: "to pollute", tr: "Kirletmek" },
+            { en: "air pollution", tr: "Hava kirliliği" },
+            { en: "water pollution", tr: "Su kirliliği" },
+            { en: "soil pollution", tr: "Toprak kirliliği" },
+            { en: "noise pollution", tr: "Gürültü kirliliği" },
+            { en: "plastic waste", tr: "Plastik atık" },
+            { en: "waste", tr: "Atık / İsraf" },
+            { en: "to waste", tr: "İsraf etmek" },
+            { en: "recycle", tr: "Geri dönüşüm" },
+            { en: "to recycle", tr: "Geri dönüştürmek" },
+            { en: "reuse", tr: "Yeniden kullanım" },
+            { en: "to reuse", tr: "Yeniden kullanmak" },
+            { en: "reduce", tr: "Azaltmak" },
+            { en: "sustainability", tr: "Sürdürülebilirlik" },
+            { en: "sustainable development", tr: "Sürdürülebilir kalkınma" },
+            { en: "renewable energy", tr: "Yenilenebilir enerji" },
+            { en: "solar energy", tr: "Güneş enerjisi" },
+            { en: "wind energy", tr: "Rüzgar enerjisi" },
+            { en: "geothermal energy", tr: "Jeotermal enerji" },
+            { en: "hydropower", tr: "Hidroelektrik enerji" },
+            { en: "biomass", tr: "Biyokütle" },
+            { en: "energy efficiency", tr: "Enerji verimliliği" },
+            { en: "carbon emission", tr: "Karbon salınımı" },
+            { en: "greenhouse gases", tr: "Sera gazları" },
+            { en: "fossil fuels", tr: "Fosil yakıtlar" },
+            { en: "coal", tr: "Kömür" },
+            { en: "oil", tr: "Petrol" },
+            { en: "natural gas", tr: "Doğal gaz" },
+            { en: "biodiversity", tr: "Biyoçeşitlilik" },
+            { en: "habitat", tr: "Yaşam alanı" },
+            { en: "wildlife", tr: "Yabani hayat" },
+            { en: "endangered species", tr: "Nesli tükenmekte olan türler" },
+            { en: "extinct", tr: "Nesli tükenmiş" },
+            { en: "extinction", tr: "Neslin tükenmesi" },
+            { en: "conservation", tr: "Koruma" },
+            { en: "preservation", tr: "Muhafaza" },
+            { en: "protected area", tr: "Koruma altındaki alan" },
+            { en: "national park", tr: "Milli park" },
+            { en: "nature reserve", tr: "Doğa koruma alanı" },
+            { en: "rainforest", tr: "Yağmur ormanı" },
+            { en: "wetland", tr: "Sulak alan" },
+
+            // TOPLUMSAL VE KÜRESEL SORUNLAR
+            { en: "poverty", tr: "Yoksulluk" },
+            { en: "hunger", tr: "Açlık" },
+            { en: "inequality", tr: "Eşitsizlik" },
+            { en: "justice", tr: "Adalet" },
+            { en: "injustice", tr: "Adaletsizlik" },
+            { en: "peace", tr: "Barış" },
+            { en: "war", tr: "Savaş" },
+            { en: "conflict", tr: "Çatışma" },
+            { en: "violence", tr: "Şiddet" },
+            { en: "terrorism", tr: "Terörizm" },
+            { en: "discrimination", tr: "Ayrımcılık" },
+            { en: "racism", tr: "Irkçılık" },
+            { en: "gender equality", tr: "Cinsiyet eşitliği" },
+            { en: "human rights", tr: "İnsan hakları" },
+            { en: "children's rights", tr: "Çocuk hakları" },
+            { en: "animal rights", tr: "Hayvan hakları" },
+            { en: "refugee crisis", tr: "Mülteci krizi" },
+            { en: "migration", tr: "Göç" },
+            { en: "to migrate", tr: "Göç etmek" },
+            { en: "immigrant", tr: "Göçmen" },
+            { en: "emigrant", tr: "Göçmen (ülkesinden ayrılan)" },
+            { en: "asylum seeker", tr: "Sığınmacı" },
+            { en: "aid organization", tr: "Yardım kuruluşu" },
+            { en: "charity", tr: "Hayır kurumu" },
+            { en: "volunteer", tr: "Gönüllü" },
+            { en: "to volunteer", tr: "Gönüllü olmak" },
+            { en: "awareness", tr: "Farkındalık" },
+            { en: "to raise awareness", tr: "Farkındalık yaratmak" },
+            { en: "campaign", tr: "Kampanya" },
+            { en: "protest", tr: "Protesto" },
+            { en: "to protest", tr: "Protesto etmek" },
+            { en: "solution", tr: "Çözüm" },
+            { en: "measure", tr: "Önlem / Tedbir" },
+            { en: "precaution", tr: "Önlem" },
+            { en: "responsibility", tr: "Sorumluluk" },
+            { en: "action", tr: "Eylem / Aksiyon" },
+            { en: "to take action", tr: "Harekete geçmek" },
+            { en: "change", tr: "Değişim" },
+            { en: "to change", tr: "Değiştirmek" },
+            { en: "future", tr: "Gelecek" },
+            { en: "generation", tr: "Nesil" },
+            { en: "next generation", tr: "Gelecek nesil" },
+
+            // ORTAOKUL 6. SINIF ÇOKLU YABANCI DİL MÜFREDATI 7. TEMA EK KELİMELERİ
+            { en: "save the planet", tr: "Gezegeni kurtarmak" },
+            { en: "cut down trees", tr: "Ağaç kesmek" },
+            { en: "plant trees", tr: "Ağaç dikmek" },
+            { en: "use public transportation", tr: "Toplu taşıma kullanmak" },
+            { en: "save water", tr: "Su tasarrufu yapmak" },
+            { en: "turn off the lights", tr: "Işıkları kapatmak" },
+            { en: "protect wildlife", tr: "Yaban hayatını korumak" },
+            { en: "cause damage", tr: "Hasara yol açmak" },
+            { en: "take precautions", tr: "Önlem almak" },
+            { en: "make a difference", tr: "Fark yaratmak" }
+        ];
+
+        const wordList = Array.from(
+            new Map(rawWordList.map(item => [`${item.en.toLowerCase()}__${item.tr.toLowerCase()}`, item])).values()
+        );
+
+        let score = 0;
+        let currentQuizData = [];
+        const answeredQuestions = {};
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function generateQuiz() {
+            const quizArea = document.getElementById('questions-area');
+            if (!quizArea) return;
+
+            const uniqueTurkishMeanings = [...new Set(wordList.map(item => item.tr))];
+            currentQuizData = shuffleArray([...wordList]);
+
+            const fragment = document.createDocumentFragment();
+
+            currentQuizData.forEach((word, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.id = `q-${index}`;
+
+                const questionText = document.createElement('p');
+                questionText.className = 'question-text';
+                questionText.textContent = `${index + 1}. ${word.en}`;
+                questionDiv.appendChild(questionText);
+
+                const distractors = shuffleArray(
+                    uniqueTurkishMeanings.filter(m => m !== word.tr)
+                ).slice(0, Math.min(3, uniqueTurkishMeanings.length - 1));
+
+                const options = shuffleArray([word.tr, ...distractors]);
+
+                options.forEach(optionText => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-button';
+                    btn.type = 'button';
+                    btn.textContent = optionText;
+                    btn.dataset.answer = optionText;
+                    btn.addEventListener('click', () => checkAnswer(index, optionText));
+                    questionDiv.appendChild(btn);
+                });
+
+                fragment.appendChild(questionDiv);
+            });
+
+            quizArea.innerHTML = '';
+            quizArea.appendChild(fragment);
+        }
+
+        function checkAnswer(questionIndex, selectedAnswer) {
+            if (answeredQuestions[questionIndex]) return;
+
+            const questionElement = document.getElementById(`q-${questionIndex}`);
+            if (!questionElement) return;
+
+            const buttons = questionElement.querySelectorAll('.option-button');
+            const correctAnswer = currentQuizData[questionIndex].tr;
+            const isCorrect = selectedAnswer === correctAnswer;
+
+            buttons.forEach(button => {
+                const buttonAnswer = button.dataset.answer;
+                button.disabled = true;
+
+                if (buttonAnswer === selectedAnswer) {
+                    if (isCorrect) {
+                        button.classList.add('correct');
+                        score++;
+                    } else {
+                        button.classList.add('incorrect');
+                    }
+                }
+
+                if (buttonAnswer === correctAnswer && !button.classList.contains('incorrect')) {
+                    button.classList.add('correct');
+                }
+            });
+
+            answeredQuestions[questionIndex] = true;
+        }
+
+        function showResults() {
+            const totalQuestions = currentQuizData.length;
+            const resultsDiv = document.getElementById('results');
+            const finishBtn = document.getElementById('finish-btn');
+            if (!resultsDiv || totalQuestions === 0) return;
+
+            const answeredCount = Object.keys(answeredQuestions).length;
+
+            if (answeredCount < totalQuestions) {
+                const confirmFinish = confirm(`Tüm soruları (${totalQuestions} sorudan ${answeredCount} tanesini) cevaplamadınız. Yine de bitirmek istiyor musunuz?`);
+                if (!confirmFinish) {
+                    return;
+                }
+            }
+
+            const percentage = Math.round((score / totalQuestions) * 100);
+            let message = `<h2>TEST SONUCU</h2>`;
+            message += `<p>Toplam Soru: ${totalQuestions}</p>`;
+            message += `<p>Doğru Cevap: ${score} (%${percentage})</p>`;
+
+            if (percentage >= 90) {
+                message += `<p style="color: #155724;">Mükemmel! Kelimelerin neredeyse tamamına hakimsin!</p>`;
+            } else if (percentage >= 70) {
+                message += `<p style="color: #0056b3;">Çok iyi bir sonuç! Yanlışlarını tekrar gözden geçirerek tamamlayabilirsin.</p>`;
+            } else {
+                message += `<p style="color: #b85d00;">İyi bir başlangıç! Kelime listesini tekrar edip testi yeniden çözebilirsin.</p>`;
+            }
+
+            resultsDiv.innerHTML = message;
+            resultsDiv.style.display = 'block';
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+
+            if (finishBtn) {
+                finishBtn.disabled = true;
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', generateQuiz);
+        } else {
+            generateQuiz();
+        }
+    </script>
+</body>
+</html>
