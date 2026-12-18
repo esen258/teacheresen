@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3. Sınıf İngilizce — Theme 6: A Day in London</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.65;
+      color: #1e1b4b;
+      background: linear-gradient(135deg, #e0f2fe 0%, #fce7f3 50%, #fef3c7 100%);
+      padding: 24px;
+      min-height: 100vh;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+
+    /* Üst Öğretmen Başlığı */
+    .teacher-banner {
+      background: linear-gradient(90deg, #2563eb, #db2777, #ea580c);
+      color: #ffffff;
+      text-align: center;
+      padding: 14px 20px;
+      border-radius: 16px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.30);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .page {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 34px 40px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 28px rgba(30, 27, 75, 0.10);
+      border-top: 7px solid #2563eb;
+    }
+    .page.worksheet { border-top-color: #db2777; }
+    .page.answers { border-top-color: #059669; background: #f0fdf4; }
+
+    header { text-align: center; margin-bottom: 28px; }
+    header h1 {
+      font-size: 2rem;
+      background: linear-gradient(90deg, #1d4ed8, #db2777);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+    .page.worksheet header h1 {
+      background: linear-gradient(90deg, #be185d, #c2410c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .page.answers header h1 {
+      background: linear-gradient(90deg, #047857, #0d9488);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    header .subtitle { font-size: 1.08rem; color: #475569; font-weight: 500; }
+    header .theme-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #2563eb, #db2777);
+      color: #fff;
+      padding: 6px 20px;
+      border-radius: 30px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-top: 12px;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+    .page.worksheet .theme-badge {
+      background: linear-gradient(90deg, #db2777, #ea580c);
+      box-shadow: 0 4px 10px rgba(219, 39, 119, 0.25);
+    }
+
+    h2 {
+      font-size: 1.32rem;
+      color: #1e3a8a;
+      border-left: 6px solid #2563eb;
+      background: #eff6ff;
+      padding: 8px 14px;
+      border-radius: 0 10px 10px 0;
+      margin: 28px 0 14px 0;
+    }
+    .page.worksheet h2 { border-left-color: #db2777; background: #fdf2f8; color: #831843; }
+    .page.answers h2 { border-left-color: #059669; background: #ecfdf5; color: #065f46; }
+
+    h3 {
+      font-size: 1.1rem;
+      color: #1d4ed8;
+      margin: 18px 0 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .page.worksheet h3 { color: #be185d; }
+    .page.answers h3 { color: #047857; }
+
+    p { margin-bottom: 10px; }
+    ul, ol { margin: 8px 0 14px 24px; }
+    li { margin-bottom: 5px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px 0;
+      font-size: 0.95rem;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td { border: 1px solid #cbd5e1; padding: 9px 12px; text-align: left; vertical-align: top; }
+    th { background: #1d4ed8; color: #fff; font-weight: 600; }
+    tr:nth-child(even) { background: #eff6ff; }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px;
+      margin: 12px 0 18px 0;
+    }
+    .vocab-item {
+      background: #eff6ff;
+      border-left: 4px solid #3b82f6;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.93rem;
+    }
+    .vocab-item strong { color: #1e40af; }
+    .vocab-item:nth-child(3n+2) { background: #fce7f3; border-left-color: #ec4899; }
+    .vocab-item:nth-child(3n+2) strong { color: #9d174d; }
+    .vocab-item:nth-child(3n+3) { background: #ffedd5; border-left-color: #f97316; }
+    .vocab-item:nth-child(3n+3) strong { color: #9a3412; }
+
+    .grammar-box {
+      background: #fefce8;
+      border: 2px solid #facc15;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 14px 0;
+    }
+    .grammar-box .example {
+      background: #fff;
+      border-left: 4px solid #f59e0b;
+      padding: 7px 14px;
+      margin: 7px 0;
+      font-style: italic;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .warning-box {
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 14px 0;
+    }
+    .warning-box strong { color: #b91c1c; }
+
+    .exercise { margin: 22px 0; }
+    .exercise .question { margin-bottom: 11px; padding-left: 4px; }
+    .checkbox {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border: 2px solid #be185d;
+      border-radius: 4px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .match-columns { display: flex; gap: 40px; flex-wrap: wrap; }
+    .match-columns > div { flex: 1; min-width: 150px; }
+
+    .answer-section .answer-item { margin-bottom: 7px; }
+
+    .print-note {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: 14px;
+      font-style: italic;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .teacher-banner { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .page { box-shadow: none; border-radius: 0; padding: 14px 0; page-break-inside: avoid; }
+      .theme-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ÜST BAŞLIK -->
+  <div class="teacher-banner">
+    Teacher Esen - 0530 477 30 73
+  </div>
+
+  <!-- ==================== SAYFA 1: KONU ANLATIMI ==================== -->
+  <div class="page">
+    <header>
+      <h1>Theme 6: A Day in London</h1>
+      <p class="subtitle">3. Sınıf İngilizce — Detaylı Konu Anlatımı (Life in the City &amp; The World)</p>
+      <span class="theme-badge">Londra'da Bir Gün</span>
+    </header>
+
+    <h2>🍽️ 1. Öğünler ve Yiyecekler (Meals &amp; Food Items)</h2>
+    <p>Gün içinde yediğimiz öğünleri ve temel yiyecek/içecek isimlerini öğrenelim.</p>
+
+    <h3>🕰️ Öğünler (Meals)</h3>
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>breakfast</strong> — kahvaltı</div>
+      <div class="vocab-item"><strong>lunch</strong> — öğle yemeği</div>
+      <div class="vocab-item"><strong>dinner</strong> — akşam yemeği</div>
+    </div>
+
+    <h3>🥗 Yiyecek ve İçecekler (Food &amp; Drinks)</h3>
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>water</strong> — su</div>
+      <div class="vocab-item"><strong>cheese</strong> — peynir</div>
+      <div class="vocab-item"><strong>soup</strong> — çorba</div>
+      <div class="vocab-item"><strong>salad</strong> — salata</div>
+      <div class="vocab-item"><strong>olives</strong> — zeytinler</div>
+      <div class="vocab-item"><strong>fruit juice</strong> — meyve suyu</div>
+      <div class="vocab-item"><strong>bread</strong> — ekmek</div>
+      <div class="vocab-item"><strong>fruit</strong> — meyve</div>
+    </div>
+
+    <h3>🍔 Dışarıda Yemek ve Sipariş (Eating Outside &amp; Ordering)</h3>
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>fast food</strong> — hazır yemek / fast food</div>
+      <div class="vocab-item"><strong>a café</strong> — kafe</div>
+      <div class="vocab-item"><strong>a menu</strong> — menü</div>
+      <div class="vocab-item"><strong>a restaurant</strong> — restoran</div>
+    </div>
+
+    <h3>✨ Diğer Önemli Kelimeler (Extra Words)</h3>
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>a uniform</strong> — üniforma</div>
+      <div class="vocab-item"><strong>sunny</strong> — güneşli</div>
+      <div class="vocab-item"><strong>a family</strong> — aile</div>
+      <div class="vocab-item"><strong>a box</strong> — kutu</div>
+      <div class="vocab-item"><strong>extra</strong> — ekstra / ilave</div>
+      <div class="vocab-item"><strong>a zebra</strong> — zebra</div>
+    </div>
+
+    <h2>❓ 2. Ne İstersin? What do you want? &amp; Will</h2>
+    <p>Bir şey isterken veya sipariş verirken <strong>What do you want?</strong> (Ne istersin?) sorusuna <strong>I want...</strong> veya <strong>I'll take...</strong> (… alayım) cevaplarını veririz.</p>
+
+    <div class="grammar-box">
+      <h4>✅ Örnek Soru ve Cevaplar</h4>
+      <div class="example"><strong>What do you want?</strong> <br><small>(Ne istersin?)</small></div>
+      <div class="example">I <strong>want</strong> some salad, please. <br><small>(Biraz salata istiyorum, lütfen.)</small></div>
+      <div class="example">I<strong>'ll take</strong> some fruit, please. <br><small>(Biraz meyve alayım, lütfen.)</small></div>
+    </div>
+
+    <h2>🙏 3. Nazik Sipariş ve İzin İsteme: Can I have...?</h2>
+    <p>Bir şey sipariş ederken veya izin isterken <strong>Can I have...?</strong> (… alabilir miyim?) kalıbını kullanırız. Kibar olmak için sonuna <strong>please</strong> ekleriz.</p>
+
+    <div class="grammar-box">
+      <h4>✅ Örnek Diyaloglar</h4>
+      <div class="example"><strong>Can I have</strong> some soup, <strong>please</strong>? <br><small>(Biraz çorba alabilir miyim, lütfen?)</small></div>
+      <div class="example">✅ <strong>Yes, you can.</strong> <br><small>(Evet, alabilirsin.)</small></div>
+      <div class="example"><strong>Can I see</strong> the menu, <strong>please</strong>? <br><small>(Menüyü görebilir miyim, lütfen?)</small></div>
+      <div class="example">✅ <strong>Yes, of course.</strong> <br><small>(Evet, elbette.)</small></div>
+    </div>
+
+    <h2>🎒 4. Sahiplik: Have got / Has got</h2>
+    <p>Bir şeye sahip olup olmadığımızı sormak ve cevaplamak için <strong>Have got</strong> (I, you, we, they) ve <strong>Has got</strong> (he, she, it) kullanırız.</p>
+
+    <div class="grammar-box">
+      <h4>✅ Soru ve Cevap Kalıpları</h4>
+      <div class="example"><strong>Have you got</strong> any olives? <br><small>(Hiç zeytin var mı? / Zeytinin var mı?)</small></div>
+      <div class="example">✅ <strong>Yes, I have got some olives.</strong> / <strong>Yes, I've got some olives.</strong> <br><small>(Evet, biraz zeytinim var.)</small></div>
+      <div class="example"><strong>Have you got</strong> any fruit juice? <br><small>(Hiç meyve suyun var mı?)</small></div>
+      <div class="example">✅ <strong>Yes, we have got some fruit juice.</strong> / <strong>Yes, we've got some fruit juice.</strong> <br><small>(Evet, biraz meyve suyumuz var.)</small></div>
+      <div class="example"><strong>What have you got for lunch?</strong> <br><small>(Öğle yemeği için neyin var?)</small></div>
+      <div class="example">We have got <strong>some bread</strong>. / We've got <strong>some bread</strong>. <br><small>(Biraz ekmeğimiz var.)</small></div>
+    </div>
+
+    <h2>🔢 5. Miktar Belirteçleri: Some ve Any</h2>
+    <p>Belirsiz miktarda yiyecek/içecekten bahsederken <strong>some</strong> ve <strong>any</strong> kullanırız.</p>
+
+    <table>
+      <thead>
+        <tr><th>Kullanım</th><th>Anlamı</th><th>Örnek</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>some</strong></td><td>biraz / birkaç (olumlu cümlelerde)</td><td>I want some salad. / I've got some olives.</td></tr>
+        <tr><td><strong>any</strong></td><td>hiç (soru ve olumsuz cümlelerde)</td><td>Have you got any olives? / I haven't got any fruit juice.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="warning-box">
+      <strong>⚠️ Dikkat:</strong> Soru cümlesinde <strong>any</strong>, olumlu cevapta <strong>some</strong> kullanılır.<br>
+      ❓ <em>Have you got <strong>any</strong> cheese?</em> (Hiç peynirin var mı?)<br>
+      ✅ <em>Yes, I've got <strong>some</strong> cheese.</em> (Evet, biraz peynirim var.)
+    </div>
+
+    <h2>📖 6. Geniş Zaman: The Simple Present Tense</h2>
+    <p>Günlük alışkanlıklarımızı ve genel tercihlerimizi anlatmak için Simple Present Tense kullanırız.</p>
+
+    <div class="grammar-box">
+      <h4>✅ Örnek Cümleler</h4>
+      <div class="example"><strong>What do you want?</strong> — I want some salad, please. <br><small>(Ne istersin? — Biraz salata istiyorum, lütfen.)</small></div>
+      <div class="example">I <strong>have</strong> breakfast at 7 o'clock. <br><small>(Saat 7'de kahvaltı yaparım.)</small></div>
+      <div class="example">She <strong>eats</strong> some cheese for breakfast. <br><small>(O kahvaltıda biraz peynir yer.)</small></div>
+    </div>
+
+    <h2>🎮 7. Konuşma ve Okuma-Yazma Etkinlikleri</h2>
+    <div class="grammar-box">
+      <div class="example"><strong>Let's play together:</strong> "Help the mouse eat the cheese." (Fareye peyniri yedirme oyunu — yiyecek isimlerini tekrar etme.)</div>
+      <div class="example"><strong>Basic Skills:</strong> Reading and Writing (Okuyup yazma alıştırmaları ile yiyecek siparişi diyalogları kurma).</div>
+    </div>
+
+    <h2>📝 8. Ünite Özeti (Quick Review)</h2>
+    <div class="grammar-box" style="background:#ecfdf5; border-color:#34d399;">
+      <ul style="margin-bottom:0;">
+        <li><strong>Öğünler:</strong> breakfast, lunch, dinner.</li>
+        <li><strong>Yiyecekler:</strong> water, cheese, soup, salad, olives, fruit juice, bread.</li>
+        <li><strong>Dışarıda Yemek:</strong> fast food, a café, a menu.</li>
+        <li><strong>What do you want?</strong> — I want some salad, please. / I'll take some fruit.</li>
+        <li><strong>Can I have...?</strong> — Can I have some soup, please? Yes, you can.</li>
+        <li><strong>Have got / Has got:</strong> Have you got any olives? Yes, I've got some olives.</li>
+        <li><strong>Some / Any:</strong> Olumluda some, soru/olumsuzda any.</li>
+      </ul>
+    </div>
+
+    <p class="print-note">✏️ Bu sayfa detaylı konu anlatımıdır. Çalışma kağıdı bir sonraki sayfadadır.</p>
+  </div>
+
+  <!-- ==================== SAYFA 2: ÇALIŞMA KAĞIDI ==================== -->
+  <div class="page worksheet">
+    <header>
+      <h1>Theme 6: A Day in London</h1>
+      <p class="subtitle">Çalışma Kağıdı (Worksheet)</p>
+      <span class="theme-badge">Ad — Soyad: ______________________</span>
+    </header>
+
+    <div class="exercise">
+      <h3>Alıştırma 1 — Eşleştirme (Matching)</h3>
+      <p>İngilizce kelimeleri Türkçe karşılıklarıyla eşleştiriniz.</p>
+      <div class="match-columns">
+        <div>
+          <ol>
+            <li>breakfast ____</li>
+            <li>olives ____</li>
+            <li>a menu ____</li>
+            <li>fruit juice ____</li>
+            <li>a zebra ____</li>
+          </ol>
+        </div>
+        <div>
+          <ol style="list-style-type: upper-alpha;">
+            <li>zeytinler</li>
+            <li>kahvaltı</li>
+            <li>zebra</li>
+            <li>menü</li>
+            <li>meyve suyu</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 2 — Yiyecekler ve Öğünler (Boşluk Doldurma)</h3>
+      <p>Boşlukları uygun kelimelerle doldurunuz: <em>cheese, lunch, soup, bread, dinner</em></p>
+      <div class="question">1. I have ______________ at 12 o'clock. (Öğle yemeği)</div>
+      <div class="question">2. I have ______________ at 7 o'clock in the evening. (Akşam yemeği)</div>
+      <div class="question">3. Can I have some ______________, please? (Çorba)</div>
+      <div class="question">4. The mouse likes ______________. (Peynir)</div>
+      <div class="question">5. We have got some ______________ for lunch. (Ekmek)</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 3 — What do you want? / I'll take...</h3>
+      <p>Cümleleri uygun şekilde tamamlayınız.</p>
+      <div class="question">1. What do you want? — I ______________ some salad, please.</div>
+      <div class="question">2. What do you want? — I'll ______________ some fruit, please.</div>
+      <div class="question">3. Can I ______________ the menu, please?</div>
+      <div class="question">4. Can I have some soup, please? — Yes, you ______________.</div>
+      <div class="question">5. Can I see the menu, please? — Yes, of ______________.</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 4 — Have got / Has got</h3>
+      <p>Boşlukları <strong>have got</strong> veya <strong>has got</strong> ile doldurunuz.</p>
+      <div class="question">1. I ______ some olives.</div>
+      <div class="question">2. She ______ some fruit juice.</div>
+      <div class="question">3. We ______ some bread for lunch.</div>
+      <div class="question">4. He ______ some cheese.</div>
+      <div class="question">5. ______ you got any fruit juice?</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 5 — Some / Any</h3>
+      <p>Boşlukları <strong>some</strong> veya <strong>any</strong> ile doldurunuz.</p>
+      <div class="question">1. Have you got ______ olives?</div>
+      <div class="question">2. Yes, I've got ______ olives.</div>
+      <div class="question">3. I want ______ salad, please.</div>
+      <div class="question">4. I haven't got ______ fruit juice.</div>
+      <div class="question">5. We've got ______ bread for lunch.</div>
+      <div class="question">6. Have you got ______ cheese?</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 6 — Simple Present Tense</h3>
+      <p>Fiilleri doğru geniş zaman formuyla doldurunuz.</p>
+      <div class="question">1. I ______________ (have) breakfast at 7 o'clock.</div>
+      <div class="question">2. She ______________ (eat) some cheese for breakfast.</div>
+      <div class="question">3. We ______________ (want) some fruit juice.</div>
+      <div class="question">4. He ______________ (drink) water every day.</div>
+      <div class="question">5. They ______________ (like) fast food.</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 7 — Dışarıda Yemek (Eşleştirme)</h3>
+      <p>Kelimeleri uygun Türkçe karşılıklarıyla eşleştiriniz.</p>
+      <div class="question">1. fast food → ______________ (hazır yemek)</div>
+      <div class="question">2. a café → ______________ (kafe)</div>
+      <div class="question">3. a uniform → ______________ (üniforma)</div>
+      <div class="question">4. extra → ______________ (ekstra / ilave)</div>
+      <div class="question">5. a family → ______________ (aile)</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 8 — Doğru Cevabı Seçme</h3>
+      <p>Sorulara uygun cevapları işaretleyiniz (✓).</p>
+      <div class="question">
+        <strong>1. Have you got any olives?</strong> (Evet varsayın.)<br>
+        <span class="checkbox"></span> Yes, I've got some olives. &nbsp;&nbsp; <span class="checkbox"></span> No, I haven't.
+      </div>
+      <div class="question">
+        <strong>2. What have you got for lunch?</strong><br>
+        <span class="checkbox"></span> We've got some bread. &nbsp;&nbsp; <span class="checkbox"></span> Yes, of course.
+      </div>
+      <div class="question">
+        <strong>3. Can I have some soup, please?</strong><br>
+        <span class="checkbox"></span> Yes, you can. &nbsp;&nbsp; <span class="checkbox"></span> No, I don't.
+      </div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 9 — Doğru mu Yanlış mı? (True / False)</h3>
+      <p>Cümlelerdeki dil bilgisi doğruysa (D), yanlışsa (Y) yazınız.</p>
+      <div class="question">1. Have you got some olives? ( _____ )</div>
+      <div class="question">2. Yes, I've got any olives. ( _____ )</div>
+      <div class="question">3. Can I see the menu, please? ( _____ )</div>
+      <div class="question">4. She eat some cheese for breakfast. ( _____ )</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 10 — Cümle Kurma (Make Sentences)</h3>
+      <p>Verilen kelimeleri kullanarak doğru cümleler yazınız.</p>
+      <div class="question">1. (want / I / some salad / please) → _____________________________________________</div>
+      <div class="question">2. (Can / have / I / some soup / please) → _____________________________________________</div>
+      <div class="question">3. (got / we / some bread / have / for lunch) → _____________________________________________</div>
+    </div>
+
+    <p class="print-note">✏️ Çalışma kağıdı bitti. Cevap anahtarı bir sonraki sayfadadır.</p>
+  </div>
+
+  <!-- ==================== SAYFA 3: CEVAP ANAHTARI ==================== -->
+  <div class="page answers">
+    <header>
+      <h1>Cevap Anahtarı</h1>
+      <p class="subtitle">Theme 6: A Day in London — Çalışma Kağıdı</p>
+    </header>
+
+    <h3>Alıştırma 1 — Eşleştirme</h3>
+    <div class="answer-item">1. breakfast → <strong>B</strong> (kahvaltı)</div>
+    <div class="answer-item">2. olives → <strong>A</strong> (zeytinler)</div>
+    <div class="answer-item">3. a menu → <strong>D</strong> (menü)</div>
+    <div class="answer-item">4. fruit juice → <strong>E</strong> (meyve suyu)</div>
+    <div class="answer-item">5. a zebra → <strong>C</strong> (zebra)</div>
+
+    <h3>Alıştırma 2 — Yiyecekler ve Öğünler</h3>
+    <div class="answer-item">1. I have <strong>lunch</strong> at 12 o'clock.</div>
+    <div class="answer-item">2. I have <strong>dinner</strong> at 7 o'clock in the evening.</div>
+    <div class="answer-item">3. Can I have some <strong>soup</strong>, please?</div>
+    <div class="answer-item">4. The mouse likes <strong>cheese</strong>.</div>
+    <div class="answer-item">5. We have got some <strong>bread</strong> for lunch.</div>
+
+    <h3>Alıştırma 3 — What do you want? / Can I...?</h3>
+    <div class="answer-item">1. I <strong>want</strong> some salad, please.</div>
+    <div class="answer-item">2. I'll <strong>take</strong> some fruit, please.</div>
+    <div class="answer-item">3. Can I <strong>see</strong> the menu, please?</div>
+    <div class="answer-item">4. Yes, you <strong>can</strong>.</div>
+    <div class="answer-item">5. Yes, of <strong>course</strong>.</div>
+
+    <h3>Alıştırma 4 — Have got / Has got</h3>
+    <div class="answer-item">1. I <strong>have got</strong> some olives.</div>
+    <div class="answer-item">2. She <strong>has got</strong> some fruit juice.</div>
+    <div class="answer-item">3. We <strong>have got</strong> some bread for lunch.</div>
+    <div class="answer-item">4. He <strong>has got</strong> some cheese.</div>
+    <div class="answer-item">5. <strong>Have</strong> you got any fruit juice?</div>
+
+    <h3>Alıştırma 5 — Some / Any</h3>
+    <div class="answer-item">1. Have you got <strong>any</strong> olives?</div>
+    <div class="answer-item">2. Yes, I've got <strong>some</strong> olives.</div>
+    <div class="answer-item">3. I want <strong>some</strong> salad, please.</div>
+    <div class="answer-item">4. I haven't got <strong>any</strong> fruit juice.</div>
+    <div class="answer-item">5. We've got <strong>some</strong> bread for lunch.</div>
+    <div class="answer-item">6. Have you got <strong>any</strong> cheese?</div>
+
+    <h3>Alıştırma 6 — Simple Present Tense</h3>
+    <div class="answer-item">1. I <strong>have</strong> breakfast at 7 o'clock.</div>
+    <div class="answer-item">2. She <strong>eats</strong> some cheese for breakfast.</div>
+    <div class="answer-item">3. We <strong>want</strong> some fruit juice.</div>
+    <div class="answer-item">4. He <strong>drinks</strong> water every day.</div>
+    <div class="answer-item">5. They <strong>like</strong> fast food.</div>
+
+    <h3>Alıştırma 7 — Dışarıda Yemek</h3>
+    <div class="answer-item">1. fast food → <strong>hazır yemek</strong></div>
+    <div class="answer-item">2. a café → <strong>kafe</strong></div>
+    <div class="answer-item">3. a uniform → <strong>üniforma</strong></div>
+    <div class="answer-item">4. extra → <strong>ekstra / ilave</strong></div>
+    <div class="answer-item">5. a family → <strong>aile</strong></div>
+
+    <h3>Alıştırma 8 — Doğru Cevabı Seçme</h3>
+    <div class="answer-item">1. <strong>Yes, I've got some olives.</strong> işaretlenmeli.</div>
+    <div class="answer-item">2. <strong>We've got some bread.</strong> işaretlenmeli.</div>
+    <div class="answer-item">3. <strong>Yes, you can.</strong> işaretlenmeli.</div>
+
+    <h3>Alıştırma 9 — Doğru mu Yanlış mı?</h3>
+    <div class="answer-item">1. <strong>Yanlış (Y)</strong> — Soruda "any" kullanılmalı: Have you got any olives?</div>
+    <div class="answer-item">2. <strong>Yanlış (Y)</strong> — Olumlu cevapta "some" kullanılmalı: Yes, I've got some olives.</div>
+    <div class="answer-item">3. <strong>Doğru (D)</strong> — Can I see the menu, please?</div>
+    <div class="answer-item">4. <strong>Yanlış (Y)</strong> — "She eats..." olmalı.</div>
+
+    <h3>Alıştırma 10 — Cümle Kurma</h3>
+    <div class="answer-item">1. <strong>I want some salad, please.</strong></div>
+    <div class="answer-item">2. <strong>Can I have some soup, please?</strong></div>
+    <div class="answer-item">3. <strong>We have got some bread for lunch.</strong> / <strong>We've got some bread for lunch.</strong></div>
+
+    <p class="print-note" style="color:#047857; margin-top:24px;">✅ Cevap anahtarı sonu.</p>
+  </div>
+
+</div>
+</body>
+</html>

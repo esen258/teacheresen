@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3. Sınıf İngilizce — Theme 1: School Life</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.65;
+      color: #1a1a2e;
+      background: #f4f6fb;
+      padding: 24px;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    .page {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 32px 38px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    header { text-align: center; margin-bottom: 26px; }
+    header h1 { font-size: 1.85rem; color: #16213e; margin-bottom: 6px; }
+    header .subtitle { font-size: 1.05rem; color: #555; }
+    header .theme-badge {
+      display: inline-block; background: #e94560; color: #fff;
+      padding: 4px 16px; border-radius: 20px;
+      font-size: 0.85rem; font-weight: 600; margin-top: 10px;
+    }
+    h2 {
+      font-size: 1.3rem; color: #16213e;
+      border-bottom: 3px solid #e94560;
+      padding-bottom: 6px; margin: 28px 0 14px 0;
+    }
+    h3 { font-size: 1.08rem; color: #0f3460; margin: 18px 0 10px 0; }
+    h4 { font-size: 1rem; color: #333; margin: 14px 0 6px 0; }
+    p { margin-bottom: 10px; }
+    ul, ol { margin: 8px 0 14px 24px; }
+    li { margin-bottom: 5px; }
+    table {
+      width: 100%; border-collapse: collapse;
+      margin: 14px 0 20px 0; font-size: 0.95rem;
+    }
+    th, td { border: 1px solid #ccd; padding: 8px 12px; text-align: left; vertical-align: top; }
+    th { background: #16213e; color: #fff; font-weight: 600; }
+    tr:nth-child(even) { background: #f8f9fc; }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px; margin: 12px 0 18px 0;
+    }
+    .vocab-item {
+      background: #eef2ff; border-left: 4px solid #0f3460;
+      padding: 8px 12px; border-radius: 6px; font-size: 0.94rem;
+    }
+    .vocab-item strong { color: #0f3460; }
+    .grammar-box {
+      background: #fff8e7; border: 2px solid #f0c040;
+      border-radius: 10px; padding: 16px 20px; margin: 14px 0;
+    }
+    .grammar-box .example {
+      background: #fff; border-left: 4px solid #e94560;
+      padding: 7px 14px; margin: 7px 0;
+      font-style: italic; border-radius: 0 6px 6px 0;
+    }
+    .warning-box {
+      background: #fdecea; border: 2px solid #e94560;
+      border-radius: 10px; padding: 14px 18px; margin: 14px 0;
+    }
+    .warning-box strong { color: #b71c1c; }
+    .exercise { margin: 20px 0; }
+    .exercise .question { margin-bottom: 11px; padding-left: 4px; }
+    .checkbox {
+      display: inline-block; width: 15px; height: 15px;
+      border: 2px solid #0f3460; border-radius: 3px;
+      margin-right: 6px; vertical-align: middle;
+    }
+    .answer-section {
+      background: #e8f5e9; border: 2px solid #2e7d32;
+      border-radius: 12px; padding: 22px 26px; margin-top: 20px;
+    }
+    .answer-section h2 { border-bottom-color: #2e7d32; color: #1b5e20; }
+    .answer-section h3 { color: #2e7d32; }
+    .answer-section .answer-item { margin-bottom: 7px; }
+    .match-columns { display: flex; gap: 40px; flex-wrap: wrap; }
+    .match-columns > div { flex: 1; min-width: 150px; }
+    .print-note {
+      text-align: center; font-size: 0.85rem;
+      color: #888; margin-top: 12px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .page {
+        box-shadow: none; border-radius: 0;
+        padding: 14px 0; page-break-inside: avoid;
+      }
+      .theme-badge {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ==================== SAYFA 1: KONU ANLATIMI ==================== -->
+  <div class="page">
+    <header>
+      <h1>Theme 1: School Life</h1>
+      <p class="subtitle">3. Sınıf İngilizce — Detaylı Konu Anlatımı</p>
+      <span class="theme-badge">Okul Yaşamı</span>
+    </header>
+
+    <h2>🏫 1. Okuldaki Kişiler ve Yerler</h2>
+    <p>Okulumuzda birçok kişi çalışır ve birçok farklı oda bulunur. Bu kişilerin ve yerlerin İngilizce isimlerini öğrenelim.</p>
+
+    <h3>👩‍🏫 Okuldaki Kişiler (People at School)</h3>
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>classmate</strong> — sınıf arkadaşı</div>
+      <div class="vocab-item"><strong>teacher</strong> — öğretmen</div>
+      <div class="vocab-item"><strong>librarian</strong> — kütüphaneci</div>
+      <div class="vocab-item"><strong>school nurse</strong> — okul hemşiresi</div>
+      <div class="vocab-item"><strong>caretaker</strong> — okul hademesi</div>
+      <div class="vocab-item"><strong>principal</strong> — okul müdürü</div>
+    </div>
+
+    <h3>🚪 Okuldaki Yerler (Places at School)</h3>
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>library</strong> — kütüphane</div>
+      <div class="vocab-item"><strong>art room</strong> — resim/sanat odası</div>
+      <div class="vocab-item"><strong>music room</strong> — müzik odası</div>
+      <div class="vocab-item"><strong>meeting room</strong> — toplantı odası</div>
+      <div class="vocab-item"><strong>classroom</strong> — sınıf</div>
+      <div class="vocab-item"><strong>corridor</strong> — koridor</div>
+      <div class="vocab-item"><strong>garden</strong> — bahçe</div>
+      <div class="vocab-item"><strong>canteen</strong> — kantin</div>
+    </div>
+
+    <h2>🗓️ 2. Aylar ve Doğum Günü</h2>
+    <p>Yılın 12 ayını İngilizce olarak öğrenelim. Doğum günümüzü ve yaşımızı söylemek için bu ayları kullanırız.</p>
+
+    <h3>📅 Yılın Ayları (Months of the Year)</h3>
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>January</strong> — Ocak</div>
+      <div class="vocab-item"><strong>February</strong> — Şubat</div>
+      <div class="vocab-item"><strong>March</strong> — Mart</div>
+      <div class="vocab-item"><strong>April</strong> — Nisan</div>
+      <div class="vocab-item"><strong>May</strong> — Mayıs</div>
+      <div class="vocab-item"><strong>June</strong> — Haziran</div>
+      <div class="vocab-item"><strong>July</strong> — Temmuz</div>
+      <div class="vocab-item"><strong>August</strong> — Ağustos</div>
+      <div class="vocab-item"><strong>September</strong> — Eylül</div>
+      <div class="vocab-item"><strong>October</strong> — Ekim</div>
+      <div class="vocab-item"><strong>November</strong> — Kasım</div>
+      <div class="vocab-item"><strong>December</strong> — Aralık</div>
+    </div>
+
+    <h3>🎂 Doğum Günü Kelimeleri (Birthday Words)</h3>
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>birthday</strong> — doğum günü</div>
+      <div class="vocab-item"><strong>birthday party</strong> — doğum günü partisi</div>
+      <div class="vocab-item"><strong>candle</strong> — mum</div>
+      <div class="vocab-item"><strong>cake</strong> — pasta</div>
+      <div class="vocab-item"><strong>balloon</strong> — balon</div>
+      <div class="vocab-item"><strong>gift / present</strong> — hediye</div>
+      <div class="vocab-item"><strong>to prepare</strong> — hazırlamak</div>
+      <div class="vocab-item"><strong>to decorate</strong> — süslemek</div>
+      <div class="vocab-item"><strong>to bring</strong> — getirmek</div>
+    </div>
+
+    <h2>❓ 3. Soru Kalıpları</h2>
+    <p>Okulda ve günlük hayatta sıkça kullandığımız soru kelimelerini ve cümle kalıplarını öğrenelim.</p>
+
+    <table>
+      <thead>
+        <tr><th>Soru Kelimesi</th><th>Anlamı</th><th>Örnek Soru</th><th>Örnek Cevap</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Who</strong></td><td>Kim</td><td>Who is this?</td><td>This is Mr. Blue.</td></tr>
+        <tr><td><strong>Where</strong></td><td>Nerede</td><td>Where is Daphne?</td><td>She is in the library.</td></tr>
+        <tr><td><strong>What</strong></td><td>Ne / Hangi</td><td>What month is it now?</td><td>It is September.</td></tr>
+        <tr><td><strong>How old</strong></td><td>Kaç yaşında</td><td>How old are you?</td><td>I'm 8 years old.</td></tr>
+        <tr><td><strong>When</strong></td><td>Ne zaman</td><td>When is your birthday?</td><td>It's in July.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grammar-box">
+      <h4>💡 Örnek Cümleler</h4>
+      <div class="example"><strong>Who's this?</strong> — This is Mr. Blue. <br><small>(Bu kim? — Bu Bay Blue.)</small></div>
+      <div class="example"><strong>Where is Daphne?</strong> — She's in the library. <br><small>(Daphne nerede? — O kütüphanede.)</small></div>
+      <div class="example"><strong>How old are you?</strong> — I'm 8 years old. <br><small>(Kaç yaşındasın? — 8 yaşındayım.)</small></div>
+    </div>
+
+    <h2>📖 4. There is / There are</h2>
+    <p>Bir yerde bir şeyin var olup olmadığını söylemek için <strong>There is</strong> (tekil) ve <strong>There are</strong> (çoğul) kalıplarını kullanırız.</p>
+
+    <div class="grammar-box">
+      <h4>✅ Olumlu Cümleler</h4>
+      <div class="example">There <strong>is</strong> a nurse at school. <br><small>(Okulda bir hemşire var.)</small></div>
+      <div class="example">There <strong>are</strong> two caretakers at school. <br><small>(Okulda iki hademe var.)</small></div>
+
+      <h4 style="margin-top:14px;">❌ Olumsuz Cümleler</h4>
+      <div class="example">There <strong>isn't</strong> a music room in the school. <br><small>(Okulda müzik odası yok.)</small></div>
+      <div class="example">There <strong>aren't</strong> any caretakers at school. <br><small>(Okulda hiç hademe yok.)</small></div>
+
+      <h4 style="margin-top:14px;">❓ Soru Cümleleri ve Kısa Cevaplar</h4>
+      <div class="example"><strong>Is there</strong> a nurse at school? <br><small>(Okulda hemşire var mı?)</small></div>
+      <div class="example">✅ <strong>Yes, there is.</strong> / ❌ <strong>No, there isn't.</strong></div>
+      <div class="example"><strong>Are there</strong> two caretakers at school? <br><small>(Okulda iki hademe var mı?)</small></div>
+      <div class="example">✅ <strong>Yes, there are.</strong> / ❌ <strong>No, there aren't.</strong></div>
+    </div>
+
+    <div class="warning-box">
+      <strong>⚠️ Dikkat:</strong> "How many" (Kaç tane) sorusuyla sorulduğunda cevap sayı ile verilir.<br>
+      ❓ <em>How many caretakers are there at school?</em><br>
+      ✅ <em>There are two caretakers at school.</em>
+    </div>
+
+    <h2>🚦 5. Kurallar: Must / Mustn't</h2>
+    <p>Okulda uymamız gereken kuralları anlatmak için <strong>must</strong> (yapmalıyız) ve <strong>mustn't</strong> (yapmamalıyız/yasak) kullanırız.</p>
+
+    <div class="grammar-box">
+      <h4>✅ Must (Yapmalıyız — Zorunluluk)</h4>
+      <div class="example">You <strong>must</strong> follow the rules at school. <br><small>(Okulda kurallara uymalısın.)</small></div>
+      <div class="example">You <strong>must</strong> be quiet in the library. <br><small>(Kütüphanede sessiz olmalısın.)</small></div>
+
+      <h4 style="margin-top:14px;">❌ Mustn't (Yapmamalıyız — Yasak)</h4>
+      <div class="example">You <strong>mustn't</strong> run in the corridor. <br><small>(Koridorda koşmamalısın.)</small></div>
+      <div class="example">You <strong>mustn't</strong> eat in the classroom. <br><small>(Sınıfta yemek yememelisin.)</small></div>
+    </div>
+
+    <h2>👤 6. Kişi Zamirleri ve İşaret Zamirleri</h2>
+    <p>Cümlelerde kişileri ve nesneleri belirtmek için zamirler kullanırız.</p>
+
+    <table>
+      <thead>
+        <tr><th>Kişi Zamiri</th><th>Anlamı</th><th>Örnek</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>I</strong></td><td>Ben</td><td>I am a student.</td></tr>
+        <tr><td><strong>you</strong></td><td>Sen / Siz</td><td>You are my classmate.</td></tr>
+        <tr><td><strong>he</strong></td><td>O (erkek)</td><td>He is Mr. Blue.</td></tr>
+        <tr><td><strong>she</strong></td><td>O (kadın)</td><td>She is Miss Blue.</td></tr>
+        <tr><td><strong>it</strong></td><td>O (cansız/nesne)</td><td>It is a cat.</td></tr>
+        <tr><td><strong>we</strong></td><td>Biz</td><td>We are classmates.</td></tr>
+        <tr><td><strong>they</strong></td><td>Onlar</td><td>They are caretakers.</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>👉 İşaret Zamirleri:</strong> Yakınımızdaki şeyler için <strong>this</strong> (bu), uzaktaki şeyler için <strong>that</strong> (şu/o) kullanırız.</p>
+    <div class="grammar-box">
+      <div class="example"><strong>This</strong> is a cat. <br><small>(Bu bir kedidir — yakında.)</small></div>
+      <div class="example"><strong>That</strong> is a book. <br><small>(Şu bir kitaptır — uzakta.)</small></div>
+    </div>
+
+    <h2>📍 7. Yer Edatları: In / On / At</h2>
+    <p>Bir şeyin nerede olduğunu anlatmak için yer edatlarını kullanırız.</p>
+    <table>
+      <thead>
+        <tr><th>Edat</th><th>Kullanımı</th><th>Örnek</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>in</strong></td><td>İçinde / kapalı alanda</td><td>in the library, in the classroom, in July</td></tr>
+        <tr><td><strong>on</strong></td><td>Üzerinde / yüzeyde</td><td>on the table, on the wall</td></tr>
+        <tr><td><strong>at</strong></td><td>Belirli bir noktada / okulda / saatte</td><td>at school, at 9 o'clock</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grammar-box">
+      <h4>💡 Örnek Cümleler</h4>
+      <div class="example">The book is <strong>on</strong> the table. <br><small>(Kitap masanın üzerinde.)</small></div>
+      <div class="example">Daphne is <strong>in</strong> the library. <br><small>(Daphne kütüphanenin içinde.)</small></div>
+      <div class="example">I am <strong>at</strong> school. <br><small>(Ben okuldayım.)</small></div>
+    </div>
+
+    <h2>📝 8. Ünite Özeti</h2>
+    <div class="grammar-box" style="background:#e8f5e9; border-color:#2e7d32;">
+      <ul style="margin-bottom:0;">
+        <li><strong>Okul kişileri:</strong> teacher, classmate, librarian, school nurse, caretaker.</li>
+        <li><strong>Okul yerleri:</strong> library, art room, music room, meeting room, classroom, corridor.</li>
+        <li><strong>Aylar:</strong> January, February, March, April, May, June, July, August, September, October, November, December.</li>
+        <li><strong>Doğum günü:</strong> birthday party, candle, cake, decorate, prepare, bring.</li>
+        <li><strong>There is / There are:</strong> Tekil ve çoğul var-yok cümleleri.</li>
+        <li><strong>Must / Mustn't:</strong> Zorunluluk ve yasak kuralları.</li>
+        <li><strong>Soru kelimeleri:</strong> Who, Where, What, When, How old, How many.</li>
+        <li><strong>Zamirler ve Edatlar:</strong> I, you, he, she, it, we, they; in, on, at; this, that.</li>
+      </ul>
+    </div>
+
+    <p class="print-note">✏️ Bu sayfa detaylı konu anlatımıdır. Çalışma kağıdı bir sonraki sayfadadır.</p>
+  </div>
+
+  <!-- ==================== SAYFA 2: ÇALIŞMA KAĞIDI ==================== -->
+  <div class="page">
+    <header>
+      <h1>Theme 1: School Life</h1>
+      <p class="subtitle">Çalışma Kağıdı (Worksheet)</p>
+      <span class="theme-badge">Ad — Soyad: ______________________</span>
+    </header>
+
+    <div class="exercise">
+      <h3>Alıştırma 1 — Eşleştirme (Matching)</h3>
+      <p>İngilizce kelimeleri Türkçe karşılıklarıyla eşleştiriniz.</p>
+      <div class="match-columns">
+        <div>
+          <ol>
+            <li>librarian ____</li>
+            <li>caretaker ____</li>
+            <li>art room ____</li>
+            <li>candle ____</li>
+            <li>corridor ____</li>
+          </ol>
+        </div>
+        <div>
+          <ol style="list-style-type: upper-alpha;">
+            <li>mum</li>
+            <li>kütüphaneci</li>
+            <li>koridor</li>
+            <li>hademe</li>
+            <li>resim odası</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 2 — Ayları Sıralama</h3>
+      <p>Aşağıdaki ayları doğru sıraya göre numaralandırınız (1–5).</p>
+      <div class="question">____ March &nbsp;&nbsp;&nbsp; ____ January &nbsp;&nbsp;&nbsp; ____ May &nbsp;&nbsp;&nbsp; ____ February &nbsp;&nbsp;&nbsp; ____ April</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 3 — Boşluk Doldurma (There is / There are)</h3>
+      <p>Boşlukları <strong>is</strong> veya <strong>are</strong> ile doldurunuz.</p>
+      <div class="question">1. There ______ a librarian in the library.</div>
+      <div class="question">2. There ______ two caretakers at school.</div>
+      <div class="question">3. There ______ a music room in my school.</div>
+      <div class="question">4. There ______ three candles on the cake.</div>
+      <div class="question">5. There ______ an art room next to the classroom.</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 4 — Must / Mustn't</h3>
+      <p>Okul kurallarına göre boşlukları <strong>must</strong> veya <strong>mustn't</strong> ile doldurunuz.</p>
+      <div class="question">1. You ______ follow the rules at school. (Zorunlu)</div>
+      <div class="question">2. You ______ run in the corridor. (Yasak)</div>
+      <div class="question">3. You ______ be quiet in the library. (Zorunlu)</div>
+      <div class="question">4. You ______ eat in the classroom. (Yasak)</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 5 — Soru Kelimeleri</h3>
+      <p>Boşlukları uygun soru kelimeleriyle doldurunuz: <em>Who, Where, What, When, How old</em></p>
+      <div class="question">1. ______ is Daphne? — She is in the library.</div>
+      <div class="question">2. ______ is this? — This is Mr. Blue.</div>
+      <div class="question">3. ______ are you? — I'm 8 years old.</div>
+      <div class="question">4. ______ is your birthday? — It's in July.</div>
+      <div class="question">5. ______ month is it now? — It's September.</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 6 — Kısa Cevaplar</h3>
+      <p>Sorulara uygun kısa cevapları işaretleyiniz (✓).</p>
+      <div class="question">
+        <strong>1. Is there a nurse at school?</strong> (Evet varsayın.)<br>
+        <span class="checkbox"></span> Yes, there is. &nbsp;&nbsp; <span class="checkbox"></span> No, there isn't.
+      </div>
+      <div class="question">
+        <strong>2. Are there two caretakers at school?</strong> (Hayır varsayın.)<br>
+        <span class="checkbox"></span> Yes, there are. &nbsp;&nbsp; <span class="checkbox"></span> No, there aren't.
+      </div>
+      <div class="question">
+        <strong>3. Is there a music room?</strong> (Evet varsayın.)<br>
+        <span class="checkbox"></span> Yes, there is. &nbsp;&nbsp; <span class="checkbox"></span> No, there isn't.
+      </div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 7 — Yer Edatları (in / on / at)</h3>
+      <p>Cümleleri uygun edatla tamamlayınız.</p>
+      <div class="question">1. The book is ______ the table.</div>
+      <div class="question">2. Daphne is ______ the library.</div>
+      <div class="question">3. I am ______ school.</div>
+      <div class="question">4. The picture is ______ the wall.</div>
+    </div>
+
+    <p class="print-note">✏️ Çalışma kağıdı bitti. Cevap anahtarı bir sonraki sayfadadır.</p>
+  </div>
+
+  <!-- ==================== SAYFA 3: CEVAP ANAHTARI ==================== -->
+  <div class="page answer-section">
+    <header>
+      <h1 style="color:#1b5e20;">Cevap Anahtarı</h1>
+      <p class="subtitle">Theme 1: School Life — Çalışma Kağıdı</p>
+    </header>
+
+    <h3>Alıştırma 1 — Eşleştirme</h3>
+    <div class="answer-item">1. librarian → <strong>B</strong> (kütüphaneci)</div>
+    <div class="answer-item">2. caretaker → <strong>D</strong> (hademe)</div>
+    <div class="answer-item">3. art room → <strong>E</strong> (resim odası)</div>
+    <div class="answer-item">4. candle → <strong>A</strong> (mum)</div>
+    <div class="answer-item">5. corridor → <strong>C</strong> (koridor)</div>
+
+    <h3>Alıştırma 2 — Ayları Sıralama</h3>
+    <div class="answer-item">January = <strong>1</strong></div>
+    <div class="answer-item">February = <strong>2</strong></div>
+    <div class="answer-item">March = <strong>3</strong></div>
+    <div class="answer-item">April = <strong>4</strong></div>
+    <div class="answer-item">May = <strong>5</strong></div>
+
+    <h3>Alıştırma 3 — There is / There are</h3>
+    <div class="answer-item">1. There <strong>is</strong> a librarian in the library. (Tekil)</div>
+    <div class="answer-item">2. There <strong>are</strong> two caretakers at school. (Çoğul)</div>
+    <div class="answer-item">3. There <strong>is</strong> a music room in my school. (Tekil)</div>
+    <div class="answer-item">4. There <strong>are</strong> three candles on the cake. (Çoğul)</div>
+    <div class="answer-item">5. There <strong>is</strong> an art room next to the classroom. (Tekil)</div>
+
+    <h3>Alıştırma 4 — Must / Mustn't</h3>
+    <div class="answer-item">1. You <strong>must</strong> follow the rules at school.</div>
+    <div class="answer-item">2. You <strong>mustn't</strong> run in the corridor.</div>
+    <div class="answer-item">3. You <strong>must</strong> be quiet in the library.</div>
+    <div class="answer-item">4. You <strong>mustn't</strong> eat in the classroom.</div>
+
+    <h3>Alıştırma 5 — Soru Kelimeleri</h3>
+    <div class="answer-item">1. <strong>Where</strong> is Daphne? — She is in the library.</div>
+    <div class="answer-item">2. <strong>Who</strong> is this? — This is Mr. Blue.</div>
+    <div class="answer-item">3. <strong>How old</strong> are you? — I'm 8 years old.</div>
+    <div class="answer-item">4. <strong>When</strong> is your birthday? — It's in July.</div>
+    <div class="answer-item">5. <strong>What</strong> month is it now? — It's September.</div>
+
+    <h3>Alıştırma 6 — Kısa Cevaplar</h3>
+    <div class="answer-item">1. <strong>Yes, there is.</strong> işaretlenmeli.</div>
+    <div class="answer-item">2. <strong>No, there aren't.</strong> işaretlenmeli.</div>
+    <div class="answer-item">3. <strong>Yes, there is.</strong> işaretlenmeli.</div>
+
+    <h3>Alıştırma 7 — Yer Edatları</h3>
+    <div class="answer-item">1. The book is <strong>on</strong> the table.</div>
+    <div class="answer-item">2. Daphne is <strong>in</strong> the library.</div>
+    <div class="answer-item">3. I am <strong>at</strong> school.</div>
+    <div class="answer-item">4. The picture is <strong>on</strong> the wall.</div>
+
+    <p class="print-note" style="color:#2e7d32; margin-top:24px;">✅ Cevap anahtarı sonu.</p>
+  </div>
+
+</div>
+</body>
+</html>

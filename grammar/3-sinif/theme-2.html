@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3. Sınıf İngilizce — Theme 2: Classroom Life</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.65;
+      color: #1f2937;
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 100%);
+      padding: 24px;
+      min-height: 100vh;
+    }
+    .container { max-width: 940px; margin: 0 auto; }
+
+    .page {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 34px 40px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.10);
+      border-top: 7px solid #0ea5e9;
+    }
+    .page.worksheet { border-top-color: #f59e0b; }
+    .page.answers { border-top-color: #10b981; background: #f0fdf4; }
+
+    header { text-align: center; margin-bottom: 28px; }
+    header h1 {
+      font-size: 2rem;
+      background: linear-gradient(90deg, #0284c7, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+    .page.worksheet header h1 {
+      background: linear-gradient(90deg, #d97706, #dc2626);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .page.answers header h1 {
+      background: linear-gradient(90deg, #059669, #0d9488);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    header .subtitle { font-size: 1.08rem; color: #475569; font-weight: 500; }
+    header .theme-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #0284c7, #7c3aed);
+      color: #fff;
+      padding: 6px 20px;
+      border-radius: 30px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-top: 12px;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+    }
+    .page.worksheet .theme-badge {
+      background: linear-gradient(90deg, #d97706, #dc2626);
+      box-shadow: 0 4px 10px rgba(217, 119, 6, 0.25);
+    }
+
+    h2 {
+      font-size: 1.32rem;
+      color: #0f172a;
+      border-left: 6px solid #0ea5e9;
+      background: #f0f9ff;
+      padding: 8px 14px;
+      border-radius: 0 10px 10px 0;
+      margin: 28px 0 14px 0;
+    }
+    .page.worksheet h2 { border-left-color: #f59e0b; background: #fffbeb; }
+    .page.answers h2 { border-left-color: #10b981; background: #ecfdf5; }
+
+    h3 {
+      font-size: 1.1rem;
+      color: #0369a1;
+      margin: 18px 0 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .page.worksheet h3 { color: #b45309; }
+    .page.answers h3 { color: #047857; }
+
+    p { margin-bottom: 10px; }
+    ul, ol { margin: 8px 0 14px 24px; }
+    li { margin-bottom: 5px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px 0;
+      font-size: 0.95rem;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td { border: 1px solid #cbd5e1; padding: 9px 12px; text-align: left; vertical-align: top; }
+    th { background: #0369a1; color: #fff; font-weight: 600; }
+    tr:nth-child(even) { background: #f8fafc; }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 10px;
+      margin: 12px 0 18px 0;
+    }
+    .vocab-item {
+      background: #eff6ff;
+      border-left: 4px solid #3b82f6;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      transition: transform 0.15s ease;
+    }
+    .vocab-item strong { color: #1d4ed8; }
+    .vocab-item:nth-child(3n+2) { background: #fef3c7; border-left-color: #f59e0b; }
+    .vocab-item:nth-child(3n+2) strong { color: #b45309; }
+    .vocab-item:nth-child(3n+3) { background: #fce7f3; border-left-color: #ec4899; }
+    .vocab-item:nth-child(3n+3) strong { color: #be185d; }
+
+    .grammar-box {
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 14px 0;
+    }
+    .grammar-box .example {
+      background: #fff;
+      border-left: 4px solid #f97316;
+      padding: 7px 14px;
+      margin: 7px 0;
+      font-style: italic;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .warning-box {
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 14px 0;
+    }
+    .warning-box strong { color: #b91c1c; }
+
+    .tip-box {
+      background: #ecfeff;
+      border: 2px solid #22d3ee;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 14px 0;
+    }
+
+    .exercise { margin: 22px 0; }
+    .exercise .question { margin-bottom: 11px; padding-left: 4px; }
+    .checkbox {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border: 2px solid #1e40af;
+      border-radius: 4px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .match-columns { display: flex; gap: 40px; flex-wrap: wrap; }
+    .match-columns > div { flex: 1; min-width: 150px; }
+
+    .answer-section { background: #f0fdf4; }
+    .answer-section .answer-item { margin-bottom: 7px; }
+
+    .print-note {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: 14px;
+      font-style: italic;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .page { box-shadow: none; border-radius: 0; padding: 14px 0; page-break-inside: avoid; }
+      .theme-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ==================== SAYFA 1: KONU ANLATIMI ==================== -->
+  <div class="page">
+    <header>
+      <h1>Theme 2: Classroom Life</h1>
+      <p class="subtitle">3. Sınıf İngilizce — Detaylı Konu Anlatımı</p>
+      <span class="theme-badge">Sınıf Yaşamı</span>
+    </header>
+
+    <h2>🏫 1. Sınıf Eşyaları, Mobilyalar ve Cihazlar</h2>
+    <p>Sınıfımızda bulunan eşyaları, mobilyaları ve teknolojik cihazları İngilizce olarak öğrenelim.</p>
+
+    <h3>✏️ Sınıf Eşyaları (Classroom Objects)</h3>
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>a card</strong> — kart</div>
+      <div class="vocab-item"><strong>a pencil</strong> — kurşun kalem</div>
+      <div class="vocab-item"><strong>a duster</strong> — tahta silgisi</div>
+      <div class="vocab-item"><strong>a ruler</strong> — cetvel</div>
+      <div class="vocab-item"><strong>a pen</strong> — tükenmez kalem</div>
+      <div class="vocab-item"><strong>a book</strong> — kitap</div>
+      <div class="vocab-item"><strong>a notebook</strong> — defter</div>
+      <div class="vocab-item"><strong>a rubber / eraser</strong> — silgi</div>
+    </div>
+
+    <h3>🪑 Sınıf Mobilyaları ve Özellikleri (Classroom Furniture &amp; Features)</h3>
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>a teacher's desk</strong> — öğretmen masası</div>
+      <div class="vocab-item"><strong>a bookshelf</strong> — kitaplık</div>
+      <div class="vocab-item"><strong>a desk</strong> — sıra / masa</div>
+      <div class="vocab-item"><strong>a chair</strong> — sandalye</div>
+      <div class="vocab-item"><strong>a board</strong> — tahta</div>
+      <div class="vocab-item"><strong>lights</strong> — ışıklar</div>
+    </div>
+
+    <h3>💻 Sınıf Cihazları (Classroom Devices)</h3>
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>a keyboard</strong> — klavye</div>
+      <div class="vocab-item"><strong>a computer</strong> — bilgisayar</div>
+      <div class="vocab-item"><strong>a projector</strong> — projeksiyon</div>
+      <div class="vocab-item"><strong>a smart board</strong> — akıllı tahta</div>
+    </div>
+
+    <h2>📚 2. Okul Dersleri (School Subjects)</h2>
+    <p>Sınıfta işlediğimiz derslerin İngilizce isimlerini öğrenelim.</p>
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>Maths</strong> — Matematik</div>
+      <div class="vocab-item"><strong>Life Study</strong> — Hayat Bilgisi</div>
+      <div class="vocab-item"><strong>English</strong> — İngilizce</div>
+      <div class="vocab-item"><strong>Turkish</strong> — Türkçe</div>
+      <div class="vocab-item"><strong>Art</strong> — Resim / Görsel Sanatlar</div>
+      <div class="vocab-item"><strong>Music</strong> — Müzik</div>
+      <div class="vocab-item"><strong>Science</strong> — Fen Bilimleri</div>
+      <div class="vocab-item"><strong>P.E.</strong> — Beden Eğitimi</div>
+    </div>
+
+    <h2>⏰ 3. Saat Sorma ve Zaman İfadeleri</h2>
+    <p>Saatin kaç olduğunu sormak için <strong>What time is it?</strong> kalıbını kullanırız.</p>
+
+    <div class="grammar-box">
+      <h4>✅ Saat Sorma ve Cevaplama</h4>
+      <div class="example"><strong>What time is it?</strong> — It's five o'clock. <br><small>(Saat kaç? — Saat beş.)</small></div>
+      <div class="example"><strong>What time is it?</strong> — It's nine o'clock. <br><small>(Saat kaç? — Saat dokuz.)</small></div>
+    </div>
+
+    <h3>📌 Zaman İfadeleri (Time Expressions)</h3>
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>today</strong> — bugün</div>
+      <div class="vocab-item"><strong>now</strong> — şimdi</div>
+    </div>
+
+    <h2>🌤️ 4. Hava Durumu (Weather)</h2>
+    <p>Hava durumunu sormak için <strong>How's the weather today/now?</strong> sorusunu kullanırız.</p>
+
+    <div class="grammar-box">
+      <h4>✅ Hava Durumu Soruları ve Cevapları</h4>
+      <div class="example"><strong>How's the weather today?</strong> — It's sunny. <br><small>(Bugün hava nasıl? — Güneşli.)</small></div>
+      <div class="example"><strong>How's the weather now?</strong> — It's raining today. / It's rainy today. <br><small>(Şimdi hava nasıl? — Bugün yağmurlu.)</small></div>
+    </div>
+
+    <h3>🌈 Hava Durumu Kelimeleri</h3>
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>sunny</strong> — güneşli</div>
+      <div class="vocab-item"><strong>rainy / raining</strong> — yağmurlu / yağıyor</div>
+      <div class="vocab-item"><strong>cloudy</strong> — bulutlu</div>
+      <div class="vocab-item"><strong>windy</strong> — rüzgarlı</div>
+      <div class="vocab-item"><strong>snowy</strong> — karlı</div>
+    </div>
+
+    <h2>🔢 5. Sayılar (20–50) ve Alfabe</h2>
+    <p>20'den 50'ye kadar olan sayıları ve İngilizce alfabeyi öğrenelim.</p>
+
+    <table>
+      <thead>
+        <tr><th>Sayı</th><th>İngilizcesi</th><th>Sayı</th><th>İngilizcesi</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>20</td><td><strong>twenty</strong></td><td>30</td><td><strong>thirty</strong></td></tr>
+        <tr><td>21</td><td><strong>twenty-one</strong></td><td>40</td><td><strong>forty</strong></td></tr>
+        <tr><td>22</td><td><strong>twenty-two</strong></td><td>50</td><td><strong>fifty</strong></td></tr>
+        <tr><td>25</td><td><strong>twenty-five</strong></td><td>35</td><td><strong>thirty-five</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="tip-box">
+      <strong>🎵 Alfabe Şarkısı (The Alphabet Song):</strong> A, B, C, D, E, F, G... Harfleri şarkıyla tekrar ederek daha kolay öğrenebiliriz!
+    </div>
+
+    <h2>📖 6. Dil Bilgisi: Çoğul İsimler (Countable Nouns)</h2>
+    <p>Sayılabilen isimlerin birden fazlasını söylemek için sonlarına <strong>-s</strong> veya <strong>-es</strong> ekleriz.</p>
+
+    <div class="grammar-box">
+      <h4>✅ Tekil → Çoğul</h4>
+      <div class="example">a ruler → <strong>rulers</strong> <br><small>(cetvel → cetveller)</small></div>
+      <div class="example">a pencil → <strong>pencils</strong> <br><small>(kalem → kalemler)</small></div>
+      <div class="example">a book → <strong>books</strong> <br><small>(kitap → kitaplar)</small></div>
+    </div>
+
+    <h2>📖 7. There is / There are &amp; How many...?</h2>
+    <p>Bir yerde kaç tane eşya olduğunu sormak için <strong>How many...?</strong> kalıbını kullanırız. Sayılabilen isimlerle birlikte kullanılır.</p>
+
+    <div class="grammar-box">
+      <h4>✅ Soru ve Cevap Kalıpları</h4>
+      <div class="example"><strong>Is there</strong> a Maths lesson on Monday? <br><small>(Pazartesi Matematik dersi var mı?)</small></div>
+      <div class="example">✅ <strong>Yes, there is.</strong> / ❌ <strong>No, there isn't.</strong></div>
+      <div class="example"><strong>How many rulers are there on the table?</strong> <br><small>(Masada kaç tane cetvel var?)</small></div>
+      <div class="example"><strong>There are two rulers on the table.</strong> <br><small>(Masada iki cetvel var.)</small></div>
+    </div>
+
+    <h2>🎒 8. Have got / Has got (Sahiplik)</h2>
+    <p>Bir şeye sahip olduğumuzu söylemek için <strong>have got</strong> (I, you, we, they) ve <strong>has got</strong> (he, she, it) kullanırız.</p>
+
+    <div class="grammar-box">
+      <h4>✅ Olumlu Cümleler</h4>
+      <div class="example">I <strong>have got</strong> two pencils. <br><small>(İki kalemim var.)</small></div>
+      <div class="example">She <strong>has got</strong> a ruler. <br><small>(Onun bir cetveli var.)</small></div>
+
+      <h4 style="margin-top:14px;">❓ Soru Cümleleri</h4>
+      <div class="example"><strong>How many pencils have you got?</strong> <br><small>(Kaç tane kalemin var?)</small></div>
+      <div class="example">I <strong>have got</strong> two pencils. <br><small>(İki kalemim var.)</small></div>
+    </div>
+
+    <div class="warning-box">
+      <strong>⚠️ Dikkat:</strong> "Have got / Has got" yalnızca <strong>sayılabilen isimlerle</strong> ve sayı belirterek kullanılır.<br>
+      ❌ <em>I have got water.</em> → Yanlış (su sayılamaz).<br>
+      ✅ <strong>I have got two pencils.</strong> → Doğru.
+    </div>
+
+    <h2>👤 9. İyelik Sıfatları (Possessive Adjectives)</h2>
+    <p>Bir şeyin kime ait olduğunu belirtmek için iyelik sıfatlarını kullanırız.</p>
+
+    <table>
+      <thead>
+        <tr><th>İyelik Sıfatı</th><th>Anlamı</th><th>Örnek</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>my</strong></td><td>benim</td><td>my pencil</td></tr>
+        <tr><td><strong>your</strong></td><td>senin / sizin</td><td>your ruler</td></tr>
+        <tr><td><strong>his</strong></td><td>onun (erkek)</td><td>his book</td></tr>
+        <tr><td><strong>her</strong></td><td>onun (kadın)</td><td>her duster</td></tr>
+        <tr><td><strong>its</strong></td><td>onun (cansız/hayvan)</td><td>its colour</td></tr>
+        <tr><td><strong>our</strong></td><td>bizim</td><td>our classroom</td></tr>
+        <tr><td><strong>their</strong></td><td>onların</td><td>their books</td></tr>
+      </tbody>
+    </table>
+
+    <h2>📝 10. Ünite Özeti</h2>
+    <div class="grammar-box" style="background:#ecfdf5; border-color:#34d399;">
+      <ul style="margin-bottom:0;">
+        <li><strong>Sınıf eşyaları:</strong> card, pencil, duster, ruler, pen, keyboard.</li>
+        <li><strong>Sınıf mobilyaları:</strong> teacher's desk, bookshelf, lights.</li>
+        <li><strong>Dersler:</strong> Maths, Life Study, English, Turkish, Art, Music, Science.</li>
+        <li><strong>Saat:</strong> What time is it? — It's five o'clock.</li>
+        <li><strong>Hava durumu:</strong> How's the weather? — It's sunny / rainy.</li>
+        <li><strong>Sayılar:</strong> twenty, thirty, forty, fifty.</li>
+        <li><strong>Çoğul:</strong> a ruler → rulers.</li>
+        <li><strong>There is / There are, How many...?</strong></li>
+        <li><strong>Have got / Has got:</strong> I have got two pencils. She has got a ruler.</li>
+        <li><strong>İyelik sıfatları:</strong> my, your, his, her, its, our, their.</li>
+      </ul>
+    </div>
+
+    <p class="print-note">✏️ Bu sayfa detaylı konu anlatımıdır. Çalışma kağıdı bir sonraki sayfadadır.</p>
+  </div>
+
+  <!-- ==================== SAYFA 2: ÇALIŞMA KAĞIDI ==================== -->
+  <div class="page worksheet">
+    <header>
+      <h1>Theme 2: Classroom Life</h1>
+      <p class="subtitle">Çalışma Kağıdı (Worksheet)</p>
+      <span class="theme-badge">Ad — Soyad: ______________________</span>
+    </header>
+
+    <div class="exercise">
+      <h3>Alıştırma 1 — Eşleştirme (Matching)</h3>
+      <p>İngilizce kelimeleri Türkçe karşılıklarıyla eşleştiriniz.</p>
+      <div class="match-columns">
+        <div>
+          <ol>
+            <li>duster ____</li>
+            <li>bookshelf ____</li>
+            <li>ruler ____</li>
+            <li>keyboard ____</li>
+            <li>Life Study ____</li>
+          </ol>
+        </div>
+        <div>
+          <ol style="list-style-type: upper-alpha;">
+            <li>klavye</li>
+            <li>tahta silgisi</li>
+            <li>Hayat Bilgisi</li>
+            <li>kitaplık</li>
+            <li>cetvel</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 2 — Saat Kaç? (What time is it?)</h3>
+      <p>Verilen saatleri İngilizce yazınız.</p>
+      <div class="question">1. 05:00 → It's ____________________.</div>
+      <div class="question">2. 09:00 → It's ____________________.</div>
+      <div class="question">3. 12:00 → It's ____________________.</div>
+      <div class="question">4. 07:00 → It's ____________________.</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 3 — Hava Durumu (Weather)</h3>
+      <p>Boşlukları uygun kelimelerle doldurunuz: <em>sunny, rainy, cloudy, windy</em></p>
+      <div class="question">1. How's the weather today? — It's ______________. (Güneşli)</div>
+      <div class="question">2. How's the weather now? — It's ______________. (Yağmurlu)</div>
+      <div class="question">3. How's the weather today? — It's ______________. (Bulutlu)</div>
+      <div class="question">4. How's the weather now? — It's ______________. (Rüzgarlı)</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 4 — Çoğul Yapma (Plurals)</h3>
+      <p>Aşağıdaki tekil isimlerin çoğul hallerini yazınız.</p>
+      <div class="question">1. a ruler → ______________</div>
+      <div class="question">2. a pencil → ______________</div>
+      <div class="question">3. a book → ______________</div>
+      <div class="question">4. a pen → ______________</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 5 — There is / There are &amp; How many?</h3>
+      <p>Boşlukları <strong>is</strong> veya <strong>are</strong> ile doldurunuz.</p>
+      <div class="question">1. There ______ a Maths lesson on Monday.</div>
+      <div class="question">2. There ______ two rulers on the table.</div>
+      <div class="question">3. There ______ a teacher's desk in the classroom.</div>
+      <div class="question">4. There ______ three pencils in my bag.</div>
+      <div class="question">5. How many pencils ______ there on the desk?</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 6 — Have got / Has got</h3>
+      <p>Boşlukları <strong>have got</strong> veya <strong>has got</strong> ile doldurunuz.</p>
+      <div class="question">1. I ______ two pencils.</div>
+      <div class="question">2. She ______ a ruler.</div>
+      <div class="question">3. We ______ three books.</div>
+      <div class="question">4. He ______ a duster.</div>
+      <div class="question">5. They ______ four cards.</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 7 — İyelik Sıfatları (Possessive Adjectives)</h3>
+      <p>Boşlukları uygun iyelik sıfatlarıyla doldurunuz: <em>my, your, his, her, our, their</em></p>
+      <div class="question">1. This is ______ pencil. (Benim)</div>
+      <div class="question">2. Is this ______ ruler? (Senin)</div>
+      <div class="question">3. She has got a book. ______ book is red. (Onun - kadın)</div>
+      <div class="question">4. He has got a pen. ______ pen is blue. (Onun - erkek)</div>
+      <div class="question">5. ______ classroom is big. (Bizim)</div>
+      <div class="question">6. ______ books are on the desk. (Onların)</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 8 — Sayılar (Numbers 20–50)</h3>
+      <p>Sayıların İngilizce karşılıklarını yazınız.</p>
+      <div class="question">1. 20 → ______________</div>
+      <div class="question">2. 30 → ______________</div>
+      <div class="question">3. 40 → ______________</div>
+      <div class="question">4. 50 → ______________</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 9 — Kısa Cevaplar (Short Answers)</h3>
+      <p>Sorulara uygun kısa cevapları işaretleyiniz (✓).</p>
+      <div class="question">
+        <strong>1. Is there a Maths lesson on Monday?</strong> (Evet varsayın.)<br>
+        <span class="checkbox"></span> Yes, there is. &nbsp;&nbsp; <span class="checkbox"></span> No, there isn't.
+      </div>
+      <div class="question">
+        <strong>2. Are there two rulers on the table?</strong> (Evet varsayın.)<br>
+        <span class="checkbox"></span> Yes, there are. &nbsp;&nbsp; <span class="checkbox"></span> No, there aren't.
+      </div>
+      <div class="question">
+        <strong>3. Have you got a pencil?</strong> (Evet varsayın.)<br>
+        <span class="checkbox"></span> Yes, I have. &nbsp;&nbsp; <span class="checkbox"></span> No, I haven't.
+      </div>
+    </div>
+
+    <p class="print-note">✏️ Çalışma kağıdı bitti. Cevap anahtarı bir sonraki sayfadadır.</p>
+  </div>
+
+  <!-- ==================== SAYFA 3: CEVAP ANAHTARI ==================== -->
+  <div class="page answer-section">
+    <header>
+      <h1>Cevap Anahtarı</h1>
+      <p class="subtitle">Theme 2: Classroom Life — Çalışma Kağıdı</p>
+    </header>
+
+    <h3>Alıştırma 1 — Eşleştirme</h3>
+    <div class="answer-item">1. duster → <strong>B</strong> (tahta silgisi)</div>
+    <div class="answer-item">2. bookshelf → <strong>D</strong> (kitaplık)</div>
+    <div class="answer-item">3. ruler → <strong>E</strong> (cetvel)</div>
+    <div class="answer-item">4. keyboard → <strong>A</strong> (klavye)</div>
+    <div class="answer-item">5. Life Study → <strong>C</strong> (Hayat Bilgisi)</div>
+
+    <h3>Alıştırma 2 — Saat Kaç?</h3>
+    <div class="answer-item">1. It's <strong>five o'clock</strong>.</div>
+    <div class="answer-item">2. It's <strong>nine o'clock</strong>.</div>
+    <div class="answer-item">3. It's <strong>twelve o'clock</strong>.</div>
+    <div class="answer-item">4. It's <strong>seven o'clock</strong>.</div>
+
+    <h3>Alıştırma 3 — Hava Durumu</h3>
+    <div class="answer-item">1. It's <strong>sunny</strong>.</div>
+    <div class="answer-item">2. It's <strong>rainy</strong>.</div>
+    <div class="answer-item">3. It's <strong>cloudy</strong>.</div>
+    <div class="answer-item">4. It's <strong>windy</strong>.</div>
+
+    <h3>Alıştırma 4 — Çoğul Yapma</h3>
+    <div class="answer-item">1. a ruler → <strong>rulers</strong></div>
+    <div class="answer-item">2. a pencil → <strong>pencils</strong></div>
+    <div class="answer-item">3. a book → <strong>books</strong></div>
+    <div class="answer-item">4. a pen → <strong>pens</strong></div>
+
+    <h3>Alıştırma 5 — There is / There are</h3>
+    <div class="answer-item">1. There <strong>is</strong> a Maths lesson on Monday.</div>
+    <div class="answer-item">2. There <strong>are</strong> two rulers on the table.</div>
+    <div class="answer-item">3. There <strong>is</strong> a teacher's desk in the classroom.</div>
+    <div class="answer-item">4. There <strong>are</strong> three pencils in my bag.</div>
+    <div class="answer-item">5. How many pencils <strong>are</strong> there on the desk?</div>
+
+    <h3>Alıştırma 6 — Have got / Has got</h3>
+    <div class="answer-item">1. I <strong>have got</strong> two pencils.</div>
+    <div class="answer-item">2. She <strong>has got</strong> a ruler.</div>
+    <div class="answer-item">3. We <strong>have got</strong> three books.</div>
+    <div class="answer-item">4. He <strong>has got</strong> a duster.</div>
+    <div class="answer-item">5. They <strong>have got</strong> four cards.</div>
+
+    <h3>Alıştırma 7 — İyelik Sıfatları</h3>
+    <div class="answer-item">1. This is <strong>my</strong> pencil.</div>
+    <div class="answer-item">2. Is this <strong>your</strong> ruler?</div>
+    <div class="answer-item">3. She has got a book. <strong>Her</strong> book is red.</div>
+    <div class="answer-item">4. He has got a pen. <strong>His</strong> pen is blue.</div>
+    <div class="answer-item">5. <strong>Our</strong> classroom is big.</div>
+    <div class="answer-item">6. <strong>Their</strong> books are on the desk.</div>
+
+    <h3>Alıştırma 8 — Sayılar (20–50)</h3>
+    <div class="answer-item">1. 20 → <strong>twenty</strong></div>
+    <div class="answer-item">2. 30 → <strong>thirty</strong></div>
+    <div class="answer-item">3. 40 → <strong>forty</strong></div>
+    <div class="answer-item">4. 50 → <strong>fifty</strong></div>
+
+    <h3>Alıştırma 9 — Kısa Cevaplar</h3>
+    <div class="answer-item">1. <strong>Yes, there is.</strong> işaretlenmeli.</div>
+    <div class="answer-item">2. <strong>Yes, there are.</strong> işaretlenmeli.</div>
+    <div class="answer-item">3. <strong>Yes, I have.</strong> işaretlenmeli.</div>
+
+    <p class="print-note" style="color:#047857; margin-top:24px;">✅ Cevap anahtarı sonu.</p>
+  </div>
+
+</div>
+</body>
+</html>

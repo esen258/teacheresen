@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3. Sınıf İngilizce — Theme 3: Personal Life</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.65;
+      color: #1e1b4b;
+      background: linear-gradient(135deg, #fce7f3 0%, #ede9fe 50%, #e0f2fe 100%);
+      padding: 24px;
+      min-height: 100vh;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+
+    /* Üst Öğretmen Başlığı */
+    .teacher-banner {
+      background: linear-gradient(90deg, #db2777, #7c3aed, #2563eb);
+      color: #ffffff;
+      text-align: center;
+      padding: 14px 20px;
+      border-radius: 16px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.30);
+    }
+
+    .page {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 34px 40px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 28px rgba(30, 27, 75, 0.10);
+      border-top: 7px solid #8b5cf6;
+    }
+    .page.worksheet { border-top-color: #ec4899; }
+    .page.answers { border-top-color: #10b981; background: #f0fdf4; }
+
+    header { text-align: center; margin-bottom: 28px; }
+    header h1 {
+      font-size: 2rem;
+      background: linear-gradient(90deg, #7c3aed, #db2777);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+    .page.worksheet header h1 {
+      background: linear-gradient(90deg, #db2777, #ea580c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .page.answers header h1 {
+      background: linear-gradient(90deg, #059669, #0d9488);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    header .subtitle { font-size: 1.08rem; color: #475569; font-weight: 500; }
+    header .theme-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #7c3aed, #db2777);
+      color: #fff;
+      padding: 6px 20px;
+      border-radius: 30px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-top: 12px;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 10px rgba(124, 58, 237, 0.25);
+    }
+    .page.worksheet .theme-badge {
+      background: linear-gradient(90deg, #db2777, #ea580c);
+      box-shadow: 0 4px 10px rgba(219, 39, 119, 0.25);
+    }
+
+    h2 {
+      font-size: 1.32rem;
+      color: #1e1b4b;
+      border-left: 6px solid #8b5cf6;
+      background: #f5f3ff;
+      padding: 8px 14px;
+      border-radius: 0 10px 10px 0;
+      margin: 28px 0 14px 0;
+    }
+    .page.worksheet h2 { border-left-color: #ec4899; background: #fdf2f8; }
+    .page.answers h2 { border-left-color: #10b981; background: #ecfdf5; }
+
+    h3 {
+      font-size: 1.1rem;
+      color: #6d28d9;
+      margin: 18px 0 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .page.worksheet h3 { color: #be185d; }
+    .page.answers h3 { color: #047857; }
+
+    p { margin-bottom: 10px; }
+    ul, ol { margin: 8px 0 14px 24px; }
+    li { margin-bottom: 5px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px 0;
+      font-size: 0.95rem;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td { border: 1px solid #cbd5e1; padding: 9px 12px; text-align: left; vertical-align: top; }
+    th { background: #6d28d9; color: #fff; font-weight: 600; }
+    tr:nth-child(even) { background: #faf5ff; }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 10px;
+      margin: 12px 0 18px 0;
+    }
+    .vocab-item {
+      background: #f5f3ff;
+      border-left: 4px solid #8b5cf6;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.93rem;
+    }
+    .vocab-item strong { color: #5b21b6; }
+    .vocab-item:nth-child(3n+2) { background: #fce7f3; border-left-color: #ec4899; }
+    .vocab-item:nth-child(3n+2) strong { color: #be185d; }
+    .vocab-item:nth-child(3n+3) { background: #ffedd5; border-left-color: #f97316; }
+    .vocab-item:nth-child(3n+3) strong { color: #c2410c; }
+
+    .grammar-box {
+      background: #fefce8;
+      border: 2px solid #facc15;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 14px 0;
+    }
+    .grammar-box .example {
+      background: #fff;
+      border-left: 4px solid #f59e0b;
+      padding: 7px 14px;
+      margin: 7px 0;
+      font-style: italic;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .warning-box {
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 14px 0;
+    }
+    .warning-box strong { color: #b91c1c; }
+
+    .tip-box {
+      background: #ecfeff;
+      border: 2px solid #22d3ee;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 14px 0;
+    }
+
+    .exercise { margin: 22px 0; }
+    .exercise .question { margin-bottom: 11px; padding-left: 4px; }
+    .checkbox {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border: 2px solid #6d28d9;
+      border-radius: 4px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .match-columns { display: flex; gap: 40px; flex-wrap: wrap; }
+    .match-columns > div { flex: 1; min-width: 150px; }
+
+    .answer-section { background: #f0fdf4; }
+    .answer-section .answer-item { margin-bottom: 7px; }
+
+    .print-note {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: 14px;
+      font-style: italic;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .teacher-banner { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .page { box-shadow: none; border-radius: 0; padding: 14px 0; page-break-inside: avoid; }
+      .theme-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ÜST BAŞLIK -->
+  <div class="teacher-banner">
+    Teacher Esen - 0530 477 30 73
+  </div>
+
+  <!-- ==================== SAYFA 1: KONU ANLATIMI ==================== -->
+  <div class="page">
+    <header>
+      <h1>Theme 3: Personal Life</h1>
+      <p class="subtitle">3. Sınıf İngilizce — Detaylı Konu Anlatımı</p>
+      <span class="theme-badge">Kişisel Yaşam</span>
+    </header>
+
+    <h2>🏕️ 1. Vücut Bölümleri ve Fiziksel Özellikler</h2>
+    <p>İnsanların dış görünüşünü ve vücut bölümlerini anlatmak için bu kelimeleri kullanırız.</p>
+
+    <h3>🧍 Vücut Bölümleri (Parts of the Body)</h3>
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>a foot / feet</strong> — ayak / ayaklar</div>
+      <div class="vocab-item"><strong>hair</strong> — saç</div>
+      <div class="vocab-item"><strong>a nose</strong> — burun</div>
+      <div class="vocab-item"><strong>an eye / eyes</strong> — göz / gözler</div>
+      <div class="vocab-item"><strong>an ear / ears</strong> — kulak / kulaklar</div>
+      <div class="vocab-item"><strong>a hand / hands</strong> — el / eller</div>
+      <div class="vocab-item"><strong>a head</strong> — kafa / baş</div>
+      <div class="vocab-item"><strong>a mouth</strong> — ağız</div>
+    </div>
+
+    <h3>✨ Fiziksel ve Kişisel Sıfatlar (Adjectives)</h3>
+    <p>Bir kişinin görünüşünü veya karakterini anlatırken sıfatlar kullanırız.</p>
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>tall</strong> — uzun boylu</div>
+      <div class="vocab-item"><strong>beautiful</strong> — güzel</div>
+      <div class="vocab-item"><strong>blond(e)</strong> — sarışın</div>
+      <div class="vocab-item"><strong>curly</strong> — kıvırcık</div>
+      <div class="vocab-item"><strong>strong</strong> — güçlü</div>
+      <div class="vocab-item"><strong>little</strong> — küçük</div>
+      <div class="vocab-item"><strong>nice</strong> — hoş / kibar</div>
+      <div class="vocab-item"><strong>good</strong> — iyi</div>
+    </div>
+
+    <h2>🌦️ 2. Hava Durumu ve Mevsimler (Weather &amp; Seasons)</h2>
+    <p>Hava durumuna göre kıyafet seçeriz. Örneğin kışın hava soğuk olur ve kalın giyiniriz.</p>
+
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>sunny</strong> — güneşli</div>
+      <div class="vocab-item"><strong>raining / rainy</strong> — yağmurlu / yağıyor</div>
+      <div class="vocab-item"><strong>cold</strong> — soğuk</div>
+      <div class="vocab-item"><strong>winter</strong> — kış</div>
+      <div class="vocab-item"><strong>summer</strong> — yaz</div>
+      <div class="vocab-item"><strong>spring</strong> — ilkbahar</div>
+      <div class="vocab-item"><strong>autumn</strong> — sonbahar</div>
+    </div>
+
+    <div class="grammar-box">
+      <h4>💡 Örnek Cümleler</h4>
+      <div class="example">It's <strong>winter</strong> and it's <strong>cold</strong>. <br><small>(Kış mevsimi ve hava soğuk.)</small></div>
+      <div class="example">It's <strong>sunny</strong> today. I'm wearing a T-shirt. <br><small>(Bugün hava güneşli. Tişört giyiyorum.)</small></div>
+    </div>
+
+    <h2>👕 3. Kıyafetler (Clothes)</h2>
+    <p>Günlük hayatta giydiğimiz kıyafetlerin İngilizce isimlerini öğrenelim.</p>
+
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>a T-shirt</strong> — tişört</div>
+      <div class="vocab-item"><strong>a sweatshirt</strong> — kapüşonlu sweatshirt</div>
+      <div class="vocab-item"><strong>jeans</strong> — kot pantolon</div>
+      <div class="vocab-item"><strong>a coat</strong> — palto / mont</div>
+      <div class="vocab-item"><strong>a jacket</strong> — ceket</div>
+      <div class="vocab-item"><strong>a dress</strong> — elbise</div>
+      <div class="vocab-item"><strong>big sunglasses</strong> — büyük güneş gözlüğü</div>
+      <div class="vocab-item"><strong>a hat</strong> — şapka</div>
+    </div>
+
+    <h2>❓ 4. Görünüş ve İsim Sorma Kalıpları</h2>
+    <p>Birinin adını ve dış görünüşünü sormak için kullanılan kalıplar:</p>
+
+    <div class="grammar-box">
+      <h4>✅ İsim Sorma</h4>
+      <div class="example"><strong>What's your name?</strong> — I'm Ali. / My name is Ali. <br><small>(Adın ne? — Ben Ali. / Adım Ali.)</small></div>
+
+      <h4 style="margin-top:14px;">✅ Dış Görünüş Sorma</h4>
+      <div class="example"><strong>What does she look like?</strong> — She's tall and beautiful. <br><small>(O nasıl görünüyor? — O uzun boylu ve güzel.)</small></div>
+      <div class="example"><strong>What colour hair has she got?</strong> — She's got blonde hair. <br><small>(Onun saçı ne renk? — Sarı saçı var.)</small></div>
+      <div class="example"><strong>What's her hair like?</strong> — She has got curly hair. <br><small>(Saçı nasıl? — Kıvırcık saçı var.)</small></div>
+    </div>
+
+    <h2>📖 5. Have got / Has got (Sahiplik ve Özellik)</h2>
+    <p>Bir kişinin veya nesnenin sahip olduğu özellikleri anlatmak için <strong>have got</strong> (I, you, we, they) ve <strong>has got</strong> (he, she, it) kullanırız.</p>
+
+    <div class="grammar-box">
+      <h4>✅ Olumlu Cümleler</h4>
+      <div class="example">I <strong>have got</strong> a small nose. <br><small>(Küçük bir burnum var.)</small></div>
+      <div class="example">She <strong>has got</strong> a blue T-shirt. <br><small>(Onun mavi bir tişörtü var.)</small></div>
+
+      <h4 style="margin-top:14px;">❌ Olumsuz Cümleler</h4>
+      <div class="example">I <strong>haven't got</strong> a big nose. <br><small>(Büyük bir burnum yok.)</small></div>
+      <div class="example">She <strong>hasn't got</strong> a hat. <br><small>(Onun şapkası yok.)</small></div>
+
+      <h4 style="margin-top:14px;">❓ Soru Cümleleri</h4>
+      <div class="example"><strong>Have you got</strong> a big or small nose? <br><small>(Büyük mü yoksa küçük bir burnun mu var?)</small></div>
+      <div class="example"><strong>Have you got</strong> any T-shirts? <br><small>(Hiç tişörtün var mı?)</small></div>
+    </div>
+
+    <h2>❤️ 6. Sevdiklerimiz ve Sevmediklerimiz (Like / Dislike)</h2>
+    <p>Bir şeyi sevip sevmediğimizi veya ne kadar sevdiğimizi belirtmek için bu fiilleri kullanırız.</p>
+
+    <div class="grammar-box">
+      <div class="example"><strong>I like</strong> big sunglasses. <br><small>(Büyük güneş gözlüklerini severim.)</small></div>
+      <div class="example"><strong>I love</strong> my jacket. <br><small>(Ceketimi çok severim / bayılırım.)</small></div>
+      <div class="example"><strong>I dislike / I hate</strong> cold weather. <br><small>(Soğuk havayı sevmem / nefret ederim.)</small></div>
+    </div>
+
+    <h2>🔑 7. İyelik Eki: Possessive 's (Kimin?)</h2>
+    <p>Bir eşyanın kime ait olduğunu sormak için <strong>Whose...?</strong> (Kimin?) sorusunu kullanırız. Cevap verirken sahibinin adına <strong>'s</strong> ekleriz.</p>
+
+    <div class="grammar-box">
+      <div class="example"><strong>Whose dress is this?</strong> <br><small>(Bu kimin elbisesi?)</small></div>
+      <div class="example">This is <strong>Jasmine's</strong> dress. <br><small>(Bu Jasmine'nin elbisesi.)</small></div>
+      <div class="example"><strong>Whose jacket is that?</strong> — It's <strong>Ali's</strong> jacket. <br><small>(Şu kimin ceketi? — Ali'nin ceketi.)</small></div>
+    </div>
+
+    <h2>🎽 8. Şimdiki Zaman: Present Progressive</h2>
+    <p>Şu anda yapmakta olduğumuz eylemleri veya <strong>şu an üzerimizde olan kıyafetleri</strong> anlatmak için <strong>am / is / are + fiil-ing</strong> yapısını kullanırız.</p>
+
+    <div class="grammar-box">
+      <h4>✅ Şu Anda Ne Giyiyorsun?</h4>
+      <div class="example"><strong>What are you wearing today?</strong> <br><small>(Bugün ne giyiyorsun?)</small></div>
+      <div class="example">I<strong>'m wearing</strong> a T-shirt today. <br><small>(Bugün tişört giyiyorum.)</small></div>
+      <div class="example">I<strong>'m wearing</strong> a coat. <br><small>(Palto giyiyorum.)</small></div>
+      <div class="example">She <strong>is wearing</strong> a dress. <br><small>(O elbise giyiyor.)</small></div>
+    </div>
+
+    <h2>🔢 9. Sayılabilen ve Sayılamayan İsimler (some, any, many, much)</h2>
+    <p>İngilizcede isimler sayılabilen (countable) ve sayılamayan (uncountable) olarak ikiye ayrılır.</p>
+
+    <table>
+      <thead>
+        <tr><th>Kullanım</th><th>Sayılabilen (Countable)</th><th>Sayılamayan (Uncountable)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>some</strong> (biraz/birkaç - olumlu)</td><td>some T-shirts</td><td>some water / some hair</td></tr>
+        <tr><td><strong>any</strong> (hiç - soru/olumsuz)</td><td>any T-shirts?</td><td>any water?</td></tr>
+        <tr><td><strong>many</strong> (çok - sayılabilen)</td><td>many pencils</td><td>—</td></tr>
+        <tr><td><strong>much</strong> (çok - sayılamayan)</td><td>—</td><td>much water / much time</td></tr>
+      </tbody>
+    </table>
+
+    <div class="warning-box">
+      <strong>⚠️ Dikkat:</strong> "Have you got any T-shirts?" sorusuna cevap verirken <strong>some</strong> kullanırız:<br>
+      ✅ <em>Yes, I've got <strong>some</strong> T-shirts.</em> (Evet, birkaç tişörtüm var.)
+    </div>
+
+    <h2>🔤 10. Soru Kelimeleri ve Bağlaçlar</h2>
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>Whose</strong> — Kimin</div>
+      <div class="vocab-item"><strong>What ... like?</strong> — Nasıl? / Ne gibi?</div>
+      <div class="vocab-item"><strong>and</strong> — ve</div>
+      <div class="vocab-item"><strong>or</strong> — veya / ya da</div>
+    </div>
+
+    <div class="grammar-box">
+      <div class="example">She's tall <strong>and</strong> beautiful. <br><small>(O uzun boylu ve güzel.)</small></div>
+      <div class="example">Have you got a big <strong>or</strong> small nose? <br><small>(Büyük mü yoksa küçük bir burnun mu var?)</small></div>
+    </div>
+
+    <h2>📝 11. Ünite Özeti (Quick Review)</h2>
+    <div class="grammar-box" style="background:#ecfdf5; border-color:#34d399;">
+      <ul style="margin-bottom:0;">
+        <li><strong>Vücut:</strong> foot/feet, hair, nose, hand, head, mouth.</li>
+        <li><strong>Sıfatlar:</strong> tall, beautiful, blond(e), curly, strong, little, nice, good.</li>
+        <li><strong>Kıyafetler:</strong> T-shirt, sweatshirt, jeans, coat, jacket, dress, big sunglasses.</li>
+        <li><strong>Hava:</strong> sunny, rainy/raining, cold, winter.</li>
+        <li><strong>Kalıplar:</strong> What does she look like? What colour hair has she got?</li>
+        <li><strong>Have got / Has got:</strong> I have got a small nose. She has got blonde hair.</li>
+        <li><strong>Like / Dislike:</strong> I like / I love / I hate big sunglasses.</li>
+        <li><strong>Possessive 's:</strong> Whose dress is this? This is Jasmine's dress.</li>
+        <li><strong>Present Progressive:</strong> What are you wearing today? I'm wearing a T-shirt.</li>
+        <li><strong>some/any/many/much:</strong> Have you got any T-shirts? Yes, I've got some T-shirts.</li>
+      </ul>
+    </div>
+
+    <p class="print-note">✏️ Bu sayfa detaylı konu anlatımıdır. Çalışma kağıdı bir sonraki sayfadadır.</p>
+  </div>
+
+  <!-- ==================== SAYFA 2: ÇALIŞMA KAĞIDI ==================== -->
+  <div class="page worksheet">
+    <header>
+      <h1>Theme 3: Personal Life</h1>
+      <p class="subtitle">Çalışma Kağıdı (Worksheet)</p>
+      <span class="theme-badge">Ad — Soyad: ______________________</span>
+    </header>
+
+    <div class="exercise">
+      <h3>Alıştırma 1 — Eşleştirme (Matching)</h3>
+      <p>İngilizce kelimeleri Türkçe karşılıklarıyla eşleştiriniz.</p>
+      <div class="match-columns">
+        <div>
+          <ol>
+            <li>curly ____</li>
+            <li>sweatshirt ____</li>
+            <li>feet ____</li>
+            <li>coat ____</li>
+            <li>strong ____</li>
+          </ol>
+        </div>
+        <div>
+          <ol style="list-style-type: upper-alpha;">
+            <li>palto</li>
+            <li>kıvırcık</li>
+            <li>güçlü</li>
+            <li>kapüşonlu sweatshirt</li>
+            <li>ayaklar</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 2 — Vücut Bölümleri ve Sıfatlar (Boşluk Doldurma)</h3>
+      <p>Boşlukları uygun kelimelerle doldurunuz: <em>nose, hair, tall, beautiful, feet</em></p>
+      <div class="question">1. She is ______________ and beautiful. (Uzun boylu)</div>
+      <div class="question">2. I have got a small ______________. (Burun)</div>
+      <div class="question">3. She has got blonde ______________. (Saç)</div>
+      <div class="question">4. My ______________ are cold. (Ayaklar)</div>
+      <div class="question">5. What a ______________ dress! (Güzel)</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 3 — Have got / Has got</h3>
+      <p>Boşlukları <strong>have got</strong>, <strong>has got</strong>, <strong>haven't got</strong> veya <strong>hasn't got</strong> ile doldurunuz.</p>
+      <div class="question">1. I ______ a small nose. (Olumlu)</div>
+      <div class="question">2. She ______ blonde hair. (Olumlu)</div>
+      <div class="question">3. He ______ a big nose. (Olumsuz)</div>
+      <div class="question">4. We ______ any T-shirts. (Olumsuz)</div>
+      <div class="question">5. ______ you got any jeans? (Soru)</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 4 — Present Progressive (Şimdiki Zaman)</h3>
+      <p>Boşlukları <strong>am / is / are + fiil-ing</strong> ile doldurunuz.</p>
+      <div class="question">1. What ______ you ______ today? (wear)</div>
+      <div class="question">2. I ______ ______ a T-shirt. (wear)</div>
+      <div class="question">3. She ______ ______ a dress. (wear)</div>
+      <div class="question">4. It is winter and it is cold. I ______ ______ a coat. (wear)</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 5 — İyelik Eki 's (Whose...?)</h3>
+      <p>Soruları verilen isme göre cevaplayınız.</p>
+      <div class="question">1. Whose dress is this? (Jasmine) → This is ____________________ dress.</div>
+      <div class="question">2. Whose jacket is that? (Ali) → It's ____________________ jacket.</div>
+      <div class="question">3. Whose book is this? (Elif) → This is ____________________ book.</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 6 — some / any / many / much</h3>
+      <p>Boşlukları uygun kelimelerle doldurunuz.</p>
+      <div class="question">1. Have you got ______ T-shirts?</div>
+      <div class="question">2. Yes, I've got ______ T-shirts.</div>
+      <div class="question">3. How ______ pencils have you got?</div>
+      <div class="question">4. I don't drink ______ water.</div>
+      <div class="question">5. There isn't ______ time.</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 7 — Hava Durumu ve Kıyafet Eşleştirme</h3>
+      <p>Hava durumuna uygun kıyafeti seçip işaretleyiniz (✓).</p>
+      <div class="question">
+        <strong>1. It's cold and winter.</strong><br>
+        <span class="checkbox"></span> a coat &nbsp;&nbsp;&nbsp; <span class="checkbox"></span> big sunglasses
+      </div>
+      <div class="question">
+        <strong>2. It's sunny and hot.</strong><br>
+        <span class="checkbox"></span> a T-shirt &nbsp;&nbsp;&nbsp; <span class="checkbox"></span> a coat
+      </div>
+      <div class="question">
+        <strong>3. It's raining.</strong><br>
+        <span class="checkbox"></span> a jacket &nbsp;&nbsp;&nbsp; <span class="checkbox"></span> a dress
+      </div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 8 — Beğeni Cümleleri (Like / Dislike)</h3>
+      <p>Verilen ifadeleri kullanarak cümleler yazınız.</p>
+      <div class="question">1. (big sunglasses / like) → _____________________________________________</div>
+      <div class="question">2. (cold weather / hate) → _____________________________________________</div>
+      <div class="question">3. (my jacket / love) → _____________________________________________</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 9 — Kısa Cevaplar</h3>
+      <p>Sorulara uygun kısa cevapları işaretleyiniz (✓).</p>
+      <div class="question">
+        <strong>1. Have you got a big nose?</strong> (Hayır varsayın.)<br>
+        <span class="checkbox"></span> Yes, I have. &nbsp;&nbsp; <span class="checkbox"></span> No, I haven't.
+      </div>
+      <div class="question">
+        <strong>2. Has she got blonde hair?</strong> (Evet varsayın.)<br>
+        <span class="checkbox"></span> Yes, she has. &nbsp;&nbsp; <span class="checkbox"></span> No, she hasn't.
+      </div>
+      <div class="question">
+        <strong>3. Are you wearing a coat today?</strong> (Evet varsayın.)<br>
+        <span class="checkbox"></span> Yes, I am. &nbsp;&nbsp; <span class="checkbox"></span> No, I'm not.
+      </div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 10 — Bağlaçlar (and / or)</h3>
+      <p>Boşlukları <strong>and</strong> veya <strong>or</strong> ile doldurunuz.</p>
+      <div class="question">1. She is tall ______ beautiful.</div>
+      <div class="question">2. Have you got a big ______ small nose?</div>
+      <div class="question">3. I like jeans ______ T-shirts.</div>
+      <div class="question">4. Is it sunny ______ rainy today?</div>
+    </div>
+
+    <p class="print-note">✏️ Çalışma kağıdı bitti. Cevap anahtarı bir sonraki sayfadadır.</p>
+  </div>
+
+  <!-- ==================== SAYFA 3: CEVAP ANAHTARI ==================== -->
+  <div class="page answer-section">
+    <header>
+      <h1>Cevap Anahtarı</h1>
+      <p class="subtitle">Theme 3: Personal Life — Çalışma Kağıdı</p>
+    </header>
+
+    <h3>Alıştırma 1 — Eşleştirme</h3>
+    <div class="answer-item">1. curly → <strong>B</strong> (kıvırcık)</div>
+    <div class="answer-item">2. sweatshirt → <strong>D</strong> (kapüşonlu sweatshirt)</div>
+    <div class="answer-item">3. feet → <strong>E</strong> (ayaklar)</div>
+    <div class="answer-item">4. coat → <strong>A</strong> (palto)</div>
+    <div class="answer-item">5. strong → <strong>C</strong> (güçlü)</div>
+
+    <h3>Alıştırma 2 — Vücut Bölümleri ve Sıfatlar</h3>
+    <div class="answer-item">1. She is <strong>tall</strong> and beautiful.</div>
+    <div class="answer-item">2. I have got a small <strong>nose</strong>.</div>
+    <div class="answer-item">3. She has got blonde <strong>hair</strong>.</div>
+    <div class="answer-item">4. My <strong>feet</strong> are cold.</div>
+    <div class="answer-item">5. What a <strong>beautiful</strong> dress!</div>
+
+    <h3>Alıştırma 3 — Have got / Has got</h3>
+    <div class="answer-item">1. I <strong>have got</strong> a small nose.</div>
+    <div class="answer-item">2. She <strong>has got</strong> blonde hair.</div>
+    <div class="answer-item">3. He <strong>hasn't got</strong> a big nose.</div>
+    <div class="answer-item">4. We <strong>haven't got</strong> any T-shirts.</div>
+    <div class="answer-item">5. <strong>Have</strong> you got any jeans?</div>
+
+    <h3>Alıştırma 4 — Present Progressive</h3>
+    <div class="answer-item">1. What <strong>are</strong> you <strong>wearing</strong> today?</div>
+    <div class="answer-item">2. I <strong>am wearing</strong> a T-shirt.</div>
+    <div class="answer-item">3. She <strong>is wearing</strong> a dress.</div>
+    <div class="answer-item">4. I <strong>am wearing</strong> a coat.</div>
+
+    <h3>Alıştırma 5 — İyelik Eki 's</h3>
+    <div class="answer-item">1. This is <strong>Jasmine's</strong> dress.</div>
+    <div class="answer-item">2. It's <strong>Ali's</strong> jacket.</div>
+    <div class="answer-item">3. This is <strong>Elif's</strong> book.</div>
+
+    <h3>Alıştırma 6 — some / any / many / much</h3>
+    <div class="answer-item">1. Have you got <strong>any</strong> T-shirts?</div>
+    <div class="answer-item">2. Yes, I've got <strong>some</strong> T-shirts.</div>
+    <div class="answer-item">3. How <strong>many</strong> pencils have you got?</div>
+    <div class="answer-item">4. I don't drink <strong>much</strong> water.</div>
+    <div class="answer-item">5. There isn't <strong>much</strong> time.</div>
+
+    <h3>Alıştırma 7 — Hava Durumu ve Kıyafet</h3>
+    <div class="answer-item">1. <strong>a coat</strong> işaretlenmeli.</div>
+    <div class="answer-item">2. <strong>a T-shirt</strong> işaretlenmeli.</div>
+    <div class="answer-item">3. <strong>a jacket</strong> işaretlenmeli.</div>
+
+    <h3>Alıştırma 8 — Beğeni Cümleleri</h3>
+    <div class="answer-item">1. <strong>I like big sunglasses.</strong></div>
+    <div class="answer-item">2. <strong>I hate cold weather.</strong></div>
+    <div class="answer-item">3. <strong>I love my jacket.</strong></div>
+    <p><em>Not: Öğrenci "dislike" veya "love" gibi eş anlamlı fiiller kullandıysa da dil bilgisi doğruysa kabul edilmelidir.</em></p>
+
+    <h3>Alıştırma 9 — Kısa Cevaplar</h3>
+    <div class="answer-item">1. <strong>No, I haven't.</strong> işaretlenmeli.</div>
+    <div class="answer-item">2. <strong>Yes, she has.</strong> işaretlenmeli.</div>
+    <div class="answer-item">3. <strong>Yes, I am.</strong> işaretlenmeli.</div>
+
+    <h3>Alıştırma 10 — Bağlaçlar</h3>
+    <div class="answer-item">1. She is tall <strong>and</strong> beautiful.</div>
+    <div class="answer-item">2. Have you got a big <strong>or</strong> small nose?</div>
+    <div class="answer-item">3. I like jeans <strong>and</strong> T-shirts.</div>
+    <div class="answer-item">4. Is it sunny <strong>or</strong> rainy today?</div>
+
+    <p class="print-note" style="color:#047857; margin-top:24px;">✅ Cevap anahtarı sonu.</p>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3. Sınıf İngilizce — Theme 5: A Day in the Farm</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.65;
+      color: #1c1917;
+      background: linear-gradient(135deg, #dcfce7 0%, #fef08a 50%, #fed7aa 100%);
+      padding: 24px;
+      min-height: 100vh;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+
+    /* Üst Öğretmen Başlığı */
+    .teacher-banner {
+      background: linear-gradient(90deg, #16a34a, #eab308, #ea580c);
+      color: #ffffff;
+      text-align: center;
+      padding: 14px 20px;
+      border-radius: 16px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.30);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .page {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 34px 40px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 28px rgba(28, 25, 23, 0.10);
+      border-top: 7px solid #16a34a;
+    }
+    .page.worksheet { border-top-color: #ea580c; }
+    .page.answers { border-top-color: #0284c7; background: #f0f9ff; }
+
+    header { text-align: center; margin-bottom: 28px; }
+    header h1 {
+      font-size: 2rem;
+      background: linear-gradient(90deg, #15803d, #ca8a04);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+    .page.worksheet header h1 {
+      background: linear-gradient(90deg, #c2410c, #b91c1c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .page.answers header h1 {
+      background: linear-gradient(90deg, #0284c7, #4f46e5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    header .subtitle { font-size: 1.08rem; color: #475569; font-weight: 500; }
+    header .theme-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #16a34a, #ca8a04);
+      color: #fff;
+      padding: 6px 20px;
+      border-radius: 30px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-top: 12px;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.25);
+    }
+    .page.worksheet .theme-badge {
+      background: linear-gradient(90deg, #ea580c, #dc2626);
+      box-shadow: 0 4px 10px rgba(234, 88, 12, 0.25);
+    }
+
+    h2 {
+      font-size: 1.32rem;
+      color: #14532d;
+      border-left: 6px solid #16a34a;
+      background: #f0fdf4;
+      padding: 8px 14px;
+      border-radius: 0 10px 10px 0;
+      margin: 28px 0 14px 0;
+    }
+    .page.worksheet h2 { border-left-color: #ea580c; background: #fff7ed; color: #7c2d12; }
+    .page.answers h2 { border-left-color: #0284c7; background: #e0f2fe; color: #0c4a6e; }
+
+    h3 {
+      font-size: 1.1rem;
+      color: #15803d;
+      margin: 18px 0 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .page.worksheet h3 { color: #c2410c; }
+    .page.answers h3 { color: #0369a1; }
+
+    p { margin-bottom: 10px; }
+    ul, ol { margin: 8px 0 14px 24px; }
+    li { margin-bottom: 5px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px 0;
+      font-size: 0.95rem;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td { border: 1px solid #cbd5e1; padding: 9px 12px; text-align: left; vertical-align: top; }
+    th { background: #15803d; color: #fff; font-weight: 600; }
+    tr:nth-child(even) { background: #f0fdf4; }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px;
+      margin: 12px 0 18px 0;
+    }
+    .vocab-item {
+      background: #dcfce7;
+      border-left: 4px solid #16a34a;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.93rem;
+    }
+    .vocab-item strong { color: #166534; }
+    .vocab-item:nth-child(3n+2) { background: #fef9c3; border-left-color: #ca8a04; }
+    .vocab-item:nth-child(3n+2) strong { color: #854d0e; }
+    .vocab-item:nth-child(3n+3) { background: #ffedd5; border-left-color: #ea580c; }
+    .vocab-item:nth-child(3n+3) strong { color: #9a3412; }
+
+    .grammar-box {
+      background: #fefce8;
+      border: 2px solid #eab308;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 14px 0;
+    }
+    .grammar-box .example {
+      background: #fff;
+      border-left: 4px solid #ea580c;
+      padding: 7px 14px;
+      margin: 7px 0;
+      font-style: italic;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .warning-box {
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 14px 0;
+    }
+    .warning-box strong { color: #b91c1c; }
+
+    .exercise { margin: 22px 0; }
+    .exercise .question { margin-bottom: 11px; padding-left: 4px; }
+    .checkbox {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border: 2px solid #c2410c;
+      border-radius: 4px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .match-columns { display: flex; gap: 40px; flex-wrap: wrap; }
+    .match-columns > div { flex: 1; min-width: 150px; }
+
+    .answer-section .answer-item { margin-bottom: 7px; }
+
+    .print-note {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: 14px;
+      font-style: italic;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .teacher-banner { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .page { box-shadow: none; border-radius: 0; padding: 14px 0; page-break-inside: avoid; }
+      .theme-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ÜST BAŞLIK -->
+  <div class="teacher-banner">
+    Teacher Esen - 0530 477 30 73
+  </div>
+
+  <!-- ==================== SAYFA 1: KONU ANLATIMI ==================== -->
+  <div class="page">
+    <header>
+      <h1>Theme 5: A Day in the Farm</h1>
+      <p class="subtitle">3. Sınıf İngilizce — Detaylı Konu Anlatımı (Homes &amp; Houses &amp; The Neighbourhood)</p>
+      <span class="theme-badge">Çiftlikte Bir Gün</span>
+    </header>
+
+    <h2>🏡 1. Kırsal Yaşam, Çiftlik Evleri ve Hayvanlar</h2>
+    <p>Kırsal bölgede (countryside) yaşam, şehir yaşamından farklıdır. Çiftliklerde hayvanlar beslenir, sebzeler yetiştirilir ve birçok ev işi yapılır.</p>
+
+    <h3>🚜 Çiftlikteki Yerler ve Yapılar (Farmhouses &amp; Farm Buildings)</h3>
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>a farm</strong> — çiftlik</div>
+      <div class="vocab-item"><strong>a farmhouse</strong> — çiftlik evi</div>
+      <div class="vocab-item"><strong>a barn</strong> — ahır / samanlık</div>
+      <div class="vocab-item"><strong>a sheep</strong> — koyun</div>
+      <div class="vocab-item"><strong>a cow</strong> — inek</div>
+      <div class="vocab-item"><strong>a rabbit</strong> — tavşan</div>
+    </div>
+
+    <h3>🐄 Çiftlik Hayvanları (Farm Animals)</h3>
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>cow</strong> — inek</div>
+      <div class="vocab-item"><strong>sheep</strong> — koyun</div>
+      <div class="vocab-item"><strong>rabbit</strong> — tavşan</div>
+      <div class="vocab-item"><strong>chicken</strong> — tavuk</div>
+      <div class="vocab-item"><strong>horse</strong> — at</div>
+      <div class="vocab-item"><strong>duck</strong> — ördek</div>
+      <div class="vocab-item"><strong>goat</strong> — keçi</div>
+    </div>
+
+    <h3>🌱 Çiftlik Aktiviteleri ve İşleri (Activities &amp; Chores on a Farm)</h3>
+    <p>Çiftlikte her gün yapılan işleri ve aktiviteleri anlatan fiiller:</p>
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>to milk</strong> — sağmak (süt sağmak)</div>
+      <div class="vocab-item"><strong>to feed</strong> — beslemek / yem vermek</div>
+      <div class="vocab-item"><strong>to grow</strong> — yetiştirmek / büyütmek</div>
+      <div class="vocab-item"><strong>to water</strong> — sulamak</div>
+      <div class="vocab-item"><strong>to pick</strong> — toplamak (meyve/sebze)</div>
+      <div class="vocab-item"><strong>to collect</strong> — toplamak (yumurta vb.)</div>
+    </div>
+
+    <h3>✨ Diğer Önemli Kelimeler (Extra Words)</h3>
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>vegetable</strong> — sebze</div>
+      <div class="vocab-item"><strong>rabbit</strong> — tavşan</div>
+      <div class="vocab-item"><strong>table</strong> — masa</div>
+      <div class="vocab-item"><strong>vase</strong> — vazo</div>
+      <div class="vocab-item"><strong>dress</strong> — elbise</div>
+      <div class="vocab-item"><strong>handsome</strong> — yakışıklı</div>
+      <div class="vocab-item"><strong>quiet</strong> — sessiz</div>
+      <div class="vocab-item"><strong>sunny</strong> — güneşli</div>
+    </div>
+
+    <h2>📖 2. There is / There are (Var / Yok)</h2>
+    <p>Çiftlikte nelerin bulunduğunu sormak ve cevaplamak için <strong>There is</strong> (tekil) ve <strong>There are</strong> (çoğul) kalıplarını kullanırız.</p>
+
+    <div class="grammar-box">
+      <h4>✅ Soru ve Cevap Kalıpları</h4>
+      <div class="example"><strong>What is there on your farm?</strong> <br><small>(Çiftliğinde neler var?)</small></div>
+      <div class="example">There <strong>is</strong> a farmhouse on our farm. <br><small>(Çiftliğimizde bir çiftlik evi var.)</small></div>
+      <div class="example"><strong>How many cows are there on your farm?</strong> <br><small>(Çiftliğinde kaç tane inek var?)</small></div>
+      <div class="example">There <strong>are</strong> five cows on our farm. <br><small>(Çiftliğimizde beş inek var.)</small></div>
+      <div class="example">There <strong>is</strong> a barn on the farm. <br><small>(Çiftlikte bir ahır var.)</small></div>
+    </div>
+
+    <div class="warning-box">
+      <strong>⚠️ Dikkat:</strong> Tekil isimlerde <strong>There is</strong>, çoğul isimlerde <strong>There are</strong> kullanılır.<br>
+      ❌ <em>There is five cows.</em> → Yanlış.<br>
+      ✅ <strong>There are five cows.</strong> → Doğru.
+    </div>
+
+    <h2>⏰ 3. Geniş Zaman: The Simple Present Tense</h2>
+    <p>Çiftlikte <strong>her gün düzenli olarak</strong> yapılan işleri (rutinleri) anlatmak için Simple Present Tense kullanırız.</p>
+
+    <div class="grammar-box">
+      <h4>✅ Örnek Cümleler</h4>
+      <div class="example"><strong>What do you do on your farm every day?</strong> <br><small>(Çiftliğinde her gün ne yaparsın?)</small></div>
+      <div class="example">I <strong>milk</strong> our cows every day. <br><small>(Her gün ineklerimizi sağarım.)</small></div>
+      <div class="example">She <strong>feeds</strong> the chickens every morning. <br><small>(O her sabah tavukları besler.)</small></div>
+      <div class="example">We <strong>grow</strong> vegetables on the farm. <br><small>(Çiftlikte sebze yetiştiririz.)</small></div>
+    </div>
+
+    <div class="warning-box">
+      <strong>⚠️ Sık Yapılan Hata:</strong><br>
+      He / She / It öznelerinde fiile <strong>-s</strong> veya <strong>-es</strong> eklenir.<br>
+      ❌ <em>He milk the cows.</em><br>
+      ✅ <strong>He milks the cows.</strong>
+    </div>
+
+    <h2>🏃 4. Şimdiki Zaman: The Present Progressive Tense</h2>
+    <p><strong>Şu anda</strong> (tam o an) yapılmakta olan işleri anlatmak için <strong>am / is / are + fiil-ing</strong> yapısını kullanırız.</p>
+
+    <div class="grammar-box">
+      <h4>✅ Örnek Cümleler</h4>
+      <div class="example"><strong>What is the farmer doing now?</strong> <br><small>(Çiftçi şimdi ne yapıyor?)</small></div>
+      <div class="example">He <strong>is watering</strong> the vegetables now. <br><small>(O şimdi sebzeleri suluyor.)</small></div>
+      <div class="example">She <strong>is feeding</strong> the rabbits at present. <br><small>(O şu anda tavşanları besliyor.)</small></div>
+      <div class="example">They <strong>are milking</strong> the cows today. <br><small>(Onlar bugün inekleri sağıyorlar.)</small></div>
+    </div>
+
+    <h2>⏳ 5. Zaman Zarfları (Adverbs of Time)</h2>
+    <p>Şimdiki zaman cümlelerinde sıkça kullanılan zaman ifadeleri:</p>
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>now</strong> — şimdi</div>
+      <div class="vocab-item"><strong>at present</strong> — şu anda / halihazırda</div>
+      <div class="vocab-item"><strong>today</strong> — bugün</div>
+    </div>
+
+    <h2>🎮 6. Konuşma ve Oyun Etkinlikleri</h2>
+    <div class="grammar-box">
+      <h4>🗣️ Let's Play! (Show and Say / Guess the Action)</h4>
+      <div class="example">"Show and Say": Bir çiftlik eşyası veya hayvanı gösterip İngilizcesini söyleme oyunu.</div>
+      <div class="example">"Guess the Action": Çiftlik işlerini (sağmak, sulamak, beslemek vb.) hareketlerle anlatıp arkadaşlarına tahmin ettirme oyunu.</div>
+    </div>
+
+    <h2>📝 7. Ünite Özeti (Quick Review)</h2>
+    <div class="grammar-box" style="background:#f0fdf4; border-color:#34d399;">
+      <ul style="margin-bottom:0;">
+        <li><strong>Çiftlik Yerleri:</strong> farm, farmhouse, barn.</li>
+        <li><strong>Çiftlik Hayvanları:</strong> cow, sheep, rabbit, chicken, goat.</li>
+        <li><strong>Çiftlik İşleri:</strong> milk, feed, grow, water, pick, collect.</li>
+        <li><strong>There is / There are:</strong> What is there on your farm? There is a farmhouse. How many cows are there? There are five cows.</li>
+        <li><strong>Simple Present:</strong> I milk our cows every day. She feeds the chickens.</li>
+        <li><strong>Present Progressive:</strong> What is the farmer doing now? He is watering the vegetables now.</li>
+        <li><strong>Zaman Zarfları:</strong> now, at present, today.</li>
+      </ul>
+    </div>
+
+    <p class="print-note">✏️ Bu sayfa detaylı konu anlatımıdır. Çalışma kağıdı bir sonraki sayfadadır.</p>
+  </div>
+
+  <!-- ==================== SAYFA 2: ÇALIŞMA KAĞIDI ==================== -->
+  <div class="page worksheet">
+    <header>
+      <h1>Theme 5: A Day in the Farm</h1>
+      <p class="subtitle">Çalışma Kağıdı (Worksheet)</p>
+      <span class="theme-badge">Ad — Soyad: ______________________</span>
+    </header>
+
+    <div class="exercise">
+      <h3>Alıştırma 1 — Eşleştirme (Matching)</h3>
+      <p>İngilizce kelimeleri Türkçe karşılıklarıyla eşleştiriniz.</p>
+      <div class="match-columns">
+        <div>
+          <ol>
+            <li>farmhouse ____</li>
+            <li>barn ____</li>
+            <li>rabbit ____</li>
+            <li>to milk ____</li>
+            <li>vegetable ____</li>
+          </ol>
+        </div>
+        <div>
+          <ol style="list-style-type: upper-alpha;">
+            <li>sebze</li>
+            <li>çiftlik evi</li>
+            <li>sağmak</li>
+            <li>ahır</li>
+            <li>tavşan</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 2 — Çiftlik Hayvanları (Boşluk Doldurma)</h3>
+      <p>Boşlukları uygun kelimelerle doldurunuz: <em>cow, sheep, rabbit, chicken, horse</em></p>
+      <div class="question">1. We get milk from a ______. (İnek)</div>
+      <div class="question">2. A ______ gives us wool. (Koyun)</div>
+      <div class="question">3. A ______ has got long ears. (Tavşan)</div>
+      <div class="question">4. A ______ gives us eggs. (Tavuk)</div>
+      <div class="question">5. We can ride a ______. (At)</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 3 — There is / There are</h3>
+      <p>Boşlukları <strong>is</strong> veya <strong>are</strong> ile doldurunuz.</p>
+      <div class="question">1. There ______ a farmhouse on our farm.</div>
+      <div class="question">2. There ______ five cows on the farm.</div>
+      <div class="question">3. There ______ a barn near the farmhouse.</div>
+      <div class="question">4. There ______ three rabbits in the garden.</div>
+      <div class="question">5. How many sheep ______ there on your farm?</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 4 — Simple Present Tense (Geniş Zaman)</h3>
+      <p>Fiilleri geniş zamana göre doğru formda yazınız.</p>
+      <div class="question">1. I ______________ (milk) our cows every day.</div>
+      <div class="question">2. She ______________ (feed) the chickens every morning.</div>
+      <div class="question">3. We ______________ (grow) vegetables on the farm.</div>
+      <div class="question">4. The farmer ______________ (collect) eggs every day.</div>
+      <div class="question">5. They ______________ (water) the flowers every evening.</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 5 — Present Progressive Tense (Şimdiki Zaman)</h3>
+      <p>Cümleleri <strong>am / is / are + fiil-ing</strong> yapısına göre doldurunuz.</p>
+      <div class="question">1. What ______ the farmer ______ now? (do)</div>
+      <div class="question">2. He ______ ______ the vegetables now. (water)</div>
+      <div class="question">3. She ______ ______ the rabbits at present. (feed)</div>
+      <div class="question">4. They ______ ______ the cows today. (milk)</div>
+      <div class="question">5. I ______ ______ the eggs now. (collect)</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 6 — Zaman Zarfları (Time Adverbs)</h3>
+      <p>Cümleleri uygun zaman zarfıyla tamamlayınız: <em>now, at present, today, every day</em></p>
+      <div class="question">1. I milk our cows ______. (Her gün — rutin)</div>
+      <div class="question">2. What is the farmer doing ______? (Şimdi)</div>
+      <div class="question">3. She is feeding the rabbits ______. (Şu anda)</div>
+      <div class="question">4. They are watering the vegetables ______. (Bugün)</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 7 — Çiftlik İşleri (Eşleştirme)</h3>
+      <p>Fiilleri uygun Türkçe karşılıklarıyla eşleştiriniz.</p>
+      <div class="question">1. to feed → ______________ (beslemek)</div>
+      <div class="question">2. to grow → ______________ (yetiştirmek)</div>
+      <div class="question">3. to water → ______________ (sulamak)</div>
+      <div class="question">4. to pick → ______________ (toplamak)</div>
+      <div class="question">5. to collect → ______________ (toplamak - yumurta vb.)</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 8 — Doğru Cevabı Seçme</h3>
+      <p>Sorulara uygun cevapları işaretleyiniz (✓).</p>
+      <div class="question">
+        <strong>1. What is there on your farm?</strong><br>
+        <span class="checkbox"></span> There is a farmhouse. &nbsp;&nbsp; <span class="checkbox"></span> There are five cows.
+      </div>
+      <div class="question">
+        <strong>2. How many cows are there on your farm?</strong><br>
+        <span class="checkbox"></span> There is a cow. &nbsp;&nbsp; <span class="checkbox"></span> There are five cows.
+      </div>
+      <div class="question">
+        <strong>3. What is the farmer doing now?</strong><br>
+        <span class="checkbox"></span> He is watering the vegetables. &nbsp;&nbsp; <span class="checkbox"></span> He waters the vegetables every day.
+      </div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 9 — Doğru mu Yanlış mı? (True / False)</h3>
+      <p>Cümlelerdeki dil bilgisi doğruysa (D), yanlışsa (Y) yazınız.</p>
+      <div class="question">1. There is five cows on the farm. ( _____ )</div>
+      <div class="question">2. She feeds the chickens every morning. ( _____ )</div>
+      <div class="question">3. What is the farmer doing now? ( _____ )</div>
+      <div class="question">4. He milk the cows every day. ( _____ )</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 10 — Cümle Kurma (Make Sentences)</h3>
+      <p>Verilen kelimeleri kullanarak doğru cümleler yazınız.</p>
+      <div class="question">1. (I / milk / every day / our cows) → _____________________________________________</div>
+      <div class="question">2. (is / the farmer / now / watering / the vegetables) → _____________________________________________</div>
+      <div class="question">3. (a farmhouse / there / on our farm / is) → _____________________________________________</div>
+    </div>
+
+    <p class="print-note">✏️ Çalışma kağıdı bitti. Cevap anahtarı bir sonraki sayfadadır.</p>
+  </div>
+
+  <!-- ==================== SAYFA 3: CEVAP ANAHTARI ==================== -->
+  <div class="page answers">
+    <header>
+      <h1>Cevap Anahtarı</h1>
+      <p class="subtitle">Theme 5: A Day in the Farm — Çalışma Kağıdı</p>
+    </header>
+
+    <h3>Alıştırma 1 — Eşleştirme</h3>
+    <div class="answer-item">1. farmhouse → <strong>B</strong> (çiftlik evi)</div>
+    <div class="answer-item">2. barn → <strong>D</strong> (ahır)</div>
+    <div class="answer-item">3. rabbit → <strong>E</strong> (tavşan)</div>
+    <div class="answer-item">4. to milk → <strong>C</strong> (sağmak)</div>
+    <div class="answer-item">5. vegetable → <strong>A</strong> (sebze)</div>
+
+    <h3>Alıştırma 2 — Çiftlik Hayvanları</h3>
+    <div class="answer-item">1. We get milk from a <strong>cow</strong>.</div>
+    <div class="answer-item">2. A <strong>sheep</strong> gives us wool.</div>
+    <div class="answer-item">3. A <strong>rabbit</strong> has got long ears.</div>
+    <div class="answer-item">4. A <strong>chicken</strong> gives us eggs.</div>
+    <div class="answer-item">5. We can ride a <strong>horse</strong>.</div>
+
+    <h3>Alıştırma 3 — There is / There are</h3>
+    <div class="answer-item">1. There <strong>is</strong> a farmhouse on our farm.</div>
+    <div class="answer-item">2. There <strong>are</strong> five cows on the farm.</div>
+    <div class="answer-item">3. There <strong>is</strong> a barn near the farmhouse.</div>
+    <div class="answer-item">4. There <strong>are</strong> three rabbits in the garden.</div>
+    <div class="answer-item">5. How many sheep <strong>are</strong> there on your farm?</div>
+
+    <h3>Alıştırma 4 — Simple Present Tense</h3>
+    <div class="answer-item">1. I <strong>milk</strong> our cows every day.</div>
+    <div class="answer-item">2. She <strong>feeds</strong> the chickens every morning.</div>
+    <div class="answer-item">3. We <strong>grow</strong> vegetables on the farm.</div>
+    <div class="answer-item">4. The farmer <strong>collects</strong> eggs every day.</div>
+    <div class="answer-item">5. They <strong>water</strong> the flowers every evening.</div>
+
+    <h3>Alıştırma 5 — Present Progressive Tense</h3>
+    <div class="answer-item">1. What <strong>is</strong> the farmer <strong>doing</strong> now?</div>
+    <div class="answer-item">2. He <strong>is watering</strong> the vegetables now.</div>
+    <div class="answer-item">3. She <strong>is feeding</strong> the rabbits at present.</div>
+    <div class="answer-item">4. They <strong>are milking</strong> the cows today.</div>
+    <div class="answer-item">5. I <strong>am collecting</strong> the eggs now.</div>
+
+    <h3>Alıştırma 6 — Zaman Zarfları</h3>
+    <div class="answer-item">1. I milk our cows <strong>every day</strong>.</div>
+    <div class="answer-item">2. What is the farmer doing <strong>now</strong>?</div>
+    <div class="answer-item">3. She is feeding the rabbits <strong>at present</strong>.</div>
+    <div class="answer-item">4. They are watering the vegetables <strong>today</strong>.</div>
+
+    <h3>Alıştırma 7 — Çiftlik İşleri</h3>
+    <div class="answer-item">1. to feed → <strong>beslemek</strong></div>
+    <div class="answer-item">2. to grow → <strong>yetiştirmek</strong></div>
+    <div class="answer-item">3. to water → <strong>sulamak</strong></div>
+    <div class="answer-item">4. to pick → <strong>toplamak</strong></div>
+    <div class="answer-item">5. to collect → <strong>toplamak (yumurta vb.)</strong></div>
+
+    <h3>Alıştırma 8 — Doğru Cevabı Seçme</h3>
+    <div class="answer-item">1. <strong>There is a farmhouse.</strong> işaretlenmeli. (Tekil)</div>
+    <div class="answer-item">2. <strong>There are five cows.</strong> işaretlenmeli. (Çoğul)</div>
+    <div class="answer-item">3. <strong>He is watering the vegetables.</strong> işaretlenmeli. (Şimdiki zaman)</div>
+
+    <h3>Alıştırma 9 — Doğru mu Yanlış mı?</h3>
+    <div class="answer-item">1. <strong>Yanlış (Y)</strong> — "There are five cows" olmalı.</div>
+    <div class="answer-item">2. <strong>Doğru (D)</strong> — She feeds...</div>
+    <div class="answer-item">3. <strong>Doğru (D)</strong> — What is the farmer doing now?</div>
+    <div class="answer-item">4. <strong>Yanlış (Y)</strong> — "He milks..." olmalı.</div>
+
+    <h3>Alıştırma 10 — Cümle Kurma</h3>
+    <div class="answer-item">1. <strong>I milk our cows every day.</strong></div>
+    <div class="answer-item">2. <strong>The farmer is watering the vegetables now.</strong></div>
+    <div class="answer-item">3. <strong>There is a farmhouse on our farm.</strong></div>
+
+    <p class="print-note" style="color:#0369a1; margin-top:24px;">✅ Cevap anahtarı sonu.</p>
+  </div>
+
+</div>
+</body>
+</html>

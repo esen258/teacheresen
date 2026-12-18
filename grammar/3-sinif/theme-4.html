@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3. Sınıf İngilizce — Theme 4: Family Life</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.65;
+      color: #1e293b;
+      background: linear-gradient(135deg, #dcfce7 0%, #fef9c3 50%, #ffedd5 100%);
+      padding: 24px;
+      min-height: 100vh;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+
+    /* Üst Öğretmen Başlığı */
+    .teacher-banner {
+      background: linear-gradient(90deg, #059669, #0284c7, #7c3aed);
+      color: #ffffff;
+      text-align: center;
+      padding: 14px 20px;
+      border-radius: 16px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.30);
+    }
+
+    .page {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 34px 40px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.10);
+      border-top: 7px solid #10b981;
+    }
+    .page.worksheet { border-top-color: #f97316; }
+    .page.answers { border-top-color: #0284c7; background: #f0f9ff; }
+
+    header { text-align: center; margin-bottom: 28px; }
+    header h1 {
+      font-size: 2rem;
+      background: linear-gradient(90deg, #059669, #0284c7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+    .page.worksheet header h1 {
+      background: linear-gradient(90deg, #ea580c, #dc2626);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .page.answers header h1 {
+      background: linear-gradient(90deg, #0284c7, #4f46e5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    header .subtitle { font-size: 1.08rem; color: #475569; font-weight: 500; }
+    header .theme-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #059669, #0284c7);
+      color: #fff;
+      padding: 6px 20px;
+      border-radius: 30px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-top: 12px;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.25);
+    }
+    .page.worksheet .theme-badge {
+      background: linear-gradient(90deg, #ea580c, #dc2626);
+      box-shadow: 0 4px 10px rgba(234, 88, 12, 0.25);
+    }
+
+    h2 {
+      font-size: 1.32rem;
+      color: #0f172a;
+      border-left: 6px solid #10b981;
+      background: #ecfdf5;
+      padding: 8px 14px;
+      border-radius: 0 10px 10px 0;
+      margin: 28px 0 14px 0;
+    }
+    .page.worksheet h2 { border-left-color: #f97316; background: #fff7ed; }
+    .page.answers h2 { border-left-color: #0284c7; background: #e0f2fe; }
+
+    h3 {
+      font-size: 1.1rem;
+      color: #047857;
+      margin: 18px 0 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .page.worksheet h3 { color: #c2410c; }
+    .page.answers h3 { color: #0369a1; }
+
+    p { margin-bottom: 10px; }
+    ul, ol { margin: 8px 0 14px 24px; }
+    li { margin-bottom: 5px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px 0;
+      font-size: 0.95rem;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td { border: 1px solid #cbd5e1; padding: 9px 12px; text-align: left; vertical-align: top; }
+    th { background: #047857; color: #fff; font-weight: 600; }
+    tr:nth-child(even) { background: #f0fdf4; }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px;
+      margin: 12px 0 18px 0;
+    }
+    .vocab-item {
+      background: #ecfdf5;
+      border-left: 4px solid #10b981;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.93rem;
+    }
+    .vocab-item strong { color: #065f46; }
+    .vocab-item:nth-child(3n+2) { background: #fef9c3; border-left-color: #eab308; }
+    .vocab-item:nth-child(3n+2) strong { color: #854d0e; }
+    .vocab-item:nth-child(3n+3) { background: #ffedd5; border-left-color: #f97316; }
+    .vocab-item:nth-child(3n+3) strong { color: #9a3412; }
+
+    .grammar-box {
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 14px 0;
+    }
+    .grammar-box .example {
+      background: #fff;
+      border-left: 4px solid #f59e0b;
+      padding: 7px 14px;
+      margin: 7px 0;
+      font-style: italic;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .warning-box {
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 14px 0;
+    }
+    .warning-box strong { color: #b91c1c; }
+
+    .exercise { margin: 22px 0; }
+    .exercise .question { margin-bottom: 11px; padding-left: 4px; }
+    .checkbox {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border: 2px solid #c2410c;
+      border-radius: 4px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .match-columns { display: flex; gap: 40px; flex-wrap: wrap; }
+    .match-columns > div { flex: 1; min-width: 150px; }
+
+    .answer-section .answer-item { margin-bottom: 7px; }
+
+    .print-note {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: 14px;
+      font-style: italic;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .teacher-banner { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .page { box-shadow: none; border-radius: 0; padding: 14px 0; page-break-inside: avoid; }
+      .theme-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ÜST BAŞLIK -->
+  <div class="teacher-banner">
+    Teacher Esen - 0530 477 30 73
+  </div>
+
+  <!-- ==================== SAYFA 1: KONU ANLATIMI ==================== -->
+  <div class="page">
+    <header>
+      <h1>Theme 4: Family Life</h1>
+      <p class="subtitle">3. Sınıf İngilizce — Detaylı Konu Anlatımı (Çağla and her Family)</p>
+      <span class="theme-badge">Aile Yaşamı</span>
+    </header>
+
+    <h2>👨‍👩‍👧‍👦 1. Aile Üyeleri ve Yaşlar (Family Members &amp; Ages)</h2>
+    <p>Ailemizdeki bireyleri, yaşlarını ve doğum günlerini anlatırken bu kelimeleri ve kalıpları kullanırız.</p>
+
+    <h3>👩‍👧 Aile Üyeleri (Family Members)</h3>
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>mother</strong> — anne</div>
+      <div class="vocab-item"><strong>father</strong> — baba</div>
+      <div class="vocab-item"><strong>parent</strong> — ebeveyn (anne/baba)</div>
+      <div class="vocab-item"><strong>aunt</strong> — teyze / hala</div>
+      <div class="vocab-item"><strong>uncle</strong> — dayı / amca</div>
+      <div class="vocab-item"><strong>cousin</strong> — kuzen</div>
+      <div class="vocab-item"><strong>brother</strong> — erkek kardeş / ağabey</div>
+      <div class="vocab-item"><strong>sister</strong> — kız kardeş / abla</div>
+      <div class="vocab-item"><strong>grandmother</strong> — büyükanne</div>
+      <div class="vocab-item"><strong>grandfather</strong> — büyükbaba</div>
+    </div>
+
+    <h3>🎂 Yaş ve Doğum Günü Sorma</h3>
+    <div class="grammar-box">
+      <h4>✅ Örnek Soru ve Cevaplar</h4>
+      <div class="example"><strong>How old is your mother?</strong> <br><small>(Annen kaç yaşında?)</small></div>
+      <div class="example">She's / She is <strong>thirty-five</strong> years old. <br><small>(O otuz beş yaşında.)</small></div>
+      <div class="example"><strong>Is this her birthday today?</strong> <br><small>(Bugün onun doğum günü mü?)</small></div>
+      <div class="example">Yes, it's / it is her birthday today. <br><small>(Evet, bugün onun doğum günü.)</small></div>
+    </div>
+
+    <h2>⏰ 2. Günlük Rutinler ve Ev İşleri (Daily Routines &amp; Chores)</h2>
+    <p>Ailemizin her gün düzenli olarak yaptığı işleri ve ev işlerini anlatırken bu fiilleri kullanırız.</p>
+
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>to wake up</strong> — uyanmak</div>
+      <div class="vocab-item"><strong>to study</strong> — ders çalışmak</div>
+      <div class="vocab-item"><strong>to prepare breakfast</strong> — kahvaltı hazırlamak</div>
+      <div class="vocab-item"><strong>to clean my room</strong> — odamı temizlemek</div>
+      <div class="vocab-item"><strong>to cook</strong> — yemek pişirmek</div>
+      <div class="vocab-item"><strong>to help</strong> — yardım etmek</div>
+    </div>
+
+    <h2>📖 3. Geniş Zaman: The Simple Present Tense</h2>
+    <p>Her gün, düzenli olarak yapılan eylemleri (alışkanlıkları ve rutinleri) anlatmak için <strong>Simple Present Tense</strong> kullanırız.</p>
+
+    <div class="grammar-box">
+      <h4>✅ Olumlu Cümleler (He / She / It için fiile -s/-es eklenir!)</h4>
+      <div class="example"><strong>What does she do every morning?</strong> <br><small>(O her sabah ne yapar?)</small></div>
+      <div class="example">She <strong>prepares</strong> breakfast every morning. <br><small>(O her sabah kahvaltı hazırlar.)</small></div>
+      <div class="example"><strong>What do you do at home?</strong> <br><small>(Evde ne yaparsın?)</small></div>
+      <div class="example">I <strong>clean</strong> my room every morning. <br><small>(Ben her sabah odamı temizlerim.)</small></div>
+    </div>
+
+    <div class="warning-box">
+      <strong>⚠️ Sık Yapılan Hata:</strong><br>
+      ❌ <em>She prepare breakfast.</em> → Yanlış! "She" öznesi tekil olduğu için fiile <strong>-s</strong> eklenir.<br>
+      ✅ <strong>She prepares breakfast.</strong> → Doğru!
+    </div>
+
+    <h2>💪 4. Yetenekler: Can / Can't ve Nazik İstek: Could</h2>
+    <p>Bir kişinin neler yapabildiğini veya yapamadığını anlatmak için <strong>can / can't</strong>; nazikçe yardım istemek için <strong>Could you...?</strong> kalıbını kullanırız.</p>
+
+    <div class="grammar-box">
+      <h4>✅ Can / Can't (Yapabilmek / Yapamamak)</h4>
+      <div class="example">My father <strong>can cook</strong>. <br><small>(Babam yemek pişirebilir.)</small></div>
+      <div class="example">My father <strong>can't cook</strong>. <br><small>(Babam yemek pişiremez.)</small></div>
+      <div class="example">She <strong>can swim</strong>. <br><small>(O yüzebilir.)</small></div>
+
+      <h4 style="margin-top:14px;">🙏 Could (Nazik İstek)</h4>
+      <div class="example"><strong>Could you help me, please?</strong> <br><small>(Bana yardım edebilir misiniz, lütfen?)</small></div>
+      <div class="example">✅ <strong>Yes, of course.</strong> / <strong>Sure.</strong> <br><small>(Evet, elbette. / Tabii.)</small></div>
+    </div>
+
+    <h2>🎯 5. Hobiler ve Yetenekler (Hobbies &amp; Abilities)</h2>
+    <p>Aile üyelerimizin boş zamanlarında yapmaktan hoşlandıkları aktiviteler:</p>
+
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>to swim</strong> — yüzmek</div>
+      <div class="vocab-item"><strong>to play chess</strong> — satranç oynamak</div>
+      <div class="vocab-item"><strong>to read a book</strong> — kitap okumak</div>
+      <div class="vocab-item"><strong>to draw a picture</strong> — resim çizmek</div>
+      <div class="vocab-item"><strong>to play the keyboard</strong> — klavye (org) çalmak</div>
+      <div class="vocab-item"><strong>to ride a bike</strong> — bisiklete binmek</div>
+    </div>
+
+    <h2>❓ 6. Sıklık Sorma: How often? ve Zaman Zarfları</h2>
+    <p>Bir eylemin ne sıklıkla yapıldığını sormak için <strong>How often...?</strong> (Ne sıklıkla?) sorusunu kullanırız.</p>
+
+    <table>
+      <thead>
+        <tr><th>Zaman Zarfları (Adverbs of Time)</th><th>Anlamı</th><th>Örnek Cümle</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>always</strong></td><td>her zaman</td><td>She always wakes up early.</td></tr>
+        <tr><td><strong>every day / every morning</strong></td><td>her gün / her sabah</td><td>I study every day.</td></tr>
+        <tr><td><strong>often</strong></td><td>sık sık</td><td>We often play chess.</td></tr>
+        <tr><td><strong>sometimes</strong></td><td>bazen</td><td>He sometimes cooks dinner.</td></tr>
+        <tr><td><strong>never</strong></td><td>asla / hiç</td><td>I never watch TV at night.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>✨ 7. Tarz Zarfları: Well ve Bağlaç: But</h2>
+    <p>Bir işin nasıl yapıldığını anlatmak için <strong>well</strong> (iyi bir şekilde); iki zıt fikri birbirine bağlamak için <strong>but</strong> (ama / fakat) kullanırız.</p>
+
+    <div class="grammar-box">
+      <div class="example">My mother cooks <strong>well</strong>. <br><small>(Annem iyi yemek pişirir.)</small></div>
+      <div class="example">My father can cook, <strong>but</strong> my brother can't cook. <br><small>(Babam yemek pişirebilir, ama kardeşim pişiremez.)</small></div>
+      <div class="example">I can swim, <strong>but</strong> I can't play chess. <br><small>(Yüzebilirim, ama satranç oynayamam.)</small></div>
+    </div>
+
+    <h2>📝 8. Ünite Özeti (Quick Review)</h2>
+    <div class="grammar-box" style="background:#ecfdf5; border-color:#34d399;">
+      <ul style="margin-bottom:0;">
+        <li><strong>Aile:</strong> mother, father, parent, aunt, uncle, cousin.</li>
+        <li><strong>Yaş sorma:</strong> How old is your mother? — She's thirty-five years old.</li>
+        <li><strong>Rutinler:</strong> wake up, study, prepare breakfast, clean my room.</li>
+        <li><strong>Simple Present:</strong> She prepares breakfast every morning.</li>
+        <li><strong>Can / Can't:</strong> My father can cook. My father can't cook.</li>
+        <li><strong>Could:</strong> Could you help me, please?</li>
+        <li><strong>Hobiler:</strong> swim, play chess, read a book, play the keyboard.</li>
+        <li><strong>How often &amp; Zarflar:</strong> always, often, sometimes, never, every day.</li>
+        <li><strong>Tarz &amp; Bağlaç:</strong> well, but.</li>
+      </ul>
+    </div>
+
+    <p class="print-note">✏️ Bu sayfa detaylı konu anlatımıdır. Çalışma kağıdı bir sonraki sayfadadır.</p>
+  </div>
+
+  <!-- ==================== SAYFA 2: ÇALIŞMA KAĞIDI ==================== -->
+  <div class="page worksheet">
+    <header>
+      <h1>Theme 4: Family Life</h1>
+      <p class="subtitle">Çalışma Kağıdı (Worksheet)</p>
+      <span class="theme-badge">Ad — Soyad: ______________________</span>
+    </header>
+
+    <div class="exercise">
+      <h3>Alıştırma 1 — Eşleştirme (Matching)</h3>
+      <p>İngilizce kelimeleri Türkçe karşılıklarıyla eşleştiriniz.</p>
+      <div class="match-columns">
+        <div>
+          <ol>
+            <li>cousin ____</li>
+            <li>aunt ____</li>
+            <li>parent ____</li>
+            <li>to wake up ____</li>
+            <li>lazy ____</li>
+          </ol>
+        </div>
+        <div>
+          <ol style="list-style-type: upper-alpha;">
+            <li>teyze / hala</li>
+            <li>tembel</li>
+            <li>ebeveyn</li>
+            <li>kuzen</li>
+            <li>uyanmak</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 2 — Aile Üyeleri ve Yaş (Boşluk Doldurma)</h3>
+      <p>Boşlukları uygun kelimelerle doldurunuz: <em>mother, birthday, uncle, cousin, old</em></p>
+      <div class="question">1. How ______ is your mother? — She is 35 years old.</div>
+      <div class="question">2. Is this her ______ today? — Yes, it's her birthday today.</div>
+      <div class="question">3. My ______ is my mother's brother. (Dayı/Amca)</div>
+      <div class="question">4. My aunt's son is my ______. (Kuzen)</div>
+      <div class="question">5. My ______ is my father's wife. (Anne)</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 3 — Simple Present Tense (Geniş Zaman)</h3>
+      <p>Fiilleri parantez içindeki doğru Geniş Zaman formuyla doldurunuz.</p>
+      <div class="question">1. She ______________ (prepare) breakfast every morning.</div>
+      <div class="question">2. My father ______________ (wake up) at 7 o'clock every day.</div>
+      <div class="question">3. I ______________ (clean) my room every morning.</div>
+      <div class="question">4. What ______________ she ______________ (do) at home?</div>
+      <div class="question">5. My brother ______________ (study) every evening.</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 4 — Can / Can't</h3>
+      <p>Boşlukları <strong>can</strong> veya <strong>can't</strong> ile doldurunuz.</p>
+      <div class="question">1. My father ______ cook. (Olumlu - Yetenek)</div>
+      <div class="question">2. My mother ______ swim. (Olumsuz - Yeteneksiz)</div>
+      <div class="question">3. I ______ play chess. (Olumlu)</div>
+      <div class="question">4. He ______ ride a bike. (Olumsuz)</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 5 — Could ile Nazik İstek</h3>
+      <p>Verilen duruma uygun nazik istek cümlesini tamamlayınız.</p>
+      <div class="question">1. Yardım istemek için: ______________ you help me, please?</div>
+      <div class="question">2. Kapıyı açmasını istemek için: ______________ you open the door, please?</div>
+      <div class="question">3. Kitabı getirmesini istemek için: ______________ you bring the book, please?</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 6 — Zaman Zarfları (Adverbs of Time)</h3>
+      <p>Cümleleri uygun zaman zarfıyla tamamlayınız: <em>always, often, sometimes, never, every day</em></p>
+      <div class="question">1. She ______ wakes up early. (Her zaman - %100)</div>
+      <div class="question">2. I ______ drink coffee. (Asla - %0)</div>
+      <div class="question">3. We ______ play chess in the evening. (Sık sık)</div>
+      <div class="question">4. He ______ cooks dinner. (Bazen)</div>
+      <div class="question">5. I study English ______. (Her gün)</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 7 — Bağlaç: But ve Tarz Zarfı: Well</h3>
+      <p>Boşlukları <strong>but</strong> veya <strong>well</strong> ile doldurunuz.</p>
+      <div class="question">1. My mother cooks ______. (İyi bir şekilde)</div>
+      <div class="question">2. My father can cook, ______ my brother can't cook.</div>
+      <div class="question">3. She can swim ______, but she can't play chess.</div>
+      <div class="question">4. I like tea, ______ I don't like coffee.</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 8 — Hobi ve Yetenek Eşleştirme</h3>
+      <p>Hobileri uygun Türkçe karşılıklarıyla eşleştiriniz.</p>
+      <div class="question">1. play chess → ______________ (satranç oynamak)</div>
+      <div class="question">2. play the keyboard → ______________ (klavye çalmak)</div>
+      <div class="question">3. ride a bike → ______________ (bisiklete binmek)</div>
+      <div class="question">4. draw a picture → ______________ (resim çizmek)</div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 9 — Kısa Cevaplar (Short Answers)</h3>
+      <p>Sorulara uygun kısa cevapları işaretleyiniz (✓).</p>
+      <div class="question">
+        <strong>1. Can your father cook?</strong> (Evet varsayın.)<br>
+        <span class="checkbox"></span> Yes, he can. &nbsp;&nbsp; <span class="checkbox"></span> No, he can't.
+      </div>
+      <div class="question">
+        <strong>2. Is this her birthday today?</strong> (Evet varsayın.)<br>
+        <span class="checkbox"></span> Yes, it is. &nbsp;&nbsp; <span class="checkbox"></span> No, it isn't.
+      </div>
+      <div class="question">
+        <strong>3. Can she play chess?</strong> (Hayır varsayın.)<br>
+        <span class="checkbox"></span> Yes, she can. &nbsp;&nbsp; <span class="checkbox"></span> No, she can't.
+      </div>
+    </div>
+
+    <div class="exercise">
+      <h3>Alıştırma 10 — Soru Kelimesi: How often?</h3>
+      <p>Boşlukları <strong>How often</strong> veya <strong>How old</strong> ile doldurunuz.</p>
+      <div class="question">1. ______ do you play chess? — Every day.</div>
+      <div class="question">2. ______ is your mother? — She is 35 years old.</div>
+      <div class="question">3. ______ does she study English? — She studies English every evening.</div>
+      <div class="question">4. ______ is your father? — He is 40 years old.</div>
+    </div>
+
+    <p class="print-note">✏️ Çalışma kağıdı bitti. Cevap anahtarı bir sonraki sayfadadır.</p>
+  </div>
+
+  <!-- ==================== SAYFA 3: CEVAP ANAHTARI ==================== -->
+  <div class="page answers">
+    <header>
+      <h1>Cevap Anahtarı</h1>
+      <p class="subtitle">Theme 4: Family Life — Çalışma Kağıdı</p>
+    </header>
+
+    <h3>Alıştırma 1 — Eşleştirme</h3>
+    <div class="answer-item">1. cousin → <strong>D</strong> (kuzen)</div>
+    <div class="answer-item">2. aunt → <strong>A</strong> (teyze / hala)</div>
+    <div class="answer-item">3. parent → <strong>C</strong> (ebeveyn)</div>
+    <div class="answer-item">4. to wake up → <strong>E</strong> (uyanmak)</div>
+    <div class="answer-item">5. lazy → <strong>B</strong> (tembel)</div>
+
+    <h3>Alıştırma 2 — Aile Üyeleri ve Yaş</h3>
+    <div class="answer-item">1. How <strong>old</strong> is your mother? — She is 35 years old.</div>
+    <div class="answer-item">2. Is this her <strong>birthday</strong> today? — Yes, it's her birthday today.</div>
+    <div class="answer-item">3. My <strong>uncle</strong> is my mother's brother.</div>
+    <div class="answer-item">4. My aunt's son is my <strong>cousin</strong>.</div>
+    <div class="answer-item">5. My <strong>mother</strong> is my father's wife.</div>
+
+    <h3>Alıştırma 3 — Simple Present Tense</h3>
+    <div class="answer-item">1. She <strong>prepares</strong> breakfast every morning.</div>
+    <div class="answer-item">2. My father <strong>wakes up</strong> at 7 o'clock every day.</div>
+    <div class="answer-item">3. I <strong>clean</strong> my room every morning.</div>
+    <div class="answer-item">4. What <strong>does</strong> she <strong>do</strong> at home?</div>
+    <div class="answer-item">5. My brother <strong>studies</strong> every evening. <em>(study → studies)</em></div>
+
+    <h3>Alıştırma 4 — Can / Can't</h3>
+    <div class="answer-item">1. My father <strong>can</strong> cook.</div>
+    <div class="answer-item">2. My mother <strong>can't</strong> swim.</div>
+    <div class="answer-item">3. I <strong>can</strong> play chess.</div>
+    <div class="answer-item">4. He <strong>can't</strong> ride a bike.</div>
+
+    <h3>Alıştırma 5 — Could ile Nazik İstek</h3>
+    <div class="answer-item">1. <strong>Could</strong> you help me, please?</div>
+    <div class="answer-item">2. <strong>Could</strong> you open the door, please?</div>
+    <div class="answer-item">3. <strong>Could</strong> you bring the book, please?</div>
+
+    <h3>Alıştırma 6 — Zaman Zarfları</h3>
+    <div class="answer-item">1. She <strong>always</strong> wakes up early.</div>
+    <div class="answer-item">2. I <strong>never</strong> drink coffee.</div>
+    <div class="answer-item">3. We <strong>often</strong> play chess in the evening.</div>
+    <div class="answer-item">4. He <strong>sometimes</strong> cooks dinner.</div>
+    <div class="answer-item">5. I study English <strong>every day</strong>.</div>
+
+    <h3>Alıştırma 7 — But ve Well</h3>
+    <div class="answer-item">1. My mother cooks <strong>well</strong>.</div>
+    <div class="answer-item">2. My father can cook, <strong>but</strong> my brother can't cook.</div>
+    <div class="answer-item">3. She can swim <strong>well</strong>, but she can't play chess.</div>
+    <div class="answer-item">4. I like tea, <strong>but</strong> I don't like coffee.</div>
+
+    <h3>Alıştırma 8 — Hobi ve Yetenek Eşleştirme</h3>
+    <div class="answer-item">1. play chess → <strong>satranç oynamak</strong></div>
+    <div class="answer-item">2. play the keyboard → <strong>klavye çalmak</strong></div>
+    <div class="answer-item">3. ride a bike → <strong>bisiklete binmek</strong></div>
+    <div class="answer-item">4. draw a picture → <strong>resim çizmek</strong></div>
+
+    <h3>Alıştırma 9 — Kısa Cevaplar</h3>
+    <div class="answer-item">1. <strong>Yes, he can.</strong> işaretlenmeli.</div>
+    <div class="answer-item">2. <strong>Yes, it is.</strong> işaretlenmeli.</div>
+    <div class="answer-item">3. <strong>No, she can't.</strong> işaretlenmeli.</div>
+
+    <h3>Alıştırma 10 — How often? / How old?</h3>
+    <div class="answer-item">1. <strong>How often</strong> do you play chess? — Every day.</div>
+    <div class="answer-item">2. <strong>How old</strong> is your mother? — She is 35 years old.</div>
+    <div class="answer-item">3. <strong>How often</strong> does she study English? — She studies English every evening.</div>
+    <div class="answer-item">4. <strong>How old</strong> is your father? — He is 40 years old.</div>
+
+    <p class="print-note" style="color:#0369a1; margin-top:24px;">✅ Cevap anahtarı sonu.</p>
+  </div>
+
+</div>
+</body>
+</html>
