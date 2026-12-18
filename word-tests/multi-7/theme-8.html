@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme 8</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #a8dadc 0%, #457b9d 100%);
+            margin: 0;
+            padding: 15px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        .signature {
+            text-align: center;
+            margin: 15px 0;
+            padding: 5px 0;
+            font-size: 1.2rem;
+            color: #f1faee;
+            font-style: italic;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 650px;
+        }
+
+        .top-signature-container {
+            text-align: center;
+            margin-bottom: 25px;
+            width: 100%;
+        }
+
+        .top-signature {
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            font-size: clamp(2.2rem, 6vw, 3.2rem);
+            color: #ffbe0b;
+            text-shadow:
+                -2px -2px 0 #e63946,
+                 2px -2px 0 #e63946,
+                -2px  2px 0 #e63946,
+                 2px  2px 0 #e63946,
+                 4px  4px 0 #1d3557;
+            letter-spacing: 2px;
+            animation: bounce 2s infinite;
+            padding: 10px 22px;
+            background: linear-gradient(45deg, #f1faee, #a8dadc);
+            border-radius: 15px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.25);
+            display: inline-block;
+        }
+
+        .top-phone {
+            font-size: 1.15rem;
+            color: #ffffff;
+            font-weight: 700;
+            margin-top: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+            background-color: rgba(29, 53, 87, 0.75);
+            padding: 6px 16px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .bottom-signature {
+            font-size: 1.15rem;
+            color: #f1faee;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            margin-top: 20px;
+        }
+
+        #quiz-container {
+            width: 100%;
+            max-width: 650px;
+            background-color: #ffffff;
+            padding: 22px 18px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            border: 5px solid #ffbe0b;
+            animation: fadeIn 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #e63946;
+            text-align: center;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            font-size: clamp(1.8rem, 5vw, 2.3rem);
+            border-bottom: 3px dashed #a8dadc;
+            padding-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #457b9d;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .question {
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px dashed #ced4da;
+            animation: slideInUp 0.4s ease-out forwards;
+        }
+
+        .question:last-of-type { border-bottom: none; }
+
+        .question-text {
+            font-size: clamp(1.1rem, 3.8vw, 1.25rem);
+            color: #1d3557;
+            font-weight: 700;
+            margin-bottom: 14px;
+            background-color: #f1faee;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border-left: 5px solid #457b9d;
+            word-wrap: break-word;
+        }
+
+        .option-button {
+            display: block;
+            width: 100%;
+            padding: 13px 15px;
+            margin-bottom: 10px;
+            border: 2px solid #a8dadc;
+            border-radius: 12px;
+            background-color: #f8f9fa;
+            color: #212529;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            font-size: clamp(1rem, 3.5vw, 1.1rem);
+            font-weight: 500;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+            min-height: 48px;
+        }
+
+        .option-button:hover:not(:disabled) {
+            background-color: #e0f2f7;
+            border-color: #1d3557;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .option-button:active:not(:disabled) { transform: translateY(0); }
+
+        .option-button.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+            font-weight: 700;
+            animation: pulseGreen 0.4s ease-out;
+        }
+
+        .option-button.incorrect {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+            font-weight: 700;
+            animation: shakeRed 0.4s ease-out;
+        }
+
+        .result-button {
+            width: 100%;
+            padding: 16px;
+            background-color: #457b9d;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-top: 25px;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .result-button:hover:not(:disabled) {
+            background-color: #1d3557;
+            transform: scale(1.01);
+        }
+
+        .result-button:disabled {
+            background-color: #8d99ae;
+            cursor: not-allowed;
+        }
+
+        #results {
+            margin-top: 25px;
+            padding: 20px;
+            border: 3px solid #e63946;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1d3557;
+            background-color: #fffacd;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+            animation: zoomIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideInUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulseGreen { 0% { transform: scale(1); } 50% { transform: scale(1.02); } 100% { transform: scale(1); } }
+        @keyframes shakeRed { 0%, 100% { transform: translateX(0); } 25%, 75% { transform: translateX(-5px); } 50% { transform: translateX(5px); } }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-12px); } 60% { transform: translateY(-6px); } }
+
+        .confetti-left, .confetti-right {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            opacity: 0.6;
+            animation: floatConfetti 8s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .confetti-left {
+            top: 10%; left: -25px; border-width: 0 18px 18px 18px;
+            border-color: transparent transparent #ff99c8 transparent;
+        }
+        .confetti-right {
+            top: 25%; right: -25px; border-width: 16px;
+            border-color: #83c5be;
+        }
+
+        @keyframes floatConfetti {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(0, -30px) rotate(10deg); }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 10px 6px; }
+            #quiz-container { padding: 16px 12px; border-width: 4px; }
+            .question-text { padding: 10px; }
+            .option-button { padding: 11px 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-signature-container">
+        <div class="signature top-signature">Esen Teacher</div>
+        <div><span class="top-phone">📞 0530 477 30 73</span></div>
+    </div>
+
+    <div id="quiz-container">
+        <div class="confetti-left"></div>
+        <div class="confetti-right"></div>
+
+        <h1>Theme 8</h1>
+        <div class="subtitle">7th Grade - Life in the Universe &amp; Future</div>
+
+        <div id="questions-area"></div>
+
+        <button class="result-button" id="finish-btn" onclick="showResults()">Testi Bitir ve Sonucu Gör</button>
+        <div id="results"></div>
+    </div>
+
+    <div class="signature bottom-signature">Esen Teacher</div>
+
+    <script>
+        const wordList = [
+            // --- KULLANICI TARAFINDAN VERİLEN KELİMELER ---
+            { en: "accurate (adj)", tr: "doğru / kesin" },
+            { en: "to adjust (v)", tr: "ayarlamak / hafifçe değiştirmek" },
+            { en: "alongside (adv)", tr: "yanında / birlikte" },
+            { en: "to alter (v)", tr: "değiştirmek" },
+            { en: "alternate (adj)", tr: "dönüşümlü / sırayla olan" },
+            { en: "autonomous (adj)", tr: "otonom / bağımsız çalışabilen" },
+            { en: "beyond (adv)", tr: "ötesinde / daha fazla" },
+            { en: "capable (adj)", tr: "yetenekli / muktedir" },
+            { en: "companionship (n)", tr: "arkadaşlık / yoldaşlık" },
+            { en: "concept (n)", tr: "kavram / konsept" },
+            { en: "consideration (n)", tr: "düşünme / göz önünde bulundurma" },
+            { en: "to convert (v)", tr: "dönüştürmek" },
+            { en: "desired (adj)", tr: "istenen / arzu edilen" },
+            { en: "dimensional (adj)", tr: "boyutsal" },
+            { en: "to disturb (v)", tr: "rahatsız etmek / bölmek" },
+            { en: "efficient (adj)", tr: "verimli" },
+            { en: "entire (adj)", tr: "bütün / tüm" },
+            { en: "to equip (v)", tr: "donatmak" },
+            { en: "to evaluate (v)", tr: "değerlendirmek" },
+            { en: "to evolve (v)", tr: "evrimleşmek / gelişmek" },
+            { en: "exceptional (adj)", tr: "olağanüstü / istisnai" },
+            { en: "to expand (v)", tr: "genişlemek / genişletmek" },
+            { en: "to express (v)", tr: "ifade etmek" },
+            { en: "feature (n)", tr: "özellik" },
+            { en: "gradually (adv)", tr: "kademeli olarak / yavaş yavaş" },
+            { en: "hypothetical (adj)", tr: "varsayımsal" },
+            { en: "implication (n)", tr: "olası sonuç / etki" },
+            { en: "instantly (adv)", tr: "anında / hemen" },
+            { en: "to integrate (v)", tr: "entegre etmek / bütünleştirmek" },
+            { en: "to interrupt (v)", tr: "kesmek / sözünü kesmek" },
+            { en: "interval (n)", tr: "aralık / ara" },
+            { en: "inevitable (adj)", tr: "kaçınılmaz" },
+            { en: "to launch (v)", tr: "başlatmak / fırlatmak" },
+            { en: "labour (n)", tr: "emek / iş gücü" },
+            { en: "legend (n)", tr: "efsane" },
+            { en: "likewise (adv)", tr: "aynı şekilde / benzer olarak" },
+            { en: "magnificent (adj)", tr: "muhteşem / görkemli" },
+            { en: "to manufacture (v)", tr: "üretmek / imal etmek" },
+            { en: "to modify (v)", tr: "değiştirmek / uyarlamak" },
+            { en: "motion (n)", tr: "hareket" },
+            { en: "multiple (adj)", tr: "çoklu / birden fazla" },
+            { en: "mythical (adj)", tr: "efsanevi / mitolojik" },
+            { en: "ongoing (adj)", tr: "devam eden / süregelen" },
+            { en: "over-reliance (n)", tr: "aşırı bağımlılık" },
+            { en: "to pace (v)", tr: "adımlamak / yürümek" },
+            { en: "phenomena (n)", tr: "olaylar / olgular" },
+            { en: "predictable (adj)", tr: "tahmin edilebilir" },
+            { en: "precisely (adv)", tr: "tam olarak / kesinlikle" },
+            { en: "principal (adj)", tr: "ana / en önemli" },
+            { en: "prior (adj)", tr: "önceki / öncelikli" },
+            { en: "to regard (v)", tr: "saygı duymak / düşünmek" },
+            { en: "to reinforce (v)", tr: "güçlendirmek" },
+            { en: "relativity (n)", tr: "görelilik" },
+            { en: "remarkably (adv)", tr: "dikkat çekici bir şekilde" },
+            { en: "to rewind (v)", tr: "geri sarmak / başa almak" },
+            { en: "significant (adj)", tr: "önemli / anlamlı" },
+            { en: "surgery (n)", tr: "ameliyat / cerrahi" },
+            { en: "temporal (adj)", tr: "zamansal" },
+            { en: "transition (n)", tr: "geçiş" },
+            { en: "via (prep)", tr: "yoluyla / aracılığıyla" },
+            { en: "wormhole (n)", tr: "solucan deliği" },
+            { en: "artificial intelligence (AI) (n)", tr: "yapay zeka" },
+            { en: "astronaut (n)", tr: "astronot" },
+            { en: "augmented reality (AR) (n)", tr: "artırılmış gerçeklik" },
+            { en: "climate change (n)", tr: "iklim değişikliği" },
+            { en: "colony (n)", tr: "koloni" },
+            { en: "cyborg (n)", tr: "siborg" },
+            { en: "dimension (n)", tr: "boyut" },
+            { en: "drone (n)", tr: "dron / insansız hava aracı" },
+            { en: "eco-friendly (adj)", tr: "çevre dostu" },
+            { en: "extraterrestrial (adj)", tr: "dünya dışı" },
+            { en: "future (n)", tr: "gelecek" },
+            { en: "futuristic (adj)", tr: "fütüristik" },
+            { en: "galaxy (n)", tr: "galaksi" },
+            { en: "gravity (n)", tr: "yer çekimi" },
+            { en: "hologram (n)", tr: "hologram" },
+            { en: "innovation (n)", tr: "yenilik / inovasyon" },
+            { en: "interplanetary (adj)", tr: "gezegenler arası" },
+            { en: "mission (n)", tr: "görev" },
+            { en: "to navigate (v)", tr: "yolunu bulmak" },
+            { en: "orbit (n)", tr: "yörünge" },
+            { en: "planet (n)", tr: "gezegen" },
+            { en: "renewable energy (n)", tr: "yenilenebilir enerji" },
+            { en: "robot (n)", tr: "robot" },
+            { en: "satellite (n)", tr: "uydu" },
+            { en: "space station (n)", tr: "uzay istasyonu" },
+            { en: "spacecraft (n)", tr: "uzay aracı" },
+            { en: "sustainable (adj)", tr: "sürdürülebilir" },
+            { en: "teleportation (n)", tr: "ışınlanma" },
+            { en: "time travel (n)", tr: "zaman yolculuğu" },
+            { en: "virtual reality (VR) (n)", tr: "sanal gerçeklik" },
+
+            // --- 7. SINIF THEME 8 MÜFREDATINDAN EKLENEN 10 KELİME/KALIP ---
+            { en: "habitable planet (n)", tr: "yaşanabilir gezegen" },
+            { en: "space probe (n)", tr: "uzay sondası" },
+            { en: "the Milky Way (n)", tr: "samanyolu" },
+            { en: "black hole (n)", tr: "kara delik" },
+            { en: "breakthrough (n)", tr: "önemli keşif / atılım" },
+            { en: "to colonise (v)", tr: "kolonileştirmek" },
+            { en: "to overcome (v)", tr: "üstesinden gelmek" },
+            { en: "sustainability (n)", tr: "sürdürülebilirlik" },
+            { en: "space travel (n)", tr: "uzay yolculuğu" },
+            { en: "to predict (v)", tr: "tahmin etmek" }
+        ];
+
+        let score = 0;
+        let currentQuizData = [];
+        const answeredQuestions = {};
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function generateQuiz() {
+            const quizArea = document.getElementById('questions-area');
+            const uniqueTurkishMeanings = [...new Set(wordList.map(item => item.tr))];
+            currentQuizData = shuffleArray([...wordList]);
+
+            quizArea.innerHTML = '';
+
+            currentQuizData.forEach((word, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.id = `q-${index}`;
+
+                const questionText = document.createElement('p');
+                questionText.className = 'question-text';
+                questionText.textContent = `${index + 1}. ${word.en}`;
+                questionDiv.appendChild(questionText);
+
+                let distractors = uniqueTurkishMeanings.filter(m => m !== word.tr);
+                shuffleArray(distractors);
+                distractors = distractors.slice(0, Math.min(3, distractors.length));
+
+                const options = shuffleArray([word.tr, ...distractors]);
+
+                options.forEach(optionText => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-button';
+                    btn.type = 'button';
+                    btn.textContent = optionText;
+                    btn.dataset.answer = optionText;
+                    btn.addEventListener('click', () => checkAnswer(index, optionText));
+                    questionDiv.appendChild(btn);
+                });
+
+                quizArea.appendChild(questionDiv);
+            });
+        }
+
+        function checkAnswer(questionIndex, selectedAnswer) {
+            if (answeredQuestions[questionIndex]) return;
+
+            const questionElement = document.getElementById(`q-${questionIndex}`);
+            const buttons = questionElement.querySelectorAll('.option-button');
+            const correctAnswer = currentQuizData[questionIndex].tr;
+            const isCorrect = selectedAnswer === correctAnswer;
+
+            buttons.forEach(button => {
+                const buttonAnswer = button.dataset.answer;
+                button.disabled = true;
+
+                if (buttonAnswer === selectedAnswer) {
+                    if (isCorrect) {
+                        button.classList.add('correct');
+                        score++;
+                    } else {
+                        button.classList.add('incorrect');
+                    }
+                }
+
+                if (buttonAnswer === correctAnswer && !button.classList.contains('incorrect')) {
+                    button.classList.add('correct');
+                }
+            });
+
+            answeredQuestions[questionIndex] = true;
+        }
+
+        function showResults() {
+            const totalQuestions = currentQuizData.length;
+            const resultsDiv = document.getElementById('results');
+            const answeredCount = Object.keys(answeredQuestions).length;
+
+            if (answeredCount < totalQuestions) {
+                const confirmFinish = confirm(`Tüm soruları (${totalQuestions} sorudan ${answeredCount} tanesini) cevaplamadınız. Yine de bitirmek istiyor musunuz?`);
+                if (!confirmFinish) {
+                    return;
+                }
+            }
+
+            const percentage = Math.round((score / totalQuestions) * 100);
+            let message = `<h2>TEST SONUCU</h2>`;
+            message += `<p>Toplam Soru: ${totalQuestions}</p>`;
+            message += `<p>Doğru Cevap: ${score} (%${percentage})</p>`;
+
+            if (percentage >= 90) {
+                message += `<p style="color: #155724;">Mükemmel! Kelimelerin neredeyse tamamına hakimsin!</p>`;
+            } else if (percentage >= 70) {
+                message += `<p style="color: #0056b3;">Çok iyi bir sonuç! Yanlışlarını tekrar gözden geçirerek tamamlayabilirsin.</p>`;
+            } else {
+                message += `<p style="color: #b85d00;">İyi bir başlangıç! Kelime listesini tekrar edip testi yeniden çözebilirsin.</p>`;
+            }
+
+            resultsDiv.innerHTML = message;
+            resultsDiv.style.display = 'block';
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+
+            document.getElementById('finish-btn').disabled = true;
+        }
+
+        window.onload = generateQuiz;
+    </script>
+</body>
+</html>
