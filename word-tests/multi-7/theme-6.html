@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme 6</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #a8dadc 0%, #457b9d 100%);
+            margin: 0;
+            padding: 15px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        .signature {
+            text-align: center;
+            margin: 15px 0;
+            padding: 5px 0;
+            font-size: 1.2rem;
+            color: #f1faee;
+            font-style: italic;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 650px;
+        }
+
+        .top-signature-container {
+            text-align: center;
+            margin-bottom: 25px;
+            width: 100%;
+        }
+
+        .top-signature {
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            font-size: clamp(2.2rem, 6vw, 3.2rem);
+            color: #ffbe0b;
+            text-shadow:
+                -2px -2px 0 #e63946,
+                 2px -2px 0 #e63946,
+                -2px  2px 0 #e63946,
+                 2px  2px 0 #e63946,
+                 4px  4px 0 #1d3557;
+            letter-spacing: 2px;
+            animation: bounce 2s infinite;
+            padding: 10px 22px;
+            background: linear-gradient(45deg, #f1faee, #a8dadc);
+            border-radius: 15px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.25);
+            display: inline-block;
+        }
+
+        .top-phone {
+            font-size: 1.15rem;
+            color: #ffffff;
+            font-weight: 700;
+            margin-top: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+            background-color: rgba(29, 53, 87, 0.75);
+            padding: 6px 16px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .bottom-signature {
+            font-size: 1.15rem;
+            color: #f1faee;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            margin-top: 20px;
+        }
+
+        #quiz-container {
+            width: 100%;
+            max-width: 650px;
+            background-color: #ffffff;
+            padding: 22px 18px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            border: 5px solid #ffbe0b;
+            animation: fadeIn 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #e63946;
+            text-align: center;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            font-size: clamp(1.8rem, 5vw, 2.3rem);
+            border-bottom: 3px dashed #a8dadc;
+            padding-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #457b9d;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .question {
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px dashed #ced4da;
+            animation: slideInUp 0.4s ease-out forwards;
+        }
+
+        .question:last-of-type { border-bottom: none; }
+
+        .question-text {
+            font-size: clamp(1.1rem, 3.8vw, 1.25rem);
+            color: #1d3557;
+            font-weight: 700;
+            margin-bottom: 14px;
+            background-color: #f1faee;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border-left: 5px solid #457b9d;
+            word-wrap: break-word;
+        }
+
+        .option-button {
+            display: block;
+            width: 100%;
+            padding: 13px 15px;
+            margin-bottom: 10px;
+            border: 2px solid #a8dadc;
+            border-radius: 12px;
+            background-color: #f8f9fa;
+            color: #212529;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            font-size: clamp(1rem, 3.5vw, 1.1rem);
+            font-weight: 500;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+            min-height: 48px;
+        }
+
+        .option-button:hover:not(:disabled) {
+            background-color: #e0f2f7;
+            border-color: #1d3557;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .option-button:active:not(:disabled) { transform: translateY(0); }
+
+        .option-button.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+            font-weight: 700;
+            animation: pulseGreen 0.4s ease-out;
+        }
+
+        .option-button.incorrect {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+            font-weight: 700;
+            animation: shakeRed 0.4s ease-out;
+        }
+
+        .result-button {
+            width: 100%;
+            padding: 16px;
+            background-color: #457b9d;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-top: 25px;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .result-button:hover:not(:disabled) {
+            background-color: #1d3557;
+            transform: scale(1.01);
+        }
+
+        .result-button:disabled {
+            background-color: #8d99ae;
+            cursor: not-allowed;
+        }
+
+        #results {
+            margin-top: 25px;
+            padding: 20px;
+            border: 3px solid #e63946;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1d3557;
+            background-color: #fffacd;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+            animation: zoomIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideInUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulseGreen { 0% { transform: scale(1); } 50% { transform: scale(1.02); } 100% { transform: scale(1); } }
+        @keyframes shakeRed { 0%, 100% { transform: translateX(0); } 25%, 75% { transform: translateX(-5px); } 50% { transform: translateX(5px); } }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-12px); } 60% { transform: translateY(-6px); } }
+
+        .confetti-left, .confetti-right {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            opacity: 0.6;
+            animation: floatConfetti 8s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .confetti-left {
+            top: 10%; left: -25px; border-width: 0 18px 18px 18px;
+            border-color: transparent transparent #ff99c8 transparent;
+        }
+        .confetti-right {
+            top: 25%; right: -25px; border-width: 16px;
+            border-color: #83c5be;
+        }
+
+        @keyframes floatConfetti {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(0, -30px) rotate(10deg); }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 10px 6px; }
+            #quiz-container { padding: 16px 12px; border-width: 4px; }
+            .question-text { padding: 10px; }
+            .option-button { padding: 11px 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-signature-container">
+        <div class="signature top-signature">Esen Teacher</div>
+        <div><span class="top-phone">📞 0530 477 30 73</span></div>
+    </div>
+
+    <div id="quiz-container">
+        <div class="confetti-left"></div>
+        <div class="confetti-right"></div>
+
+        <h1>Theme 6</h1>
+        <div class="subtitle">7th Grade - Life in the World &amp; Culture</div>
+
+        <div id="questions-area"></div>
+
+        <button class="result-button" id="finish-btn" onclick="showResults()">Testi Bitir ve Sonucu Gör</button>
+        <div id="results"></div>
+    </div>
+
+    <div class="signature bottom-signature">Esen Teacher</div>
+
+    <script>
+        const wordList = [
+            // --- KULLANICI TARAFINDAN VERİLEN KELİMELER ---
+            { en: "a balanced diet (n)", tr: "dengeli beslenme" },
+            { en: "additives (n)", tr: "katkı maddeleri" },
+            { en: "agriculture (n)", tr: "tarım" },
+            { en: "archery (n)", tr: "okçuluk" },
+            { en: "to broadcast (v)", tr: "yayınlamak" },
+            { en: "compost (n)", tr: "kompost" },
+            { en: "cultural diversity (n)", tr: "kültürel çeşitlilik" },
+            { en: "cultural exchange (n)", tr: "kültürel değişim" },
+            { en: "consumption (n)", tr: "tüketim" },
+            { en: "diversity (n)", tr: "çeşitlilik" },
+            { en: "to embrace (v)", tr: "kucaklamak / benimsemek" },
+            { en: "fibre-rich food (n)", tr: "lif açısından zengin gıda" },
+            { en: "firework (n)", tr: "havai fişek" },
+            { en: "to glance (v)", tr: "göz atmak / kısa bir bakış" },
+            { en: "globalisation (n)", tr: "küreselleşme" },
+            { en: "greenhouse (n)", tr: "sera" },
+            { en: "multicultural society (n)", tr: "çok kültürlü toplum" },
+            { en: "to overeat (v)", tr: "aşırı yemek yemek" },
+            { en: "pesticide-free (adj)", tr: "tarım ilacı içermeyen" },
+            { en: "processed meat (n)", tr: "işlenmiş et" },
+            { en: "significance (n)", tr: "önem / anlam" },
+            { en: "sponsor (n)", tr: "sponsor" },
+            { en: "trans-fat (n)", tr: "trans yağ" },
+            { en: "to unite (v)", tr: "birleşmek / birleştirmek" },
+            { en: "upcoming (adj)", tr: "yaklaşan" },
+            { en: "accessible (adj)", tr: "erişilebilir" },
+            { en: "to adopt (v)", tr: "benimsemek" },
+            { en: "to archive (v)", tr: "arşivlemek" },
+            { en: "artefact (n)", tr: "tarihi eser" },
+            { en: "authentic (adj)", tr: "otantik / gerçek" },
+            { en: "to blend (v)", tr: "karıştırmak" },
+            { en: "celebration (n)", tr: "kutlama" },
+            { en: "commonly (adv)", tr: "yaygın olarak" },
+            { en: "crispy (adj)", tr: "çıtır" },
+            { en: "cuisine (n)", tr: "mutfak kültürü" },
+            { en: "cultural (adj)", tr: "kültürel" },
+            { en: "culturally (adv)", tr: "kültürel olarak" },
+            { en: "custom (n)", tr: "gelenek / görenek" },
+            { en: "delicately (adv)", tr: "zarifçe / ince bir şekilde" },
+            { en: "dish (n)", tr: "yemek / tabak" },
+            { en: "diverse (adj)", tr: "çeşitli" },
+            { en: "dynamic (adj)", tr: "dinamik" },
+            { en: "exotic (adj)", tr: "egzotik" },
+            { en: "to experiment (v)", tr: "deney yapmak" },
+            { en: "festival (n)", tr: "festival" },
+            { en: "firmly (adv)", tr: "sıkıca" },
+            { en: "flavour (n)", tr: "tat / lezzet" },
+            { en: "flavourful (adj)", tr: "lezzetli" },
+            { en: "to fry (v)", tr: "kızartmak" },
+            { en: "globally (adv)", tr: "küresel olarak" },
+            { en: "habit (n)", tr: "alışkanlık" },
+            { en: "hearty (adj)", tr: "doyurucu" },
+            { en: "heritage (n)", tr: "miras" },
+            { en: "historical (adj)", tr: "tarihi" },
+            { en: "to influence (v)", tr: "etkilemek" },
+            { en: "ingredient (n)", tr: "malzeme" },
+            { en: "to integrate (v)", tr: "entegre etmek" },
+            { en: "locally (adv)", tr: "yerel olarak" },
+            { en: "meal (n)", tr: "öğün" },
+            { en: "to modify (v)", tr: "değiştirmek" },
+            { en: "nourishing (adj)", tr: "besleyici" },
+            { en: "occasionally (adv)", tr: "ara sıra" },
+            { en: "popular (adj)", tr: "popüler" },
+            { en: "to prepare (v)", tr: "hazırlamak" },
+            { en: "to preserve (v)", tr: "korumak" },
+            { en: "recipe (n)", tr: "yemek tarifi" },
+            { en: "spice (n)", tr: "baharat" },
+            { en: "spicy (adj)", tr: "baharatlı / acı" },
+            { en: "tradition (n)", tr: "gelenek" },
+            { en: "traditional (adj)", tr: "geleneksel" },
+            { en: "traditionally (adv)", tr: "geleneksel olarak" },
+            { en: "unique (adj)", tr: "eşsiz" },
+            { en: "widely (adv)", tr: "yaygın olarak" },
+            { en: "organic farming (n)", tr: "organik tarım" },
+            { en: "sustainable (adj)", tr: "sürdürülebilir" },
+
+            // --- 7. SINIF THEME 6 MÜFREDATINDAN EKLENEN 20 KELİME/KALIP ---
+            { en: "protein (n)", tr: "protein" },
+            { en: "organic food (n)", tr: "organik gıda" },
+            { en: "junk food (n)", tr: "abur cubur" },
+            { en: "nutrition (n)", tr: "beslenme" },
+            { en: "crops (n)", tr: "ekinler / mahsuller" },
+            { en: "a tournament (n)", tr: "turnuva" },
+            { en: "an initiative (n)", tr: "girişim / inisiyatif" },
+            { en: "a medal (n)", tr: "madalya" },
+            { en: "sports fans (n)", tr: "spor taraftarları" },
+            { en: "a world champion (n)", tr: "dünya şampiyonu" },
+            { en: "a winning team (n)", tr: "kazanan takım" },
+            { en: "unity (n)", tr: "birlik / beraberlik" },
+            { en: "a participant (n)", tr: "katılımcı" },
+            { en: "screenings (n)", tr: "gösterimler" },
+            { en: "to inspire (v)", tr: "ilham vermek" },
+            { en: "to promote (v)", tr: "tanıtmak / teşvik etmek" },
+            { en: "artistic (adj)", tr: "sanatsal" },
+            { en: "representative (adj)", tr: "temsili / temsilci" },
+            { en: "proud (adj)", tr: "gururlu" },
+            { en: "to reduce (v)", tr: "azaltmak" }
+        ];
+
+        let score = 0;
+        let currentQuizData = [];
+        const answeredQuestions = {};
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function generateQuiz() {
+            const quizArea = document.getElementById('questions-area');
+            const uniqueTurkishMeanings = [...new Set(wordList.map(item => item.tr))];
+            currentQuizData = shuffleArray([...wordList]);
+
+            quizArea.innerHTML = '';
+
+            currentQuizData.forEach((word, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.id = `q-${index}`;
+
+                const questionText = document.createElement('p');
+                questionText.className = 'question-text';
+                questionText.textContent = `${index + 1}. ${word.en}`;
+                questionDiv.appendChild(questionText);
+
+                let distractors = uniqueTurkishMeanings.filter(m => m !== word.tr);
+                shuffleArray(distractors);
+                distractors = distractors.slice(0, Math.min(3, distractors.length));
+
+                const options = shuffleArray([word.tr, ...distractors]);
+
+                options.forEach(optionText => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-button';
+                    btn.type = 'button';
+                    btn.textContent = optionText;
+                    btn.dataset.answer = optionText;
+                    btn.addEventListener('click', () => checkAnswer(index, optionText));
+                    questionDiv.appendChild(btn);
+                });
+
+                quizArea.appendChild(questionDiv);
+            });
+        }
+
+        function checkAnswer(questionIndex, selectedAnswer) {
+            if (answeredQuestions[questionIndex]) return;
+
+            const questionElement = document.getElementById(`q-${questionIndex}`);
+            const buttons = questionElement.querySelectorAll('.option-button');
+            const correctAnswer = currentQuizData[questionIndex].tr;
+            const isCorrect = selectedAnswer === correctAnswer;
+
+            buttons.forEach(button => {
+                const buttonAnswer = button.dataset.answer;
+                button.disabled = true;
+
+                if (buttonAnswer === selectedAnswer) {
+                    if (isCorrect) {
+                        button.classList.add('correct');
+                        score++;
+                    } else {
+                        button.classList.add('incorrect');
+                    }
+                }
+
+                if (buttonAnswer === correctAnswer && !button.classList.contains('incorrect')) {
+                    button.classList.add('correct');
+                }
+            });
+
+            answeredQuestions[questionIndex] = true;
+        }
+
+        function showResults() {
+            const totalQuestions = currentQuizData.length;
+            const resultsDiv = document.getElementById('results');
+            const answeredCount = Object.keys(answeredQuestions).length;
+
+            if (answeredCount < totalQuestions) {
+                const confirmFinish = confirm(`Tüm soruları (${totalQuestions} sorudan ${answeredCount} tanesini) cevaplamadınız. Yine de bitirmek istiyor musunuz?`);
+                if (!confirmFinish) {
+                    return;
+                }
+            }
+
+            const percentage = Math.round((score / totalQuestions) * 100);
+            let message = `<h2>TEST SONUCU</h2>`;
+            message += `<p>Toplam Soru: ${totalQuestions}</p>`;
+            message += `<p>Doğru Cevap: ${score} (%${percentage})</p>`;
+
+            if (percentage >= 90) {
+                message += `<p style="color: #155724;">Mükemmel! Kelimelerin neredeyse tamamına hakimsin!</p>`;
+            } else if (percentage >= 70) {
+                message += `<p style="color: #0056b3;">Çok iyi bir sonuç! Yanlışlarını tekrar gözden geçirerek tamamlayabilirsin.</p>`;
+            } else {
+                message += `<p style="color: #b85d00;">İyi bir başlangıç! Kelime listesini tekrar edip testi yeniden çözebilirsin.</p>`;
+            }
+
+            resultsDiv.innerHTML = message;
+            resultsDiv.style.display = 'block';
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+
+            document.getElementById('finish-btn').disabled = true;
+        }
+
+        window.onload = generateQuiz;
+    </script>
+</body>
+</html>
